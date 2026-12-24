@@ -35,7 +35,7 @@
 .teacher{position:fixed;right:22px;bottom:18px;z-index:8;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:none}
 .teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}
 .foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite}
-.foguinho-helper .mascot-3d-frame{width:100%;height:100%;border:0;display:block;background:transparent;pointer-events:none}
+.foguinho-helper .mascot-3d-frame{width:100%;height:100%;border:0;display:block;background:transparent;pointer-events:auto;overflow:hidden}
 .teacher.helping .foguinho-helper{animation:foguinho-celebrate .65s ease-in-out 2}
 .teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}
 @keyframes foguinho-helper-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -90,21 +90,9 @@ html,body{min-height:100%;overflow-x:hidden}
 <button id="diagFab" type="button" aria-expanded="false">Verificar botões</button><section id="diagPanel" class="hidden" aria-live="polite"><h3>Diagnóstico do EstudaPro</h3><p>O sistema registra cliques, erros JavaScript e mudanças visíveis. Ele não envia formulários nem altera contas durante a varredura.</p><button type="button" id="diagScan">Analisar botões da tela</button><button type="button" id="diagClear">Limpar relatório</button><div id="diagSummary" class="small">Nenhuma análise executada.</div><div id="diagResults"></div></section>
 <aside id="teacher" class="teacher hidden" aria-label="Foguinho, assistente de estudos">
  <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Eu sou o Foguinho. Vamos estudar?</div>
- <button type="button" id="teacherMascotButton" aria-label="Ouvir uma dica do Foguinho" style="background:transparent;padding:0;border:0;line-height:0">
-  <svg class="foguinho" viewBox="0 0 140 170" role="img" aria-label="Foguinho, uma chama laranja com óculos e régua">
-   <defs><linearGradient id="flameBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset=".48" stop-color="#ff8b22"/><stop offset="1" stop-color="#f04424"/></linearGradient><linearGradient id="flameCore" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7b2"/><stop offset="1" stop-color="#ffbf35"/></linearGradient></defs>
-   <ellipse cx="70" cy="157" rx="35" ry="7" fill="#1b3650" opacity=".13"/>
-   <path d="M70 12 C62 31 82 34 54 53 C33 67 23 93 29 119 C34 143 51 153 72 151 C99 151 116 132 113 105 C111 83 96 72 99 51 C85 59 82 38 70 12Z" fill="url(#flameBody)" stroke="#e95a22" stroke-width="3"/>
-   <path d="M70 69 C64 83 76 87 61 100 C49 110 50 133 69 139 C86 144 99 129 94 113 C91 101 81 98 84 83 C77 90 74 79 70 69Z" fill="url(#flameCore)" opacity=".95"/>
-   <g class="foguinho-eye" fill="#27364b"><ellipse cx="57" cy="91" rx="4" ry="6"/><ellipse cx="84" cy="91" rx="4" ry="6"/></g>
-   <g fill="none" stroke="#25364c" stroke-width="3.5"><rect x="42" y="82" width="27" height="21" rx="8"/><rect x="73" y="82" width="27" height="21" rx="8"/><path d="M69 91h4M42 89l-6-3M100 89l6-3"/></g>
-   <path d="M64 113 Q70 119 77 113" fill="none" stroke="#8b3d20" stroke-width="3" stroke-linecap="round"/>
-   <g transform="translate(99 107) rotate(-18)"><rect x="0" y="0" width="10" height="43" rx="3" fill="#4d9be8" stroke="#245c9a" stroke-width="2"/><path d="M2 8h5M2 15h3M2 22h5M2 29h3M2 36h5" stroke="#fff" stroke-width="1.5"/></g>
-   <path d="M35 113 Q21 116 19 105" fill="none" stroke="#e95a22" stroke-width="8" stroke-linecap="round"/>
-   <path d="M108 116 Q119 109 119 99" fill="none" stroke="#e95a22" stroke-width="8" stroke-linecap="round"/>
-   <path d="M53 149l-5 8M88 149l5 8" stroke="#8b3d20" stroke-width="5" stroke-linecap="round"/>
-  </svg>
- </button>
+ <div class="foguinho-helper">
+  <iframe class="mascot-3d-frame" id="foguinho3DFrame" title="Foguinho 3D do EstudaPro" loading="eager" allow="autoplay"></iframe>
+ </div>
 </aside>
 <script>
 'use strict';
@@ -321,7 +309,35 @@ $('#startMath').onclick=()=>{math.table=+$('#tableChoice').value;math.index=0;ma
 // Atualiza a contagem regressiva do próximo foguinho usando o horário do dispositivo, exibido no fuso de Brasília.
 setInterval(renderFlameStatus,1000);
 $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
-// Mascote flutuante removido: sem iframe 3D nem captura de gestos.
+// Modelo 3D original do Foguinho, isolado em iframe para não interferir no aplicativo.
+(()=>{
+ const frame=document.getElementById('foguinho3DFrame');
+ if(!frame)return;
+ frame.srcdoc='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100%;height:100%;touch-action:none}</style></head><body><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script>try{
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setClearColor(0x000000,0);R.shadowMap.enabled=true;document.body.appendChild(R.domElement);
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100),V=THREE.Vector3;S.add(new THREE.HemisphereLight(0xffffff,0x443366,1.1));const sun=new THREE.DirectionalLight(0xffffff,1.05);sun.position.set(3,8,6);sun.castShadow=true;S.add(sun);const glow=new THREE.PointLight(0xff7a00,1.2,9);S.add(glow);
+ const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.48},o));const blue=mat(0x1745a5),white=mat(0xffffff),dark=mat(0x202536),yellow=mat(0xffc21a),brown=mat(0x4a2008);
+ function add(p,g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}function ball(p,r,m,x,y,z,sx=1,sy=1,sz=1){const o=add(p,new THREE.SphereGeometry(r,32,24),m,x,y,z);o.scale.set(sx,sy,sz);return o}function bone(p,r,m){return add(p,new THREE.CylinderGeometry(r,r,1,16),m)}const up=new V(0,1,0);function link(o,a,b){const d=b.clone().sub(a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=d.length();o.quaternion.setFromUnitVectors(up,d.normalize())}
+ const toy=new THREE.Group();S.add(toy);const body=new THREE.Group();toy.add(body);
+ const flame=new THREE.SphereGeometry(1,64,48),base=flame.attributes.position.array.slice(),cols=[],cc=new THREE.Color();for(let i=0;i<base.length;i+=3){cc.set(0xff5a00).lerp(new THREE.Color(0xffd21a),Math.max(0,1-Math.hypot(base[i],base[i+1]+.3)*.9));cols.push(cc.r,cc.g,cc.b)}flame.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));add(body,flame,new THREE.MeshStandardMaterial({vertexColors:true,emissive:0xff6a00,emissiveIntensity:.42,roughness:.62}),0,1.65,0);
+ function burn(t){const a=flame.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=base[i],y=base[i+1],z=base[i+2],h=Math.max(0,y),front=z>.4?.15:1,w=Math.sin(x*7+t*6)*Math.sin(z*6-t*4)*h*h*.35*front,tall=h*h*h*(.75+.35*Math.sin(x*9+z*5+t*7))*front;a[i]=x*.86*(1-h*h*.25)+w;a[i+1]=y*.86+tall;a[i+2]=z*.74*(1-h*h*.25)}flame.attributes.position.needsUpdate=true;flame.computeVertexNormals()}
+ const eyes=[];for(const x of[-.3,.3]){const e=new THREE.Group();e.position.set(x,1.75,.68);body.add(e);eyes.push(e);ball(e,.2,white,0,0,0,1,1.15,.55);ball(e,.12,brown,0,-.02,.1,1,1,.5);ball(e,.04,white,.05,.04,.17);add(body,new THREE.TorusGeometry(.27,.035,12,32),dark,x,1.76,.86);add(body,new THREE.TorusGeometry(.2,.035,10,20,Math.PI*.6),dark,x,2.0,.75).rotation.z=Math.PI*.2}
+ add(body,new THREE.BoxGeometry(.22,.05,.05),dark,0,1.8,.86);add(body,new THREE.TorusGeometry(.13,.025,8,20,Math.PI),dark,0,1.47,.79).rotation.z=Math.PI;
+ add(body,new THREE.CylinderGeometry(.45,.6,.75,32),blue,0,.82,0);add(body,new THREE.TorusGeometry(.45,.13,16,32),blue,0,1.18,0).rotation.x=Math.PI/2;
+ for(const x of[-.14,.14]){add(body,new THREE.CylinderGeometry(.022,.022,.34,8),white,x,.98,.62);ball(body,.04,white,x,.8,.62)}
+ const tc=document.createElement('canvas');tc.width=512;tc.height=128;const g=tc.getContext('2d');g.font='bold 92px Arial';g.fillStyle='#fff';g.fillText('Estuda',20,95);g.fillStyle='#ffc21a';g.fillText('Pro',20+g.measureText('Estuda').width,95);add(body,new THREE.PlaneGeometry(.82,.205),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tc),transparent:true}),0,.64,.62);add(body,new THREE.BoxGeometry(.75,.75,.35),dark,0,.85,-.6);
+ function glove(p){const h=new THREE.Group();p.add(h);ball(h,.2,white,0,0,0,1,1,.85);for(let i=0;i<3;i++)ball(h,.07,white,.08,.1-i*.1,.15,1.3,.8,1);return h}
+ const rc=document.createElement('canvas');rc.width=96;rc.height=512;const k=rc.getContext('2d');k.fillStyle='#ffc21a';k.fillRect(0,0,96,512);k.fillStyle='#4a2008';for(let y=20,i=0;y<500;y+=24,i++)k.fillRect(0,y,i%4?28:50,7);const rm=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(rc)});
+ const arms=[-1,1].map(q=>({s:q,a:bone(body,.15,blue),b:bone(body,.13,blue),h:glove(body)}));add(arms[1].h,new THREE.BoxGeometry(.24,1.35,.08),rm,-.02,.2,.1).rotation.z=-.15;
+ const legs=[-1,1].map(q=>{const shoe=new THREE.Group();toy.add(shoe);ball(shoe,.27,blue,0,.02,.1,1,.7,1.4);add(shoe,new THREE.CylinderGeometry(.28,.28,.09,24),white,0,-.12,.1).scale.z=1.4;ball(shoe,.16,white,0,-.04,.36,1.2,.7,.9);add(shoe,new THREE.BoxGeometry(.24,.05,.2),white,0,.2,.18);return{s:q,shoe,a:bone(toy,.14,dark),b:bone(toy,.13,dark),j:ball(toy,.14,dark,0,0,0)}});
+ const sparks=[];for(let i=0;i<28;i++){const p=ball(toy,.025,new THREE.MeshBasicMaterial({color:i%2?0xffb627:0xff6a00}),0,0,0);p.castShadow=false;sparks.push(p)}
+ const T=[0,.2,.35,.55,.75,.9,1],B=[0,-.35,.35,1.15,-.3,.05,0],F=[0,0,.12,1,0,0,0],A=[0,-.2,.5,1,-.15,.05,0];function key(v,p){let i=0;while(p>T[i+1])i++;let u=(p-T[i])/(T[i+1]-T[i]);u=u*u*(3-2*u);return v[i]+(v[i+1]-v[i])*u}
+ let spin=0,last=null,moved=false;const el=R.domElement;el.onpointerdown=e=>{last=e.clientX;moved=false;el.setPointerCapture(e.pointerId)};el.onpointerup=e=>{if(last!==null&&!moved)parent.postMessage({type:'foguinho-tip'},'*');last=null};el.onpointercancel=()=>last=null;el.onpointermove=e=>{if(last!==null){const dx=e.clientX-last;if(Math.abs(dx)>1)moved=true;spin+=dx*.012;last=e.clientX}};
+ function size(){const w=Math.max(1,document.body.clientWidth),h=Math.max(1,document.body.clientHeight);R.setSize(w,h);C.aspect=w/h;const d=Math.max(7.4,5.6/C.aspect);C.position.set(0,2.6,d);C.lookAt(0,1.55,0);C.updateProjectionMatrix()}addEventListener('resize',size);size();
+ R.setAnimationLoop(ms=>{const t=ms/1000,p=(t/1.8)%1,dy=key(B,p),fy=key(F,p),a=key(A,p),q=Math.max(0,-dy);body.position.y=dy+q*.08;body.scale.set(1+q*.12,1-q*.1,1+q*.12);toy.rotation.y=spin+Math.sin(t*.8)*.25;burn(t);glow.position.set(0,2+dy,1.4);eyes.forEach(e=>e.scale.y=t%3<.12?.1:1);for(const L of legs){const hip=new V(L.s*.25,.82+dy,0),foot=new V(L.s*.36,.2+fy,0),d=hip.distanceTo(foot),knee=hip.clone().add(foot).multiplyScalar(.5);knee.z+=Math.sqrt(Math.max(0,.16-d*d/4));link(L.a,hip,knee);link(L.b,knee,foot);L.j.position.copy(knee);L.shoe.position.copy(foot)}for(const m of arms){const sh=new V(m.s*.45,1.08,0),el=new V(m.s*.85,.82+a*.25,.2),hand=new V(m.s*1.02,1+a*.75,.55);link(m.a,sh,el);link(m.b,el,hand);m.h.position.copy(hand)}sparks.forEach((v,i)=>{const u=(t*.45+i*.137)%1,an=i*2.4;v.position.set(Math.cos(an)*(.8+u*.4),1+dy+u*2.2,Math.sin(an)*.8);v.scale.setScalar(1-u)});R.render(S,C)});
+ }catch(e){document.body.innerHTML='<div style="color:#fff;font:12px sans-serif;text-align:center">3D indisponível neste aparelho</div>'}</script></body></html>';
+})();
+window.addEventListener('message',e=>{if(e.source!==document.getElementById('foguinho3DFrame')?.contentWindow||e.data?.type!=='foguinho-tip')return;const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
 
 
 // Diagnóstico: monitora erros e interações reais sem disparar ações automaticamente.
