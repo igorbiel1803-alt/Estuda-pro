@@ -42,8 +42,10 @@
 @keyframes foguinho-celebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-18px) rotate(-7deg)}70%{transform:translateY(-7px) rotate(7deg)}}
 .welcome-mascot{width:150px;height:170px;margin-left:12px}
 @media(max-width:760px){.welcome-mascot{width:86px;height:100px}.teacher{right:8px;bottom:8px}.foguinho-helper{width:112px;height:132px}.teacher .speech{max-width:160px}}
-/* Mascote flutuante removido da interface. */
-#teacher{display:none!important}
+/* Foguinho aparece somente depois da autenticação. */
+#teacher{display:none}
+body.authenticated #teacher{display:flex!important}
+#teacher.hidden{display:none!important}
 /* Garante que a tela de entrada nunca permaneça no fluxo depois do login. */
 #login.hidden,body.authenticated #login{display:none!important}
 body.authenticated #app{display:block!important;min-height:100vh}
@@ -86,6 +88,24 @@ html,body{min-height:100%;overflow-x:hidden}
 <!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
 
 <button id="diagFab" type="button" aria-expanded="false">Verificar botões</button><section id="diagPanel" class="hidden" aria-live="polite"><h3>Diagnóstico do EstudaPro</h3><p>O sistema registra cliques, erros JavaScript e mudanças visíveis. Ele não envia formulários nem altera contas durante a varredura.</p><button type="button" id="diagScan">Analisar botões da tela</button><button type="button" id="diagClear">Limpar relatório</button><div id="diagSummary" class="small">Nenhuma análise executada.</div><div id="diagResults"></div></section>
+<aside id="teacher" class="teacher hidden" aria-label="Foguinho, assistente de estudos">
+ <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Eu sou o Foguinho. Vamos estudar?</div>
+ <button type="button" id="teacherMascotButton" aria-label="Ouvir uma dica do Foguinho" style="background:transparent;padding:0;border:0;line-height:0">
+  <svg class="foguinho" viewBox="0 0 140 170" role="img" aria-label="Foguinho, uma chama laranja com óculos e régua">
+   <defs><linearGradient id="flameBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset=".48" stop-color="#ff8b22"/><stop offset="1" stop-color="#f04424"/></linearGradient><linearGradient id="flameCore" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7b2"/><stop offset="1" stop-color="#ffbf35"/></linearGradient></defs>
+   <ellipse cx="70" cy="157" rx="35" ry="7" fill="#1b3650" opacity=".13"/>
+   <path d="M70 12 C62 31 82 34 54 53 C33 67 23 93 29 119 C34 143 51 153 72 151 C99 151 116 132 113 105 C111 83 96 72 99 51 C85 59 82 38 70 12Z" fill="url(#flameBody)" stroke="#e95a22" stroke-width="3"/>
+   <path d="M70 69 C64 83 76 87 61 100 C49 110 50 133 69 139 C86 144 99 129 94 113 C91 101 81 98 84 83 C77 90 74 79 70 69Z" fill="url(#flameCore)" opacity=".95"/>
+   <g class="foguinho-eye" fill="#27364b"><ellipse cx="57" cy="91" rx="4" ry="6"/><ellipse cx="84" cy="91" rx="4" ry="6"/></g>
+   <g fill="none" stroke="#25364c" stroke-width="3.5"><rect x="42" y="82" width="27" height="21" rx="8"/><rect x="73" y="82" width="27" height="21" rx="8"/><path d="M69 91h4M42 89l-6-3M100 89l6-3"/></g>
+   <path d="M64 113 Q70 119 77 113" fill="none" stroke="#8b3d20" stroke-width="3" stroke-linecap="round"/>
+   <g transform="translate(99 107) rotate(-18)"><rect x="0" y="0" width="10" height="43" rx="3" fill="#4d9be8" stroke="#245c9a" stroke-width="2"/><path d="M2 8h5M2 15h3M2 22h5M2 29h3M2 36h5" stroke="#fff" stroke-width="1.5"/></g>
+   <path d="M35 113 Q21 116 19 105" fill="none" stroke="#e95a22" stroke-width="8" stroke-linecap="round"/>
+   <path d="M108 116 Q119 109 119 99" fill="none" stroke="#e95a22" stroke-width="8" stroke-linecap="round"/>
+   <path d="M53 149l-5 8M88 149l5 8" stroke="#8b3d20" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+ </button>
+</aside>
 <script>
 'use strict';
 // Disponibiliza o manipulador antes de qualquer inicialização que possa falhar.
@@ -263,7 +283,15 @@ if(n===7)return mix([()=>mul(12,35),()=>div(8,24),()=>{const x=rand(4,18),a=rand
 return mix([()=>div(12,35),()=>{const x=rand(5,22),a=rand(3,9),b=rand(4,30);return make(`Resolva: ${a}x + ${b} = ${a*x+b}. Qual é x?`,x,`Subtraia ${b} dos dois lados e depois divida por ${a}. x = ${x}.`)},()=>{const a=rand(3,12),b=rand(3,12);return make(`Quanto é ${a}² + ${b}?`,a*a+b,`Primeiro calcule ${a}² = ${a*a}; depois some ${b}.`) }]);
 }
 function openSubject(name,taskId=null){const qs=name==='Matemática'?makeMathActivity(state.year):(bank[name]||bank['Leitura']);quiz={name,taskId,questions:qs,index:0,correct:0,locked:false};$('#activityTitle').textContent=name;$('#activitySubtitle').textContent=`Atividade de ${state.year} • responda às três questões`;showView('activity');showActivityQuestion()}
-function foguinhoTalk(message,kind='help'){/* Mascote removido da interface. */}
+function foguinhoTalk(message,kind='help'){
+ const mascot=$('#teacher'),bubble=$('#teacherSpeech');
+ if(!mascot||!bubble||!document.body.classList.contains('authenticated'))return;
+ bubble.textContent=message;
+ mascot.classList.toggle('helping',kind==='success'||kind==='help');
+ mascot.classList.remove('hidden');
+ clearTimeout(window.foguinhoSpeechTimer);
+ window.foguinhoSpeechTimer=setTimeout(()=>mascot.classList.remove('helping'),2400);
+}
 function showActivityQuestion(){const q=quiz.questions[quiz.index];quiz.locked=false;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}">${o}</button>`).join('');$('#activityFeedback').innerHTML='';$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;if(correct){quiz.correct++;b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')})}
 $('#nextActivity').onclick=()=>{if(!quiz||!quiz.locked)return;quiz.index++;showActivityQuestion()};$('#finishActivity').onclick=()=>{if(!quiz||!quiz.locked)return;const {name,taskId,correct,questions}=quiz;const resultTitle=`${name}: ${correct}/${questions.length} acertos`;completeTask(taskId,resultTitle);quiz=null;renderHome();renderProfile();renderHistory();showView('home');window.scrollTo({top:0,behavior:'smooth'});foguinhoTalk(`Parabéns! Você concluiu ${name}. Voltamos ao início para você acompanhar seu progresso.`,'success');};
 function showView(v){$$('.view').forEach(x=>x.classList.remove('active'));const target=$('#view-'+v);if(target)target.classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=({home:'Início',subjects:'Matérias',activity:'Atividade',tabuada:'Treino de tabuada',profile:'Meu perfil',history:'Meu histórico'})[v]||'EstudaPro';$('#sidebar').classList.remove('open')}
@@ -272,7 +300,7 @@ function renderHistory(){$('#historyList').innerHTML=state.history.length?state.
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
-function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});$('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus()}
+function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});$('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));foguinhoTalk((hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite')+', '+state.name+'! Eu sou o Foguinho. Vou acompanhar seus estudos e ajudar você a entender as atividades. Toque em mim quando quiser uma dica.','success')}
 function showLoginNotice(message){const box=$('#loginNotice');if(!box)return;box.textContent=message;box.hidden=false;}
 $('#createAccountBtn').addEventListener('click',()=>{
  usernameAuthMode=usernameAuthMode==='login'?'register':'login';
@@ -292,6 +320,7 @@ function showMathQuestion(){const q=math.questions[math.index];math.answered=fal
 $('#startMath').onclick=()=>{math.table=+$('#tableChoice').value;math.index=0;math.correct=0;makeQuestions();$('#mathSetup').classList.add('hidden');$('#mathResult').classList.add('hidden');$('#mathRun').classList.remove('hidden');showMathQuestion()};$('#nextMath').onclick=()=>{if(!math.answered)return;if(math.index<9){math.index++;showMathQuestion()}else{const stamp=brDateTime();state.history.unshift({title:`Tabuada do ${math.table}: ${math.correct}/10 acertos`,date:stamp,type:'Tabuada'});if(!state.mathDaily)state.mathDaily={};const today=dateKey();state.mathDaily[today]=(state.mathDaily[today]||0)+math.correct;save();renderHistory();$('#mathRun').classList.add('hidden');$('#mathResult').classList.remove('hidden');$('#mathResult').innerHTML=`<h2>Treino concluído</h2><p>Você acertou <b>${math.correct} de 10</b> questões.</p><p class="small">Meta diária: ${Math.min(10,state.mathDaily[today])} de 10 acertos registrados hoje. Conclusão: ${stamp}.</p><button class="primary" id="again">Novo treino</button>`;$('#again').onclick=()=>{$('#mathResult').classList.add('hidden');$('#mathSetup').classList.remove('hidden')}}};
 // Atualiza a contagem regressiva do próximo foguinho usando o horário do dispositivo, exibido no fuso de Brasília.
 setInterval(renderFlameStatus,1000);
+$('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
 // Mascote flutuante removido: sem iframe 3D nem captura de gestos.
 
 
