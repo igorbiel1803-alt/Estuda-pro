@@ -280,7 +280,7 @@ function completeTask(id,title){
  save();renderHome();renderProfile();renderHistory();renderNotices();renderLearningOverview();
 }
 function makeMathActivity(year){
-const n=Number(year),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const n=Number.parseInt(String(year),10)||1,rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const make=(q,a,e)=>{const wrong=new Set();while(wrong.size<3){let v=a+rand(-Math.max(4,Math.ceil(Math.abs(a)*.25)),Math.max(4,Math.ceil(Math.abs(a)*.25)));if(v!==a)wrong.add(v)}const opts=[String(a),...Array.from(wrong,String)].sort(()=>Math.random()-.5);return {q,o:opts,a:String(a),e}};
 const add=(lo,hi)=>{const a=rand(lo,hi),b=rand(lo,hi);return make(`Quanto é ${a} + ${b}?`,a+b,`Some ${a} com ${b}. O resultado é ${a+b}.`)};
 const sub=(lo,hi)=>{let a=rand(lo,hi),b=rand(lo,a);return make(`Quanto é ${a} − ${b}?`,a-b,`Faça ${a} menos ${b}. O resultado é ${a-b}.`)};
