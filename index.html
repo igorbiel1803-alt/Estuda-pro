@@ -90,7 +90,7 @@ html,body{min-height:100%;overflow-x:hidden}
 'use strict';
 // Disponibiliza o manipulador antes de qualquer inicialização que possa falhar.
 window.authenticateUsername=authenticateUsername;
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const TZ='America/Sao_Paulo', STORE='estudapro_accounts_v2', ACTIVE='estudapro_active_v2';
 const subjects=[['Matemática','➗','math'],['Português','📖','port'],['Ciências','🔬','sci'],['História','🏛️','hist'],['Geografia','🌎','geo'],['Arte','🎨','arts'],['Inglês','🔤','english'],['Leitura','📚','extra']];
 const bank={
