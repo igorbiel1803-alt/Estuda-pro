@@ -192,7 +192,13 @@ async function authenticateUsername(e){
  try{
   await requireSupabase();
   const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:registering?'register':'login',username,password,displayName:name,year}});
-  if(error)throw new Error(error.message||'Falha ao comunicar com o servidor de autenticação.');
+  if(error){
+   let detail='';
+   if(error.context&&typeof error.context.json==='function'){
+    try{const payload=await error.context.json();detail=payload?.error||payload?.message||'';}catch(_){}
+   }
+   throw new Error(detail||error.message||'Falha ao comunicar com o servidor de autenticação.');
+  }
   if(data?.error)throw new Error(data.error);
   if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('O servidor não retornou uma sessão válida. Tente novamente.');
   const {data:sessionData,error:setError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
