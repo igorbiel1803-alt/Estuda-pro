@@ -57,13 +57,13 @@ html,body{min-height:100%;overflow-x:hidden}
  <section class="login-art"><div class="brand">Estuda<span>Pro</span></div><h1>Aprender hoje.<br>Conquistar amanhã.</h1><p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p><div class="book-stack">📘 ✏️ 📚</div></section>
  <section class="login-panel"><div class="login-box"><div class="brand">Estuda<span>Pro</span></div><div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div><h2>Bem-vindo ao EstudaPro</h2><p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
  <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
-  <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de login não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
-   <div class="field"><label for="studentUsername">Nome de usuário exclusivo</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
+  <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
+   <div class="field"><label for="studentUsername">E-mail</label><input id="studentUsername" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="voce@exemplo.com" required></div>
    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
    <div class="field"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
    <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
    <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
-   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
+   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o e-mail e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
   </form>
  <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p><p class="muted-note">Qualquer aluno do 1º ao 9º ano pode participar. Se ainda não tem conta, toque em “Criar conta de aluno” para se cadastrar gratuitamente. <span class="legal-links">Privacidade · Termos</span></p></div></section>
 </div>
@@ -183,22 +183,33 @@ async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireS
 let usernameAuthMode='login';
 async function authenticateUsername(e){
  e.preventDefault();
- const username=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value;
- if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('Use de 3 a 24 caracteres: letras sem acento, números, ponto, hífen ou underline.');return;}
- if(password.length<8){showLoginNotice('A senha precisa ter pelo menos 8 caracteres.');return;}
+ const email=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value;
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>254){showLoginNotice('Informe um endereço de e-mail válido.');return;}
+ if(password.length<8||password.length>72){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
  if(usernameAuthMode==='register'&&name.length<2){showLoginNotice('Informe o nome completo do aluno.');return;}
- const submit=$('#usernameSubmit');submit.disabled=true;submit.textContent=usernameAuthMode==='register'?'Criando conta…':'Entrando…';
+ const submit=$('#usernameSubmit'),registering=usernameAuthMode==='register';
+ submit.disabled=true;submit.textContent=registering?'Criando conta…':'Entrando…';
  try{
   await requireSupabase();
-  const response=await fetch(SUPABASE_URL+'/functions/v1/username-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:usernameAuthMode==='register'?'register':'login',username,password,displayName:name,year:parseInt(year,10)})});
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.error||'Não foi possível autenticar.');
-  const {data,error}=await supabase.auth.setSession(result.session);
-  if(error)throw error;
-  try{if(window.isSecureContext&&'PasswordCredential'in window&&navigator.credentials?.store){const savedCredential=new PasswordCredential({id:username,password,name:name||username});await navigator.credentials.store(savedCredential);}}catch(saveError){console.info('O gerenciador de senhas do navegador não está disponível ou recusou o armazenamento.',saveError);}
-  await ensureProfile(data.user,usernameAuthMode==='register'?name:'',year);
- }catch(err){showLoginNotice(err.message||'Não foi possível entrar. Confira os dados e tente novamente.');}
- finally{submit.disabled=false;submit.textContent=usernameAuthMode==='register'?'Criar minha conta':'Entrar no EstudaPro';}
+  if(registering){
+   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name,school_year:parseInt(year,10)}}});
+   if(error)throw error;
+   if(!data.session){
+    showLoginNotice('Cadastro iniciado. Confira a caixa de entrada do e-mail e confirme o endereço para ativar sua conta. Depois, volte e entre com o mesmo e-mail e senha.');
+    return;
+   }
+   await ensureProfile(data.user,name,year);
+  }else{
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await ensureProfile(data.user,'',year);
+  }
+ }catch(err){
+  const message=err?.message||'Não foi possível concluir o acesso. Confira os dados e tente novamente.';
+  showLoginNotice(/already registered|already been registered|user already registered/i.test(message)?'Este e-mail já possui uma conta. Use Entrar ou recupere sua senha.':message);
+ }finally{
+  submit.disabled=false;submit.textContent=usernameAuthMode==='register'?'Criar minha conta':'Entrar no EstudaPro';
+ }
 }
 async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
 async function initializeAuth(){await requireSupabase();const {data,error}=await supabase.auth.getSession();if(error)throw error;if(data.session?.user){await ensureProfile(data.session.user,'',$('#studentYear').value);}supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){authUser=null;state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}else if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);}})}
