@@ -26,6 +26,23 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+      - name: Validar HTML e JavaScript antes da publicação
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('Nenhum script encontrado no HTML.');
+          for (const [index, match] of scripts.entries()) {
+            try { new Function(match[1]); }
+            catch (error) { throw new Error('Erro de sintaxe no script ' + (index + 1) + ': ' + error.message); }
+          }
+          const required = ['loginForm','view-home','view-subjects','view-activity','view-profile','view-history','view-help','dailyCompletionMessage','learningOverview','teacher'];
+          for (const id of required) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Elemento obrigatório ausente: ' + id);
+          }
+          console.log('Validação concluída: ' + scripts.length + ' script(s), elementos essenciais presentes.');
+          NODE
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
         with:
