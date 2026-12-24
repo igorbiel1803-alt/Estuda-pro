@@ -156,15 +156,24 @@ function keyFor(name,year){return String(name||'').trim().toLocaleLowerCase('pt-
 function save(){if(!state||!authUser)return;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{const {error}=await supabase.from('profiles').upsert({id:authUser.id,display_name:state.name,school_year:parseInt(state.year,10),student_data:state,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)console.error('Falha ao sincronizar progresso:',error.message)}catch(err){console.error('Falha ao sincronizar progresso:',err)}},500)}
 async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireSupabase();
  const {data:profile,error}=await supabase.from('profiles').select('id,display_name,school_year,student_data').eq('id',user.id).maybeSingle();
- if(error)throw error;
- if(profile&&profile.student_data&&Object.keys(profile.student_data).length){state=profile.student_data;state.name=profile.display_name||state.name;state.year=(profile.school_year||parseInt(state.year,10))+'º ano';}
- else{
-  const metadata=user.user_metadata||{},name=profile?.display_name||nameHint||metadata.display_name||metadata.full_name||metadata.name||'Estudante',year=String(profile?.school_year||yearHint||metadata.school_year||'1º ano');
+ if(error)throw new Error('Sua conta foi autenticada, mas não foi possível carregar o perfil: '+error.message);
+ if(profile&&profile.student_data&&Object.keys(profile.student_data).length){
+  state=profile.student_data;
+  state.name=profile.display_name||state.name;
+  state.year=String(profile.school_year||parseInt(state.year,10)||1)+'º ano';
+ }else{
+  const metadata=user.user_metadata||{};
+  const name=profile?.display_name||nameHint||metadata.display_name||metadata.full_name||metadata.name||'Estudante';
+  const yearNumber=parseInt(String(profile?.school_year||yearHint||metadata.school_year||1),10)||1;
+  const year=yearNumber+'º ano';
   const legacy=readAccounts()[keyFor(name,year)];
   state=legacy&&legacy.data?JSON.parse(JSON.stringify(legacy.data)):freshState(name,year);
   state.name=name;state.year=year;
-  const {error:saveError}=await supabase.from('profiles').upsert({id:user.id,display_name:name,school_year:parseInt(year,10),student_data:state},{onConflict:'id'});
-  if(saveError)throw saveError;
+  const profileData={display_name:name,school_year:yearNumber,student_data:state};
+  const saved=profile
+   ?await supabase.from('profiles').update(profileData).eq('id',user.id)
+   :await supabase.from('profiles').insert({id:user.id,...profileData});
+  if(saved.error)throw new Error('Sua conta foi autenticada, mas não foi possível preparar seu perfil: '+saved.error.message);
  }
  if(!state.doneByDate)state.doneByDate={};if(!state.completedDays)state.completedDays=[];if(!state.history)state.history=[];if(!state.notifications)state.notifications=[];if(!state.flameAwards)state.flameAwards=[];migrateFlames();
  authUser=user;accountKey=user.id;save();enterApp();
