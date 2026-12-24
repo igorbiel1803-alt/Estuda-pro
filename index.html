@@ -168,9 +168,27 @@ function renderCalendar(){const today=dateKey();const earned=new Set((state.flam
 function addNotice(title,body){state.notifications=state.notifications||[];state.notifications.unshift({title,body,at:brDateTime(),read:false});state.notifications=state.notifications.slice(0,40);$('#bell').classList.add('new')}
 function renderSubjects(target){$(target).innerHTML=subjects.map(([name,icon,cls])=>`<button class="subject ${cls}" data-subject="${name}"><span class="symbol">${icon}</span><div><strong>${name}</strong><br><small>Estudar agora</small></div></button>`).join('')}
 
-function renderHome(){const tasks=tasksForYear(),done=currentDone();if(tasks===null){$('#taskProgress').style.width='0%';$('#taskPercent').textContent='—';$('#taskProgressText').textContent='Atividades disponíveis para o seu ano escolar';$('#dailyTasks').innerHTML='<div class="panel small">As tarefas do 4º ano ainda não foram definidas. Nenhuma sequência será alterada até essa regra ser configurada.</div>'}else{const count=tasks.filter(t=>done.includes(t.id)).length,pct=tasks.length?Math.round(count/tasks.length*100):0;$('#taskProgress').style.width=pct+'%';$('#taskPercent').textContent=pct+'%';$('#taskProgressText').textContent=`${count} de ${tasks.length} concluídas`;
-$('#dailyTasks').innerHTML=tasks.map(t=>{const yes=done.includes(t.id);return `<div class="task ${yes?'done':''}"><div class="task-left"><div class="task-ico">${t.icon}</div><div><strong>${t.title}</strong><div class="small">${yes?'Concluída hoje':'Disponível para hoje'}</div></div></div><button class="pill ${yes?'done':''}" data-task="${t.id}" ${yes?'disabled':''}>${yes?'Concluída':'Começar'}</button></div>`}).join('')}
-updateStreak();$('#streakCount').textContent=state.streak;$('#streakBig').textContent=state.streak;$('#recordCount').textContent=state.record+' foguinhos';const cycle=state.streak%7;$('#cycleLabel').textContent=`${cycle}/7`;$('#cycleFill').style.width=(cycle/7*100)+'%';$('#cycleNext').textContent=`Próximo marco: ${state.streak<7?7:state.streak+(7-cycle||7)}`;renderCalendar();}
+function renderHome(){
+ const tasks=tasksForYear(),done=currentDone();
+ const count=tasks.filter(t=>done.includes(t.id)).length;
+ const pct=tasks.length?Math.round(count/tasks.length*100):0;
+ $('#taskProgress').style.width=pct+'%';
+ $('#taskPercent').textContent=pct+'%';
+ $('#taskProgressText').textContent=`${count} de ${tasks.length} concluídas`;
+ $('#dailyTasks').innerHTML=tasks.map(t=>{
+  const yes=done.includes(t.id);
+  return `<div class="task ${yes?'done':''}"><div class="task-left"><div class="task-ico">${t.icon}</div><div><strong>${t.title}</strong><div class="small">${yes?'Concluída hoje':'Disponível para hoje'}</div></div></div><button class="pill ${yes?'done':''}" data-task="${t.id}" ${yes?'disabled':''}>${yes?'Concluída':'Começar'}</button></div>`;
+ }).join('');
+ updateStreak();
+ $('#streakCount').textContent=state.streak;
+ $('#streakBig').textContent=state.streak;
+ $('#recordCount').textContent=state.record+' foguinhos';
+ const cycle=state.streak%7;
+ $('#cycleLabel').textContent=`${cycle}/7`;
+ $('#cycleFill').style.width=(cycle/7*100)+'%';
+ $('#cycleNext').textContent=`Próximo marco: ${state.streak<7?7:state.streak+(7-cycle||7)}`;
+ renderCalendar();
+}
 function completeTask(id,title){const today=dateKey(),stamp=new Date();if(id){state.doneByDate[today]=state.doneByDate[today]||[];if(state.doneByDate[today].includes(id))return;state.doneByDate[today].push(id);}state.history.unshift({title:title||'Matéria concluída',date:brDateTime(stamp),type:'Atividade'});const last=state.lastFlameAt?new Date(state.lastFlameAt).getTime():0,elapsed=stamp.getTime()-last;if(!last||elapsed>=86400000){state.lastFlameAt=stamp.toISOString();state.flameAwards=state.flameAwards||[];state.flameAwards.push({at:state.lastFlameAt,date:dateKey(stamp)});state.completedDays=state.completedDays||[];if(!state.completedDays.includes(dateKey(stamp)))state.completedDays.push(dateKey(stamp));state.completedDays.sort();updateStreak();addNotice('Foguinho conquistado!','Você concluiu uma matéria e conquistou um foguinho. O próximo ficará disponível após 24 horas completas.');let msg='Muito bem! Você concluiu uma matéria e conquistou um foguinho!';if(state.streak===3 || state.streak>=7 && state.streak%7===0 || state.streak===30 || state.streak===100){msg=state.streak===3?'Três foguinhos conquistados! Você está criando uma ótima sequência!':`Você completou ${state.streak} dias de sequência! Seu próximo ciclo de 7 dias já começou!`;addNotice(`Conquista de ${state.streak} dias`,msg);const mascot=document.querySelector('.flame-mascot');if(mascot){mascot.classList.remove('flame-award-pop');void mascot.offsetWidth;mascot.classList.add('flame-award-pop')}}foguinhoTalk(msg,'success');}else{const falta=86400000-elapsed;foguinhoTalk(`Matéria concluída! Seu próximo foguinho estará disponível em ${remainingText(falta)}. Continue estudando!`,'success');}save();renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();}
 function makeMathActivity(year){
 const n=Number(year),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
