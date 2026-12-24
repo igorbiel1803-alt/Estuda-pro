@@ -130,7 +130,21 @@ const SUPABASE_URL='https://ylrsammepgzyopdmlspu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iyZolJm0sTqz2j_Xu_Yq9w_Gl1PFk4i';
 let supabase=null, supabaseLoadPromise=null;
 function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return supabase;}return null;}
-async function requireSupabase(){if(initSupabaseClient())return supabase;if(!supabaseLoadPromise){supabaseLoadPromise=new Promise((resolve,reject)=>{let settled=false;const finish=(err)=>{if(settled)return;settled=true;clearInterval(check);err?reject(err):resolve(supabase)};const check=setInterval(()=>{try{if(initSupabaseClient())finish()}catch(e){finish(e)}},100);setTimeout(()=>finish(new Error('Não foi possível carregar a autenticação. Confira a internet e tente novamente.')),12000);const fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';fallback.async=true;fallback.onerror=()=>{};fallback.onload=()=>{try{if(initSupabaseClient())finish()}catch(e){finish(e)}};document.head.appendChild(fallback);});}return await supabaseLoadPromise;}
+async function requireSupabase(){
+ if(initSupabaseClient())return supabase;
+ if(!supabaseLoadPromise){
+  supabaseLoadPromise=(async()=>{
+   const waitForGlobal=(ms)=>new Promise(resolve=>{const began=Date.now();const timer=setInterval(()=>{try{if(initSupabaseClient()){clearInterval(timer);resolve(supabase)}else if(Date.now()-began>=ms){clearInterval(timer);resolve(null)}}catch(e){clearInterval(timer);resolve(null)}},100)});
+   const loadScript=(src)=>new Promise((resolve,reject)=>{const script=document.createElement('script');let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);err?reject(err):resolve()};const timer=setTimeout(()=>finish(new Error('Tempo esgotado ao carregar '+src)),9000);script.src=src;script.async=true;script.onload=()=>finish();script.onerror=()=>finish(new Error('Falha de rede ao carregar '+src));document.head.appendChild(script)});
+   const errors=[];
+   try{await loadScript('https://unpkg.com/@supabase/supabase-js@2');if(initSupabaseClient())return supabase}catch(e){errors.push(e.message)}
+   try{const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');window.supabase=mod;if(initSupabaseClient())return supabase}catch(e){errors.push('jsDelivr ESM: '+e.message)}
+   try{const mod=await import('https://esm.sh/@supabase/supabase-js@2');window.supabase=mod;if(initSupabaseClient())return supabase}catch(e){errors.push('esm.sh: '+e.message)}
+   throw new Error('Não foi possível carregar a autenticação. Verifique a conexão e tente novamente. '+errors.join(' | '));
+  })();
+ }
+ return await supabaseLoadPromise;
+}
 let authUser=null,saveTimer=null,recoveryMode=false;
 function readAccounts(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return {}}}
 function keyFor(name,year){return String(name||'').trim().toLocaleLowerCase('pt-BR')+'|'+year}
