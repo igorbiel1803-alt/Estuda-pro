@@ -58,12 +58,12 @@ html,body{min-height:100%;overflow-x:hidden}
  <section class="login-panel"><div class="login-box"><div class="brand">Estuda<span>Pro</span></div><div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div><h2>Bem-vindo ao EstudaPro</h2><p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
  <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
   <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
-   <div class="field"><label for="studentUsername">E-mail</label><input id="studentUsername" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="voce@exemplo.com" required></div>
+   <div class="field"><label for="studentUsername">Nome de usuário</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
    <div class="field"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
    <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
    <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
-   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o e-mail e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
+   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
   </form>
  <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p><p class="muted-note">Qualquer aluno do 1º ao 9º ano pode participar. Se ainda não tem conta, toque em “Criar conta de aluno” para se cadastrar gratuitamente. <span class="legal-links">Privacidade · Termos</span></p></div></section>
 </div>
@@ -183,30 +183,24 @@ async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireS
 let usernameAuthMode='login';
 async function authenticateUsername(e){
  e.preventDefault();
- const email=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value;
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>254){showLoginNotice('Informe um endereço de e-mail válido.');return;}
+ const username=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value;
+ if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.');return;}
  if(password.length<8||password.length>72){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
  if(usernameAuthMode==='register'&&name.length<2){showLoginNotice('Informe o nome completo do aluno.');return;}
  const submit=$('#usernameSubmit'),registering=usernameAuthMode==='register';
  submit.disabled=true;submit.textContent=registering?'Criando conta…':'Entrando…';
  try{
   await requireSupabase();
-  if(registering){
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name,school_year:parseInt(year,10)}}});
-   if(error)throw error;
-   if(!data.session){
-    showLoginNotice('Cadastro iniciado. Confira a caixa de entrada do e-mail e confirme o endereço para ativar sua conta. Depois, volte e entre com o mesmo e-mail e senha.');
-    return;
-   }
-   await ensureProfile(data.user,name,year);
-  }else{
-   const {data,error}=await supabase.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   await ensureProfile(data.user,'',year);
-  }
+  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:registering?'register':'login',username,password,displayName:name,year}});
+  if(error)throw new Error(error.message||'Falha ao comunicar com o servidor de autenticação.');
+  if(data?.error)throw new Error(data.error);
+  if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('O servidor não retornou uma sessão válida. Tente novamente.');
+  const {data:sessionData,error:setError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+  if(setError)throw setError;
+  if(!sessionData?.user)throw new Error('A sessão foi criada, mas o usuário não foi carregado. Entre novamente.');
+  await ensureProfile(sessionData.user,registering?name:'',year);
  }catch(err){
-  const message=err?.message||'Não foi possível concluir o acesso. Confira os dados e tente novamente.';
-  showLoginNotice(/already registered|already been registered|user already registered/i.test(message)?'Este e-mail já possui uma conta. Use Entrar ou recupere sua senha.':message);
+  showLoginNotice(err?.message||'Não foi possível concluir o acesso. Confira o nome e a senha.');
  }finally{
   submit.disabled=false;submit.textContent=usernameAuthMode==='register'?'Criar minha conta':'Entrar no EstudaPro';
  }
