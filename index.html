@@ -57,7 +57,7 @@ html,body{min-height:100%;overflow-x:hidden}
  <section class="login-art"><div class="brand">Estuda<span>Pro</span></div><h1>Aprender hoje.<br>Conquistar amanhã.</h1><p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p><div class="book-stack">📘 ✏️ 📚</div></section>
  <section class="login-panel"><div class="login-box"><div class="brand">Estuda<span>Pro</span></div><div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div><h2>Bem-vindo ao EstudaPro</h2><p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
  <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
-  <form id="loginForm" class="email-form">
+  <form id="loginForm" class="email-form" autocomplete="on">
    <div class="field"><label for="studentUsername">Nome de usuário exclusivo</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
    <div class="field"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
@@ -184,7 +184,7 @@ async function authenticateUsername(e){
   if(!response.ok)throw new Error(result.error||'Não foi possível autenticar.');
   const {data,error}=await supabase.auth.setSession(result.session);
   if(error)throw error;
-  try{if(window.PasswordCredential&&navigator.credentials?.store){await navigator.credentials.store(new PasswordCredential($('#loginForm')));}}catch(saveError){console.info('O navegador não ofereceu armazenamento de senha nesta sessão.',saveError);}
+  try{if(window.isSecureContext&&'PasswordCredential'in window&&navigator.credentials?.store){const savedCredential=new PasswordCredential({id:username,password,name:name||username});await navigator.credentials.store(savedCredential);}}catch(saveError){console.info('O gerenciador de senhas do navegador não está disponível ou recusou o armazenamento.',saveError);}
   await ensureProfile(data.user,usernameAuthMode==='register'?name:'',year);
  }catch(err){showLoginNotice(err.message||'Não foi possível entrar. Confira os dados e tente novamente.');}
  finally{submit.disabled=false;submit.textContent=usernameAuthMode==='register'?'Criar minha conta':'Entrar no EstudaPro';}
