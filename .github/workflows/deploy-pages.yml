@@ -37,7 +37,7 @@ jobs:
             try { new Function(match[1]); }
             catch (error) { throw new Error('Erro de sintaxe no script ' + (index + 1) + ': ' + error.message); }
           }
-          const invalidCollectionCalls = [...html.matchAll(/\$\(\s*(['"`])[^'"`]*\1\s*\)\.(?:find|forEach|map|filter|some|every)\s*\(/g)];
+          const invalidCollectionCalls = [...html.matchAll(/(?<!\$)\$\(\s*(['"`])[^'"`]*\1\s*\)\.(?:find|forEach|map|filter|some|every)\s*\(/g)];
           if (invalidCollectionCalls.length) throw new Error('Uso de método de coleção em querySelector: use querySelectorAll.');
           if (!html.includes("const correctButton=$$('#activityAnswers [data-choice]').find")) throw new Error('A busca da alternativa correta precisa usar querySelectorAll.');
           const required = ['loginForm','usernameSubmit','createAccountBtn','view-home','view-subjects','view-activity','view-tabuada','view-profile','view-history','view-help','dailyTasks','activityAnswers','finishActivity','mathAnswers','dailyCompletionMessage','learningOverview','teacher','diagScan','diagClear'];
