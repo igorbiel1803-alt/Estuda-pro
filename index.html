@@ -433,7 +433,7 @@ function renderHome(){
  $('#cycleFill').style.width=(cycle/7*100)+'%';
  $('#cycleNext').textContent=`Próximo marco: ${state.streak<7?7:state.streak+(7-cycle||7)}`;
  renderCalendar();
- renderLearningOverview();renderSubjects('#homeSubjects');renderSubjects('#allSubjects');
+ renderLearningOverview();renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderCurriculum();
 }
 function completeTask(id,title){
  const today=dateKey(),stamp=new Date(),previousStreak=calcStreak();
