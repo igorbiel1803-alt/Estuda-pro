@@ -93,6 +93,25 @@ Deno.serve(async (req: Request) => {
       return json({ children: data || [] });
     }
 
+    if (action === "reset_student_password") {
+      if (profile.account_type !== "guardian") return json({ error: "Apenas responsáveis podem redefinir a senha de alunos." }, 403);
+      const studentId = String(body.student_id || "");
+      const newPassword = String(body.password || "");
+      if (!/^[0-9a-f-]{36}$/i.test(studentId)) return json({ error: "Aluno inválido." }, 400);
+      if (newPassword.length < 8 || newPassword.length > 72) return json({ error: "A nova senha deve ter entre 8 e 72 caracteres." }, 400);
+      const { data: contact, error: contactError } = await admin.from("guardian_contacts")
+        .select("email_verified_at").eq("guardian_id", user.id).maybeSingle();
+      if (contactError) throw contactError;
+      if (!contact?.email_verified_at) return json({ error: "Confirme o e-mail do responsável antes de redefinir senhas." }, 403);
+      const { data: link, error: linkError } = await admin.from("guardian_student_links").select("id")
+        .eq("guardian_id", user.id).eq("student_id", studentId).eq("status", "active").maybeSingle();
+      if (linkError) throw linkError;
+      if (!link) return json({ error: "Este aluno não está vinculado à sua conta." }, 403);
+      const { error: updateError } = await admin.auth.admin.updateUserById(studentId, { password: newPassword });
+      if (updateError) throw updateError;
+      return json({ password_updated: true });
+    }
+
     if (action === "revoke_link") {
       if (profile.account_type !== "guardian") return json({ error: "Apenas responsáveis podem remover vínculos." }, 403);
       const studentId = String(body.student_id || "");
