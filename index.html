@@ -32,20 +32,12 @@
 @keyframes award-pop{0%{transform:scale(.7);filter:brightness(1)}55%{transform:scale(1.25);filter:brightness(1.2)}100%{transform:scale(1);filter:none}}
 
 
-.teacher{position:fixed;right:22px;bottom:18px;z-index:8;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:pan-y}
+.teacher{position:fixed;right:22px;bottom:18px;z-index:30;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:none}
 .teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}
-.foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite;touch-action:pan-y;cursor:grab;user-select:none}.teacher.drag-mode .foguinho-helper{touch-action:none}.mascot-move-toggle{position:absolute;right:0;top:-24px;padding:5px 10px;border-radius:9px;background:#1457a6;color:#fff;font-size:11px;font-weight:800;box-shadow:0 3px 10px #17395c24}.teacher.drag-mode .mascot-move-toggle{background:#e84b55}
-.foguinho-helper .foguinho-2d{width:100%;height:100%;display:block;overflow:visible;pointer-events:none;animation:foguinho-2d-bob 2.2s ease-in-out infinite;transform-origin:50% 90%}.foguinho-2d-body{transform-origin:50% 90%;animation:foguinho-2d-sway 2.8s ease-in-out infinite}.foguinho-2d-arm{transform-origin:145px 158px;animation:foguinho-2d-wave 2.4s ease-in-out infinite}.foguinho-2d-arm-left{transform-origin:43px 148px;animation:foguinho-2d-wave-left 3.2s ease-in-out infinite}@keyframes foguinho-2d-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes foguinho-2d-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}@keyframes foguinho-2d-wave{0%,72%,100%{transform:rotate(0)}82%{transform:rotate(-12deg)}91%{transform:rotate(8deg)}}@keyframes foguinho-2d-wave-left{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
-.teacher.helping .foguinho-helper{animation:foguinho-celebrate .65s ease-in-out 2}
+.foguinho-helper{width:170px;height:190px;flex:0 0 170px;cursor:grab;touch-action:none;user-select:none}
+.foguinho-helper iframe{display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
 .teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}
-@keyframes foguinho-helper-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes foguinho-celebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-18px) rotate(-7deg)}70%{transform:translateY(-7px) rotate(7deg)}}
-.welcome-mascot{width:150px;height:170px;margin-left:12px}
-@media(max-width:760px){.welcome-mascot{width:86px;height:100px}.teacher{right:8px;bottom:8px}.foguinho-helper{width:112px;height:132px}.teacher .speech{max-width:160px}}
-/* Foguinho aparece somente depois da autenticação. */
-#teacher{display:none}
-body.authenticated #teacher{display:flex!important}
-#teacher.hidden{display:none!important}
+@media(max-width:760px){.teacher{right:8px;bottom:8px}.teacher .speech{max-width:145px;font-size:11px}.foguinho-helper{width:118px;height:145px;flex-basis:118px}}
 /* Garante que a tela de entrada nunca permaneça no fluxo depois do login. */
 #login.hidden,body.authenticated #login{display:none!important}
 body.authenticated #app{display:block!important;min-height:100vh}
@@ -95,51 +87,10 @@ html,body{min-height:100%;overflow-x:hidden}
 </div></main></div></div>
 <!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
 
-<aside id="teacher" class="teacher hidden" aria-label="Foguinho, assistente de estudos">
- <button type="button" id="teacherMoveToggle" class="mascot-move-toggle" aria-pressed="false" title="Ativar modo para mover o Foguinho">Mover</button>
- <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Eu sou o Foguinho. Vamos estudar?</div>
- <div class="foguinho-helper" role="img" aria-label="Foguinho, mascote em forma de chama com óculos e régua">
-  <svg class="foguinho-2d" viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-   <defs>
-    <linearGradient id="foguinhoOuter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf45"/><stop offset=".48" stop-color="#ff792d"/><stop offset="1" stop-color="#ed3e32"/></linearGradient>
-    <linearGradient id="foguinhoInner" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff08a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient>
-    <linearGradient id="foguinhoRuler" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#ffb72c"/></linearGradient>
-    <filter id="foguinhoShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#183b64" flood-opacity=".22"/></filter>
-   </defs>
-   <ellipse cx="90" cy="195" rx="43" ry="8" fill="#17395c" opacity=".12"/>
-   <g class="foguinho-2d-body" filter="url(#foguinhoShadow)">
-    <path d="M91 178C54 178 29 151 34 115c3-23 19-35 25-60 10 10 13 19 14 29C91 62 93 36 119 15c-2 28 13 40 23 61 19 39 5 102-51 102Z" fill="url(#foguinhoOuter)" stroke="#d94b2e" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M91 166c-23 0-38-17-34-40 3-15 14-24 20-39 6 12 8 18 8 25 11-12 16-22 19-35 20 20 29 36 25 58-3 19-18 31-38 31Z" fill="url(#foguinhoInner)"/>
-    <path d="M72 153c-8-9-7-20-1-29 5 8 9 11 17 14 0 9-7 16-16 15Z" fill="#fff4b2" opacity=".75"/>
-    <g class="foguinho-2d-face">
-     <ellipse cx="72" cy="105" rx="8" ry="11" fill="#fff"/>
-     <ellipse cx="108" cy="105" rx="8" ry="11" fill="#fff"/>
-     <ellipse cx="74" cy="106" rx="3.5" ry="6" fill="#26364a"/>
-     <ellipse cx="110" cy="106" rx="3.5" ry="6" fill="#26364a"/>
-     <path d="M53 96c10-10 22-10 34-4M94 92c12-6 24-5 34 4" fill="none" stroke="#26364a" stroke-width="4" stroke-linecap="round"/>
-     <g fill="none" stroke="#24364d" stroke-width="4">
-      <circle cx="72" cy="106" r="17"/><circle cx="108" cy="106" r="17"/><path d="M89 105h2"/>
-     </g>
-     <path d="M83 132q8 8 16 0" fill="none" stroke="#8b352b" stroke-width="3.5" stroke-linecap="round"/>
-     <path d="M54 125q-8 5-2 10M126 125q8 5 2 10" fill="none" stroke="#ef6b54" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-    </g>
-   </g>
-   <g class="foguinho-2d-arm">
-    <path d="M128 142q13 7 20 18" fill="none" stroke="#e95732" stroke-width="11" stroke-linecap="round"/>
-    <path d="M143 157q7-4 12 2" fill="none" stroke="#ffcf45" stroke-width="9" stroke-linecap="round"/>
-    <g transform="translate(148 118) rotate(24)">
-     <rect x="-5" y="0" width="13" height="61" rx="3" fill="url(#foguinhoRuler)" stroke="#9c6923" stroke-width="2"/>
-     <path d="M-4 10h7M-4 20h5M-4 30h7M-4 40h5M-4 50h7" stroke="#765027" stroke-width="1.7"/>
-    </g>
-   </g>
-   <g class="foguinho-2d-arm foguinho-2d-arm-left">
-    <path d="M48 143q-12 6-17 16" fill="none" stroke="#e95732" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="29" cy="161" r="7" fill="#ffcf45"/>
-   </g>
-   <path d="M70 177q-5 8-2 13M111 177q5 8 2 13" fill="none" stroke="#26364a" stroke-width="9" stroke-linecap="round"/>
-   <path d="M57 190q13-5 23 1M101 191q13-6 23 0" fill="none" stroke="#2478d4" stroke-width="8" stroke-linecap="round"/>
-   <path d="M41 63l-8-8M139 48l7-10M91 13V3" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-  </svg>
+<aside id="teacher" class="teacher hidden" aria-label="Foguinho 3D, assistente de estudos">
+ <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Vamos estudar?</div>
+ <div class="foguinho-helper" role="img" aria-label="Foguinho 3D com óculos, uniforme EstudaPro e régua">
+  <iframe src="./foguinho-3d.html" title="Foguinho 3D do EstudaPro" tabindex="-1" aria-hidden="true"></iframe>
  </div>
 </aside>
 <script>
@@ -425,21 +376,22 @@ function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
 function enterApp(){resetInactivityTimer();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
+ const welcomeHour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
+ foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'! Eu sou o Foguinho. Bem-vindo ao EstudaPro!','success');
  if(currentAccountType==='admin'){
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='admin');
-  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='⚙';
+  $('#teacher').classList.remove('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='⚙';
   $('#welcomeName').textContent=state.name;showView('admin');loadAdminDashboard();return;
  }
  if(currentAccountType==='guardian'){
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
-  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='👨‍👩‍👧';
+  $('#teacher').classList.remove('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='👨‍👩‍👧';
   $('#welcomeName').textContent=state.name;showView('guardian');loadGuardianDashboard();return;
  }
  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
  $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
  $('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
- const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
- foguinhoTalk((hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite')+', '+state.name+'! Eu sou o Foguinho. Vou acompanhar seus estudos e ajudar você a entender as atividades. Toque em mim quando quiser uma dica.','success')}
+}
 async function invokeAdmin(action,payload={}){
  const {data,error}=await supabase.functions.invoke('admin-manage',{body:{action,...payload}});
  if(error){let detail='';if(error.context&&typeof error.context.json==='function'){try{const x=await error.context.json();detail=x?.error||'';}catch(_){}}throw new Error(detail||error.message||'Falha administrativa.');}
@@ -538,58 +490,28 @@ $('#startMath').onclick=()=>{math.table=+$('#tableChoice').value;math.index=0;ma
 // Atualiza a contagem regressiva do próximo foguinho usando o horário do dispositivo, exibido no fuso de Brasília.
 setInterval(renderFlameStatus,1000);
 $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
-// Mascote 2D em SVG: sem iframe, WebGL ou dependência de Three.js.
-// Arraste o Foguinho pela tela com mouse ou toque.
+// Arraste livre do Foguinho 3D com mouse ou toque, em qualquer direção.
 (()=>{
  const mascot=document.getElementById('teacher');
  const handle=mascot?.querySelector('.foguinho-helper');
- const moveToggle=document.getElementById('teacherMoveToggle');
  if(!mascot||!handle)return;
- moveToggle?.addEventListener('click',()=>{
-  const enabled=mascot.classList.toggle('drag-mode');
-  moveToggle.setAttribute('aria-pressed',String(enabled));
-  moveToggle.textContent=enabled?'Concluir':'Mover';
-  moveToggle.title=enabled?'Concluir movimento e liberar a rolagem':'Ativar modo para mover o Foguinho';
- });
- let active=false,startX=0,startY=0,originX=0,originY=0,pointerType='mouse';
+ let active=false,startX=0,startY=0,originX=0,originY=0,pointerId=null;
  handle.addEventListener('pointerdown',e=>{
   if(e.button!==undefined&&e.button!==0)return;
   const rect=mascot.getBoundingClientRect();
-  active=true;pointerType=e.pointerType||'mouse';startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
-  mascot.style.left=rect.left+'px';mascot.style.top=rect.top+'px';
-  mascot.style.right='auto';mascot.style.bottom='auto';
-  handle.style.cursor='grabbing';
-  mascot.setPointerCapture?.(e.pointerId);
-  if(pointerType!=='touch'||mascot.classList.contains('drag-mode'))e.preventDefault();
+  active=true;pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
+  mascot.style.left=rect.left+'px';mascot.style.top=rect.top+'px';mascot.style.right='auto';mascot.style.bottom='auto';
+  handle.style.cursor='grabbing';handle.setPointerCapture?.(e.pointerId);e.preventDefault();
  });
- mascot.addEventListener('pointermove',e=>{
-  if(!active)return;
+ handle.addEventListener('pointermove',e=>{
+  if(!active||e.pointerId!==pointerId)return;
   const rect=mascot.getBoundingClientRect();
   const x=Math.max(0,Math.min(window.innerWidth-rect.width,originX+e.clientX-startX));
-  const allowVertical=pointerType!=='touch'||mascot.classList.contains('drag-mode');
-  const y=allowVertical?Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY)):originY;
-  mascot.style.left=x+'px';mascot.style.top=y+'px';
+  const y=Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY));
+  mascot.style.left=x+'px';mascot.style.top=y+'px';e.preventDefault();
  });
- const stop=e=>{if(!active)return;active=false;handle.style.cursor='grab';if(e?.pointerId!==undefined&&mascot.hasPointerCapture?.(e.pointerId))mascot.releasePointerCapture(e.pointerId)};
- mascot.addEventListener('pointerup',stop);
- mascot.addEventListener('pointercancel',stop);
- window.addEventListener('resize',()=>{
-  if(!mascot.style.left||!mascot.style.top)return;
-  const r=mascot.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth-r.width,r.left)),y=Math.max(0,Math.min(innerHeight-r.height,r.top));
-  mascot.style.left=x+'px';mascot.style.top=y+'px';
- });
+ const stop=e=>{if(!active)return;active=false;pointerId=null;handle.style.cursor='grab';};
+ handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);handle.addEventListener('lostpointercapture',stop);
+ window.addEventListener('resize',()=>{if(!mascot.style.left)return;const r=mascot.getBoundingClientRect();mascot.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';mascot.style.top=Math.max(0,Math.min(innerHeight-r.height,r.top))+'px';});
 })();
-
-
-// Restaura a sessão segura do Supabase; os dados do aluno são carregados do perfil protegido.
-initializeAuth().catch(err=>{console.error('Inicialização da autenticação:',err);const note=document.createElement('p');note.className='muted-note';note.textContent='Autenticação indisponível: '+(err.message||'verifique a conexão e recarregue a página.');document.querySelector('.login-box')?.appendChild(note);});
-
-function filterSubjectCards(inputId,targetId){const input=$('#'+inputId);if(!input)return;input.addEventListener('input',()=>{const term=input.value.trim().toLocaleLowerCase('pt-BR');$$('#'+targetId+' [data-subject]').forEach(card=>{const name=card.dataset.subject,questions=(bank[name]||[]).map(q=>q.q).join(' ').toLocaleLowerCase('pt-BR');card.hidden=!(name.toLocaleLowerCase('pt-BR').includes(term)||questions.includes(term))})})}
-filterSubjectCards('homeSubjectSearch','homeSubjects');filterSubjectCards('allSubjectSearch','allSubjects');
-function showActivityLoading(){let cover=$('#activityLoading');if(!cover){cover=document.createElement('div');cover.id='activityLoading';cover.className='loading-cover';cover.innerHTML='<div class="loading-card">Preparando atividade...</div>';document.body.appendChild(cover)}cover.hidden=false;setTimeout(()=>{cover.hidden=true},260)}
-
-function playFeedbackTone(correct){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;[0,1].forEach((i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=correct?(i?880:660):(i?260:330);gain.gain.setValueAtTime(.0001,now+i*.09);gain.gain.exponentialRampToValueAtTime(.045,now+i*.09+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.09+.14);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.09);osc.stop(now+i*.09+.15)});setTimeout(()=>ctx.close(),500)}catch(e){}}
-let inactivityTimer=0;function resetInactivityTimer(){clearTimeout(inactivityTimer);if(!authUser)return;inactivityTimer=setTimeout(()=>{if(document.body.classList.contains('authenticated'))signOut().catch(e=>console.error('Saída automática:',e))},30*60*1000)}['pointerdown','keydown','touchstart','click'].forEach(ev=>document.addEventListener(ev,resetInactivityTimer,{passive:true}));
-
-function updateConnectionStatus(){const box=$('#connectionStatus');if(!box)return;box.hidden=navigator.onLine;const status=$('#saveStatus');if(!navigator.onLine&&status)status.textContent='Backup local ativo';if(navigator.onLine&&status&&status.textContent==='Backup local ativo')status.textContent='Sincronizando...'}window.addEventListener('offline',updateConnectionStatus);window.addEventListener('online',()=>{updateConnectionStatus();if(state&&authUser)save()});updateConnectionStatus();
 </script></body></html>
