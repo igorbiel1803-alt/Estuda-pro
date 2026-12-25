@@ -70,6 +70,7 @@ html,body{min-height:100%;overflow-x:hidden}
    <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
    <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
    <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
+   <button type="button" class="email-toggle" id="forgotPasswordBtn" style="margin-top:7px">Esqueci a senha do responsável</button>
    <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
    <button type="button" class="email-toggle" id="guardianAccountBtn" style="margin-top:7px">Criar conta de responsável</button>
    <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
@@ -467,8 +468,9 @@ async function loadGuardianDashboard(){
    name.textContent=child.display_name||'Aluno';meta.className='small';meta.textContent=(child.school_year||'—')+'º ano · '+((state.history||[]).length)+' atividades registradas';
    info.append(name,meta);
    const report=document.createElement('button');report.type='button';report.className='email-toggle';report.textContent='Baixar relatório semanal';report.addEventListener('click',()=>downloadGuardianReport(child));
+   const reset=document.createElement('button');reset.type='button';reset.className='email-toggle';reset.textContent='Redefinir senha do aluno';reset.addEventListener('click',async()=>{const password=prompt('Defina uma nova senha para este aluno (mínimo de 8 caracteres):');if(!password||password.length<8||password.length>72){alert('A senha deve ter entre 8 e 72 caracteres.');return;}try{await invokeGuardianLink('reset_student_password',{student_id:child.id,password});alert('Senha do aluno atualizada. Informe a nova senha ao aluno em particular.');}catch(err){alert(err.message);}});
    const remove=document.createElement('button');remove.type='button';remove.className='email-toggle';remove.textContent='Desvincular';remove.addEventListener('click',async()=>{if(!confirm('Desvincular este aluno da sua conta?'))return;try{await invokeGuardianLink('revoke_link',{student_id:child.id});loadGuardianDashboard();}catch(err){alert(err.message);}});
-   card.append(info,report,remove);list.appendChild(card);
+   card.append(info,report,reset,remove);list.appendChild(card);
   });
  }catch(err){list.textContent=err.message;}
 }
@@ -476,6 +478,18 @@ function showLoginNotice(message){const box=$('#loginNotice');if(!box)return;box
 $('#createAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register'?'login':'register');if(usernameAuthMode==='register')$('#studentName').focus();else $('#studentUsername').focus();});
 $('#guardianAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register_guardian'?'login':'register_guardian');if(usernameAuthMode==='register_guardian')$('#guardianEmail').focus();else $('#studentUsername').focus();});
 $('#acceptGuardianInviteBtn').addEventListener('click',acceptGuardianInvite);
+$('#forgotPasswordBtn').addEventListener('click',async()=>{
+ const username=$('#studentUsername').value.trim().toLowerCase();
+ if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('Informe o nome de usuário da conta de responsável para solicitar a recuperação.');return;}
+ const button=$('#forgotPasswordBtn');button.disabled=true;button.textContent='Solicitando…';
+ try{
+  await requireSupabase();
+  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:'request_guardian_reset',username}});
+  if(error)throw new Error(error.message||'Não foi possível solicitar a recuperação.');
+  showLoginNotice(data?.message||'Se existir uma conta de responsável com esse usuário e e-mail confirmado, enviaremos um link de recuperação.');
+ }catch(err){showLoginNotice(err.message||'Não foi possível solicitar a recuperação.');}
+ finally{button.disabled=false;button.textContent='Esqueci a senha do responsável';}
+});
 $('#createGuardianInviteBtn').addEventListener('click',createGuardianInvite);
 $('#logoutBtn').onclick=()=>{if(confirm('Deseja sair da sua conta?'))signOut().catch(err=>alert(err.message))};
 document.addEventListener('click',e=>{const nav=e.target.closest('.nav button[data-view]');if(nav){e.preventDefault();showView(nav.dataset.view);return;}const subject=e.target.closest('[data-subject]');if(subject){e.preventDefault();openSubject(subject.dataset.subject);return;}const task=e.target.closest('[data-task]');if(task&&!task.disabled){e.preventDefault();const tasks=tasksForYear()||[];const item=tasks.find(x=>x.id===task.dataset.task);if(item)openSubject(item.subject,item.id);return;}});$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#bell').onclick=()=>{$('#notices').classList.toggle('open');state.notifications.forEach(n=>n.read=true);save();renderNotices()};$('#avatarChoice').onchange=e=>{state.avatar=e.target.value;save();renderProfile()};
