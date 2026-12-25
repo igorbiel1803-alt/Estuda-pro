@@ -63,10 +63,11 @@ Deno.serve(async (req: Request) => {
     const username = String(body.username || "").trim().toLowerCase();
     const password = String(body.password || "");
     const displayName = String(body.displayName || "").trim();
+    const guardianEmail = String(body.email || "").trim().toLowerCase();
     const year = Number.parseInt(String(body.year || "1"), 10);
 
     if (!/^[a-z0-9._-]{3,24}$/.test(username)) return json({ error: "O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline." }, 400);
-    if (password.length < 8 || password.length > 72) return json({ error: "A senha deve ter entre 8 e 72 caracteres." }, 400);
+    if (action !== "register_guardian" && (password.length < 8 || password.length > 72)) return json({ error: "A senha deve ter entre 8 e 72 caracteres." }, 400);
 
     const limit = await checkRateLimit(admin, req, username, serviceKey);
     if (!limit.allowed) {
@@ -74,6 +75,42 @@ Deno.serve(async (req: Request) => {
         status: 429,
         headers: { ...cors, "Content-Type": "application/json", "Retry-After": String(limit.retryAfter) },
       });
+    }
+
+    if (action === "register_guardian") {
+      if (displayName.length < 2 || displayName.length > 80) return json({ error: "Informe o nome do responsável." }, 400);
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(guardianEmail) || guardianEmail.length > 254) return json({ error: "Informe um e-mail válido do responsável." }, 400);
+
+      const { data: existing, error: lookupError } = await admin.from("profiles").select("id").eq("username", username).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (existing) return json({ error: "Esse nome de usuário já está em uso. Escolha outro." }, 409);
+
+      const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(guardianEmail, {
+        data: { display_name: displayName, username, account_type: "guardian" },
+      });
+      if (inviteError || !invited.user) {
+        console.error("guardian invite:", inviteError);
+        return json({ error: "Não foi possível enviar o convite. Verifique o e-mail e tente novamente." }, 400);
+      }
+
+      const { error: profileError } = await admin.from("profiles").insert({
+        id: invited.user.id, username, display_name: displayName, school_year: null,
+        student_data: {}, account_type: "guardian",
+      });
+      if (profileError) {
+        await admin.auth.admin.deleteUser(invited.user.id);
+        if (profileError.code === "23505") return json({ error: "Esse nome de usuário já está em uso. Escolha outro." }, 409);
+        throw profileError;
+      }
+
+      const { error: contactError } = await admin.from("guardian_contacts").insert({
+        guardian_id: invited.user.id, email: guardianEmail, email_verified_at: null,
+      });
+      if (contactError) {
+        await admin.auth.admin.deleteUser(invited.user.id);
+        throw contactError;
+      }
+      return json({ invitationSent: true, message: "Convite enviado. Abra o e-mail para confirmar a conta e definir sua senha." });
     }
 
     if (action === "register") {
@@ -112,20 +149,24 @@ Deno.serve(async (req: Request) => {
     }
 
     const { data: profile, error: profileLookupError } = await admin
-      .from("profiles").select("id,username,display_name,school_year")
+      .from("profiles").select("id,username,display_name,school_year,account_type")
       .eq("username", username).maybeSingle();
     if (profileLookupError) throw profileLookupError;
     if (!profile) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
 
     const { data: userData, error: userError } = await admin.auth.admin.getUserById(profile.id);
     if (userError || !userData.user?.email) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
+    if (profile.account_type === "guardian" && userData.user.email_confirmed_at) {
+      await admin.from("guardian_contacts").update({ email_verified_at: userData.user.email_confirmed_at, updated_at: new Date().toISOString() })
+        .eq("guardian_id", profile.id).is("email_verified_at", null);
+    }
 
     const { data: signed, error: signError } = await auth.auth.signInWithPassword({
       email: userData.user.email, password,
     });
     if (signError || !signed.session) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
 
-    return json({ session: signed.session, user: { id: profile.id, username, display_name: profile.display_name, school_year: profile.school_year } });
+    return json({ session: signed.session, user: { id: profile.id, username, display_name: profile.display_name, school_year: profile.school_year, account_type: profile.account_type || "student" } });
   } catch (error) {
     console.error("username-auth:", error);
     return json({ error: "Não foi possível concluir a autenticação. Tente novamente." }, 500);
