@@ -108,3 +108,5 @@ jobs:
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Publicação acionada após correção da validação do menu lateral.
