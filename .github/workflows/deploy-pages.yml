@@ -60,7 +60,7 @@ jobs:
           const taskSource = html.match(/function tasksForYear\(\)\s*\{([\s\S]*?)\n\}/);
           if (!taskSource) throw new Error('Regra de tarefas diárias não encontrada.');
           const tasksForYear = new Function('state', 'return function(){' + taskSource[1] + '\n}');
-          for (const [year, expected] of [['1º ano',1],['4º ano',1],['5º ano',2],['6º ano',2],['7º ano',3],['9º ano',3]]) {
+          for (const [year, expected] of [['1º ano',1],['2º ano',1],['3º ano',1],['4º ano',2],['5º ano',2],['6º ano',2],['7º ano',3],['8º ano',3],['9º ano',3]]) {
             const actual = tasksForYear({year})();
             if (actual.length !== expected) throw new Error('Quantidade incorreta de tarefas para ' + year + ': ' + actual.length);
           }
