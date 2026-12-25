@@ -66,6 +66,9 @@ jobs:
           if (!authSource.includes('checkRateLimit') || !authSource.includes('consume_username_auth_attempt') || !authSource.includes('Retry-After')) throw new Error('Proteção contra tentativas repetidas ausente na função de autenticação.');
           const migration = fs.readFileSync('supabase/migrations/20261225043500_add_username_auth_rate_limiting.sql', 'utf8');
           if (!migration.toLowerCase().includes('enable row level security') || !migration.toLowerCase().includes('grant execute on function public.consume_username_auth_attempt') || !migration.toLowerCase().includes('revoke all on table public.username_auth_rate_limits')) throw new Error('Migration de limite de tentativas sem proteção RLS adequada.');
+          if (!html.includes(".from('profiles').update({display_name:state.name") || html.includes(".from('profiles').upsert({id:authUser.id")) throw new Error('O salvamento do perfil deve usar UPDATE no registro próprio, não UPSERT.');
+          const profileMigration = fs.readFileSync('supabase/migrations/20261225044500_restrict_profile_update_columns.sql', 'utf8').toLowerCase();
+          if (!profileMigration.includes('revoke update on table public.profiles from public, anon, authenticated') || !profileMigration.includes('grant update (display_name, school_year, student_data, updated_at)')) throw new Error('As colunas de identificação do perfil não estão protegidas.');
           console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano e rate limit verificados.');
           NODE
       - name: Configurar GitHub Pages
