@@ -58,10 +58,13 @@ Deno.serve(async (req: Request) => {
 
     if (action === "create_invite") {
       if (profile.account_type !== "guardian") return json({ error: "Apenas responsáveis podem criar convites." }, 403);
-      const code = base64url(crypto.getRandomValues(new Uint8Array(32)));
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      const code = base64url(bytes);
       const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
       const { error } = await admin.from("guardian_invites").insert({
-        guardian_id: user.id, code_hash: await hashCode(code), expires_at: expiresAt,
+        guardian_id: user.id,
+        code_hash: await hashCode(code),
+        expires_at: expiresAt,
       });
       if (error) throw error;
       return json({ code, expires_at: expiresAt });
@@ -72,7 +75,8 @@ Deno.serve(async (req: Request) => {
       const code = String(body.code || "").trim();
       if (!/^[A-Za-z0-9_-]{40,60}$/.test(code)) return json({ error: "Código inválido." }, 400);
       const { data, error } = await admin.rpc("consume_guardian_invite", {
-        p_code_hash: await hashCode(code), p_student_id: user.id,
+        p_code_hash: await hashCode(code),
+        p_student_id: user.id,
       });
       if (error) return json({ error: "Convite inválido, expirado ou já utilizado." }, 400);
       return json({ linked: Boolean(data?.linked) });
@@ -80,9 +84,11 @@ Deno.serve(async (req: Request) => {
 
     if (action === "list_children") {
       if (profile.account_type !== "guardian") return json({ error: "Apenas responsáveis podem consultar alunos vinculados." }, 403);
-      const { data, error } = await admin.from("guardian_student_links")
+      const { data, error } = await admin
+        .from("guardian_student_links")
         .select("student_id,status,created_at,profiles!guardian_student_links_student_id_fkey(id,display_name,school_year,student_data,updated_at)")
-        .eq("guardian_id", user.id).eq("status", "active");
+        .eq("guardian_id", user.id)
+        .eq("status", "active");
       if (error) throw error;
       return json({ children: data || [] });
     }
@@ -91,8 +97,12 @@ Deno.serve(async (req: Request) => {
       if (profile.account_type !== "guardian") return json({ error: "Apenas responsáveis podem remover vínculos." }, 403);
       const studentId = String(body.student_id || "");
       if (!/^[0-9a-f-]{36}$/i.test(studentId)) return json({ error: "Aluno inválido." }, 400);
-      const { data, error } = await admin.from("guardian_student_links").update({ status: "revoked" })
-        .eq("guardian_id", user.id).eq("student_id", studentId).eq("status", "active").select("id");
+      const { data, error } = await admin.from("guardian_student_links")
+        .update({ status: "revoked" })
+        .eq("guardian_id", user.id)
+        .eq("student_id", studentId)
+        .eq("status", "active")
+        .select("id");
       if (error) throw error;
       return json({ revoked: Boolean(data?.length) });
     }
