@@ -426,16 +426,16 @@ function renderNotices(){const list=state.notifications||[];$('#notices').innerH
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
 function enterApp(){resetInactivityTimer();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
  if(currentAccountType==='admin'){
-  $('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='admin');
+  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='admin');
   $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='⚙';
   $('#welcomeName').textContent=state.name;showView('admin');loadAdminDashboard();return;
  }
  if(currentAccountType==='guardian'){
-  $('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
+  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
   $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='👨‍👩‍👧';
   $('#welcomeName').textContent=state.name;showView('guardian');loadGuardianDashboard();return;
  }
- $('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
+ document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
  $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
  $('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
  const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
