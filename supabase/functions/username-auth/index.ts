@@ -67,7 +67,7 @@ Deno.serve(async (req: Request) => {
     const year = Number.parseInt(String(body.year || "1"), 10);
 
     if (!/^[a-z0-9._-]{3,24}$/.test(username)) return json({ error: "O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline." }, 400);
-    if (action !== "register_guardian" && (password.length < 8 || password.length > 72)) return json({ error: "A senha deve ter entre 8 e 72 caracteres." }, 400);
+    if (action !== "register_guardian" && action !== "request_guardian_reset" && (password.length < 8 || password.length > 72)) return json({ error: "A senha deve ter entre 8 e 72 caracteres." }, 400);
 
     const limit = await checkRateLimit(admin, req, username, serviceKey);
     if (!limit.allowed) {
@@ -75,6 +75,22 @@ Deno.serve(async (req: Request) => {
         status: 429,
         headers: { ...cors, "Content-Type": "application/json", "Retry-After": String(limit.retryAfter) },
       });
+    }
+
+    if (action === "request_guardian_reset") {
+      const { data: profile, error: lookupError } = await admin.from("profiles")
+        .select("id,account_type").eq("username", username).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (profile?.account_type === "guardian") {
+        const { data: userData, error: userError } = await admin.auth.admin.getUserById(profile.id);
+        if (!userError && userData.user?.email && userData.user.email_confirmed_at) {
+          const { error: resetError } = await auth.auth.resetPasswordForEmail(userData.user.email, {
+            redirectTo: "https://igorbiel1803-alt.github.io/Estuda-pro/",
+          });
+          if (resetError) console.error("guardian password reset email:", resetError.message);
+        }
+      }
+      return json({ message: "Se existir uma conta de responsável com esse usuário e e-mail confirmado, enviaremos um link de recuperação para o e-mail cadastrado." });
     }
 
     if (action === "register_guardian") {
