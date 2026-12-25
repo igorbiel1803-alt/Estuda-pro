@@ -129,9 +129,9 @@ Deno.serve(async (req: Request) => {
       return json({ invitationSent: true, message: "Convite enviado. Abra o e-mail para confirmar a conta e definir sua senha." });
     }
 
-    if (action === "register") {
+    if (action === "register" || action === "register_teacher") {
       if (displayName.length < 2 || displayName.length > 80) return json({ error: "Informe o nome completo do aluno." }, 400);
-      if (year < 1 || year > 9) return json({ error: "Selecione um ano escolar válido." }, 400);
+      if (action === "register" && (year < 1 || year > 9)) return json({ error: "Selecione um ano escolar válido." }, 400);
 
       const { data: existing, error: lookupError } = await admin.from("profiles").select("id").eq("username", username).maybeSingle();
       if (lookupError) throw lookupError;
@@ -150,8 +150,11 @@ Deno.serve(async (req: Request) => {
         return json({ error: createError.message }, 400);
       }
 
+      const teacherRegistration = action === "register_teacher";
       const { error: profileError } = await admin.from("profiles").upsert({
-        id: created.user.id, username, display_name: displayName, school_year: year, student_data: {},
+        id: created.user.id, username, display_name: displayName,
+        school_year: teacherRegistration ? null : year, student_data: {},
+        account_type: teacherRegistration ? "teacher" : "student",
       }, { onConflict: "id" });
       if (profileError) {
         await admin.auth.admin.deleteUser(created.user.id);
@@ -159,6 +162,13 @@ Deno.serve(async (req: Request) => {
           return json({ error: "Esse nome de usuário já está em uso. Escolha outro." }, 409);
         }
         throw profileError;
+      }
+      if (teacherRegistration) {
+        const { error: teacherError } = await admin.from("teacher_profiles").insert({ user_id: created.user.id });
+        if (teacherError) {
+          await admin.auth.admin.deleteUser(created.user.id);
+          throw teacherError;
+        }
       }
     } else if (action !== "login") {
       return json({ error: "Ação inválida." }, 400);
