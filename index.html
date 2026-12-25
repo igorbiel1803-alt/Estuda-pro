@@ -49,7 +49,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .daily-completion[hidden]{display:none!important}
 .view.active{animation:estudaViewIn .18s ease-out}
 @keyframes estudaViewIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.subject-progress{height:5px;background:#ffffffa8;border-radius:9px;overflow:hidden;margin-top:8px;min-width:90px}.subject-progress i{display:block;height:100%;background:var(--blue2);border-radius:9px}.subject-search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:#fff;color:var(--ink)}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.overview-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.overview-card h3{margin:0 0 10px;font-size:16px}.grade-steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.grade-step{border-radius:8px;background:#eef3f8;padding:7px 2px;text-align:center;font-size:10px;color:#64758a}.grade-step.done{background:#e5f5eb;color:#216b3b;font-weight:800}.study-days{display:flex;gap:6px;flex-wrap:wrap}.study-day{width:28px;height:30px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:11px;color:#8793a2}.study-day.done{background:#fff0d8;color:#a35b12}.overview-note{font-size:12px;color:var(--muted);margin-top:8px}.loading-cover{position:fixed;inset:0;z-index:10001;background:#10243c65;display:grid;place-items:center}.loading-card{background:#fff;padding:22px 26px;border-radius:16px;box-shadow:0 15px 45px #10243c35;font-weight:800}.loading-card:before{content:'';display:inline-block;width:15px;height:15px;border:3px solid #dbeafa;border-top-color:var(--blue);border-radius:50%;margin-right:10px;vertical-align:-3px;animation:loadspin .7s linear infinite}@keyframes loadspin{to{transform:rotate(360deg)}}@media(max-width:760px){.overview-grid{grid-template-columns:1fr}.grade-steps{gap:3px}.grade-step{font-size:9px;padding:6px 1px}}.answer.wrong{border-color:#dc5960;background:#fff0f0;color:#9c2630}.answer.correct{border-color:#36a36a;background:#eaf8ef;color:#216b3b;font-weight:800}</style>
+.subject-progress{height:5px;background:#ffffffa8;border-radius:9px;overflow:hidden;margin-top:8px;min-width:90px}.subject-progress i{display:block;height:100%;background:var(--blue2);border-radius:9px}.subject-search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:#fff;color:var(--ink)}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.overview-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.overview-card h3{margin:0 0 10px;font-size:16px}.grade-steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.grade-step{border-radius:8px;background:#eef3f8;padding:7px 2px;text-align:center;font-size:10px;color:#64758a}.grade-step.done{background:#e5f5eb;color:#216b3b;font-weight:800}.study-days{display:flex;gap:6px;flex-wrap:wrap}.study-day{width:28px;height:30px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:11px;color:#8793a2}.study-day.done{background:#fff0d8;color:#a35b12}.overview-note{font-size:12px;color:var(--muted);margin-top:8px}.loading-cover{position:fixed;inset:0;z-index:10001;background:#10243c65;display:grid;place-items:center}.loading-card{background:#fff;padding:22px 26px;border-radius:16px;box-shadow:0 15px 45px #10243c35;font-weight:800}.loading-card:before{content:'';display:inline-block;width:15px;height:15px;border:3px solid #dbeafa;border-top-color:var(--blue);border-radius:50%;margin-right:10px;vertical-align:-3px;animation:loadspin .7s linear infinite}@keyframes loadspin{to{transform:rotate(360deg)}}@media(max-width:760px){.overview-grid{grid-template-columns:1fr}.grade-steps{gap:3px}.grade-step{font-size:9px;padding:6px 1px}}.curriculum-intro{margin-top:24px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}.curriculum-intro h2{margin:0}.curriculum-intro p,.curriculum-footnote{color:var(--muted);font-size:13px;line-height:1.55}.curriculum-years{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.curriculum-year{border:1px solid var(--line);background:#f4f7fb;color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}.curriculum-year.active{background:var(--blue);color:#fff;border-color:var(--blue)}.curriculum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.curriculum-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.curriculum-card h3{font-size:15px;margin:0 0 8px;color:var(--blue)}.curriculum-card p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}.curriculum-footnote{margin:12px 2px}@media(max-width:760px){.curriculum-grid{grid-template-columns:1fr}}.answer.wrong{border-color:#dc5960;background:#fff0f0;color:#9c2630}.answer.correct{border-color:#36a36a;background:#eaf8ef;color:#216b3b;font-weight:800}</style>
 </head>
 <body>
 <div id="login" class="login">
@@ -79,7 +79,7 @@ html,body{min-height:100%;overflow-x:hidden}
 <div class="section-head"><div><h2>Suas matérias</h2><p>Escolha uma matéria para abrir as atividades disponíveis.</p></div></div><input class="subject-search" id="homeSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="homeSubjects"></div>
 <div class="section-head"><div><h2>Atividades de hoje</h2><p>Somente tarefas liberadas para o seu ano escolar.</p></div></div><div class="task-list" id="dailyTasks"></div><div id="dailyCompletionMessage" class="daily-completion" hidden role="status" aria-live="polite"></div><div id="learningOverview"></div>
 </section>
-<section class="view" id="view-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Explore os conteúdos do seu ano escolar.</p></div></div><input class="subject-search" id="allSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="allSubjects"></div></section>
+<section class="view" id="view-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Explore as matérias e consulte o que se aprende em cada ano.</p></div></div><input class="subject-search" id="allSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="allSubjects"></div><div id="curriculumContent"></div></section>
 <section class="view" id="view-activity"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2 id="activityTitle">Atividade</h2><p id="activitySubtitle">Prática de conhecimentos • nível introdutório.</p></div></div><div class="panel"><div class="activity-top"><b id="activityCounter">Questão 1 de 3</b><span class="pill" id="activityScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="activityProgress" style="width:0%"></div></div><div class="question" id="activityQuestion"></div><div class="answers" id="activityAnswers"></div><div id="activityFeedback" aria-live="polite"></div><button class="primary hidden" id="nextActivity" style="margin-top:15px">Próxima questão</button><button class="primary hidden" id="finishActivity" style="margin-top:15px">Concluir atividade</button></div></div></section>
 <section class="view" id="view-tabuada"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2>Treino de tabuada</h2><p>Dez questões por treino. Escolha uma tabuada para praticar.</p></div></div><div class="panel" id="mathSetup"><div class="field"><label for="tableChoice">Escolha a tabuada</label><select id="tableChoice" style="padding:13px;border:1px solid var(--line);border-radius:12px"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><button class="primary" id="startMath">Começar treino</button><p class="small">A meta diária é de 10 acertos. Seus resultados ficam salvos neste navegador.</p></div><div class="panel hidden" id="mathRun"><div class="activity-top"><b id="mathCounter">Questão 1 de 10</b><span class="pill" id="mathScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="mathProgress" style="width:10%"></div></div><div class="question" id="mathQuestion"></div><div class="answers" id="mathAnswers"></div><div id="mathFeedback"></div><button class="primary hidden" id="nextMath" style="margin-top:15px">Próxima questão</button></div><div class="panel hidden" id="mathResult"></div></div></section>
 <section class="view" id="view-profile"><div class="section-head" style="margin-top:0"><div><h2>Meu perfil</h2><p>Veja suas informações e seu progresso.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div class="profile-pic" id="profilePic">🧑‍🎓</div><h2 id="profileName">Estudante</h2><p class="small" id="profileYear">Ano escolar</p><label class="small" style="display:inline-block;margin-top:12px">Escolher personagem <select id="avatarChoice" style="display:block;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:10px"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option></select></label></div><div class="panel"><h3>Seu caminho de aprendizagem</h3><div class="stat-grid"><div class="stat"><span class="small">Atividades concluídas</span><b id="profileDone">0</b></div><div class="stat"><span class="small">Sequência atual</span><b id="profileStreak">0</b></div><div class="stat"><span class="small">Recorde</span><b id="profileRecord">0</b></div></div><p class="small" style="margin-top:20px">Primeiro acesso: <b id="firstAccess">Hoje</b></p></div></div><div class="panel" style="margin-top:16px"><h3>Vincular responsável</h3><p class="small">Se o responsável enviou um código de convite, insira-o aqui para compartilhar seu progresso com segurança.</p><div class="field"><label for="guardianInviteCode">Código de convite</label><input id="guardianInviteCode" maxlength="60" autocomplete="off" placeholder="Cole o código recebido"></div><button class="primary" type="button" id="acceptGuardianInviteBtn">Vincular responsável</button><p id="guardianLinkNotice" class="small" role="status" aria-live="polite"></p></div></section>
@@ -139,6 +139,107 @@ const bank={
 {q:'No texto, o que surgiu depois de algum tempo?',o:['Flores','Pedras','Brinquedos','Nuvens'],a:'Flores',e:'O texto informa que surgiram flores.'},
 {q:'A atitude de Lia demonstra:',o:['Cuidado','Pressa','Desatenção','Medo'],a:'Cuidado',e:'Regar a planta todos os dias demonstra cuidado.'}]
 };
+
+// Guia curricular do EstudaPro: síntese pedagógica alinhada à progressão da BNCC.
+// Inglês nos anos 1º–5º aparece como enriquecimento; na BNCC é componente dos anos finais.
+const curriculum={
+'Matemática':[
+'Contagem, leitura e escrita de números até 100; comparação e ordenação; adição e subtração; figuras planas; medidas e calendário.',
+'Sistema de numeração decimal até centenas; adição e subtração; introdução à multiplicação e divisão; sequências; figuras geométricas; medidas e dinheiro.',
+'Números até unidade de milhar; multiplicação e divisão; frações simples; localização e formas; medidas; tabelas e gráficos.',
+'Valor posicional até dezenas de milhar; operações e problemas; frações e números decimais; simetria; perímetro e área; gráficos.',
+'Números naturais e decimais; múltiplos e divisores; frações e porcentagens iniciais; operações; medidas, área e volume; probabilidade e estatística.',
+'Operações com naturais, frações e decimais; múltiplos e divisores; números racionais; razão e porcentagem; geometria, área e volume; estatística.',
+'Números inteiros e racionais; porcentagem e proporcionalidade; expressões algébricas e equações; ângulos e polígonos; área e volume; média e probabilidade.',
+'Potências e raízes; números racionais e irracionais; porcentagens e juros simples em contextos; sistemas de equações; função; circunferência, área e estatística.',
+'Notação científica e números reais; porcentagens e matemática financeira; produtos notáveis e fatoração; equações e funções; semelhança e relações métricas; estatística e probabilidade.'
+],
+'Português':[
+' alfabeto e relação entre sons e letras; leitura e compreensão de textos curtos; escrita de palavras e frases; segmentação; oralidade e gêneros do cotidiano.',
+'Fluência leitora; ortografia e pontuação; produção de narrativas e bilhetes; compreensão de informações explícitas; substantivos, verbos e concordância inicial.',
+'Leitura de contos, poemas e notícias; parágrafos e organização textual; ortografia; pontuação; classes de palavras; planejamento e revisão de textos.',
+'Compreensão de textos literários e informativos; gêneros e finalidade comunicativa; discurso direto; pontuação; coesão; verbos, adjetivos e produção textual.',
+'Interpretação e comparação de gêneros; inferência e ideia central; coesão e paragrafação; ortografia e acentuação; verbos e pronomes; revisão e apresentação oral.',
+'Gêneros narrativos, jornalísticos e digitais; fato e opinião; elementos da narrativa; classes de palavras; pontuação; coesão e produção de resumos e relatos.',
+'Crônica, reportagem, entrevista e textos argumentativos; efeitos de sentido; figuras de linguagem; período simples; concordância; produção de opinião com argumentos.',
+'Artigo de opinião, notícia, divulgação científica e literatura; tese e evidências; vozes do discurso; período composto; regência e colocação pronominal; revisão crítica.',
+'Textos argumentativos e literários; análise crítica de mídias; estratégias de persuasão; orações coordenadas e subordinadas; concordância e regência; projeto autoral e seminário.'
+],
+'Ciências':[
+'Características dos materiais e dos seres vivos; corpo humano e hábitos de cuidado; respeito às diferenças; Sol, luz e sombra; Terra e ambiente.',
+'Materiais e suas propriedades; prevenção de acidentes; seres vivos e plantas; partes do corpo e saúde; Sol e movimento aparente; água e ambiente.',
+'Características e desenvolvimento dos animais; alimentação e saúde; som e luz; características da Terra; observação do céu; solo e usos.',
+'Transformações reversíveis e não reversíveis; cadeias alimentares; microrganismos e prevenção; pontos cardeais; calendários, ciclos e orientação.',
+'Propriedades dos materiais e ciclo da água; consumo consciente; nutrição e sistemas do corpo; integração dos sistemas; fases da Lua e instrumentos ópticos.',
+'Misturas e separação de materiais; transformações químicas; células e níveis de organização; sistemas nervoso e locomotor; visão; forma e movimentos da Terra.',
+'Máquinas simples; calor e temperatura; combustíveis e impactos; ecossistemas brasileiros; vacinação e saúde; atmosfera e efeito estufa.',
+'Fontes e transformação de energia; circuitos elétricos; reprodução e puberdade; hereditariedade; evolução; clima e dinâmica da Terra.',
+'Modelos de estrutura da matéria; radiações e aplicações; genética e hereditariedade; seleção natural e evolução; biodiversidade; ações humanas e sustentabilidade.'
+],
+'História':[
+'História pessoal e familiar; noções de antes e depois; documentos e registros; grupos de convivência; comunidade e memória.',
+'Fontes históricas e memória; formas de registrar o tempo; trabalho e vida em diferentes comunidades; mudanças e permanências; patrimônios locais.',
+'Grupos que formam a cidade e o município; povos indígenas e comunidades tradicionais; patrimônios históricos e culturais; espaços públicos e privados.',
+'Ação humana no tempo; circulação de pessoas e produtos; migrações; formação das cidades; caminhos e ocupação do território; registros históricos.',
+'Formação dos povos e culturas; circulação de pessoas e conhecimentos; sociedades antigas; organização política e social; cidadania e patrimônio.',
+'História e fontes; origens da humanidade; povos da Antiguidade; sociedades grega e romana; África antiga; formas de governo e cidadania.',
+'Passagem do mundo antigo ao medieval; Islã e sociedades africanas; Europa medieval; feudalismo; expansão marítima; contatos entre povos.',
+'Renascimento e reformas religiosas; expansão europeia; conquista e colonização da América; povos indígenas; escravidão e resistências; Brasil colonial.',
+'Iluminismo e revoluções; independências na América; Brasil Império e República; industrialização; imperialismo; guerras mundiais, democracia e direitos humanos.'
+],
+'Geografia':[
+'Lugar de vivência; casa, escola e comunidade; paisagens naturais e modificadas; trajetos e localização; representação por desenhos e mapas simples.',
+'Paisagens e seus elementos; campo e cidade; meios de transporte e comunicação; localização e representação; trabalho e usos dos recursos naturais.',
+'Cidade e campo; atividades econômicas; mapas e legendas; paisagens e transformações; água e recursos naturais; modos de vida de diferentes grupos.',
+'Orientação e pontos cardeais; mapas e escalas simples; unidades político-administrativas; população e migrações; relevo, rios, clima e vegetação.',
+'Território brasileiro; regiões e diversidade cultural; população e migrações; redes urbanas; trabalho e produção; conservação ambiental.',
+'Paisagem, espaço geográfico e lugar; orientação e escala cartográfica; território brasileiro; formação do povo; água, relevo, clima e vegetação.',
+'Ideias de região e território; formação territorial do Brasil; população e diversidade; produção e circulação; redes de transporte; biodiversidade e conservação.',
+'População e dinâmica demográfica; urbanização; trabalho e tecnologia; América e África; globalização; recursos naturais e desigualdades socioespaciais.',
+'Europa, Ásia e Oceania; geopolítica e organismos internacionais; globalização e divisão do trabalho; industrialização; conflitos e migrações; ambiente e sustentabilidade.'
+],
+'Arte':[
+'Exploração de linhas, formas, cores, sons e movimentos; desenho, pintura, colagem e modelagem; brincadeiras cantadas; apreciação de manifestações culturais.',
+'Elementos visuais; criação com diferentes materiais; ritmo e sons; jogos teatrais; danças e brincadeiras; arte e cultura da comunidade.',
+'Artes visuais e formas; música, timbre e ritmo; dança e expressão corporal; teatro e personagens; matrizes culturais brasileiras.',
+'Composição visual; desenho, pintura e escultura; notação e criação musical; danças brasileiras; improvisação teatral; patrimônio cultural.',
+'Arte indígena, africana e de diferentes culturas; elementos da linguagem visual; paisagem sonora; dança e teatro; processos de criação e exposição.',
+'Artes visuais tradicionais e contemporâneas; patrimônio cultural; elementos da música; dança e contextos culturais; teatro e composição cênica.',
+'Contextos históricos e sociais das artes; fotografia, desenho e audiovisual; música e tecnologia; danças urbanas e populares; dramaturgia e improvisação.',
+'Movimentos artísticos e patrimônio; arte e identidade; produção audiovisual; música de diferentes culturas; dança contemporânea; encenação e crítica.',
+'Arte moderna e contemporânea; relações entre arte, política e sociedade; curadoria e exposições; experimentação multimídia; projetos autorais e análise crítica.'
+],
+'Inglês':[
+'Enriquecimento: cumprimentos, cores, números, objetos da sala, comandos simples e vocabulário cotidiano por meio de jogos e canções.',
+'Enriquecimento: família, animais, alimentos, dias da semana, cores e expressões simples; compreensão oral com apoio visual.',
+'Enriquecimento: rotina, gostos, lugares e descrição simples; vocabulário temático; leitura de palavras e frases curtas.',
+'Enriquecimento: apresentações, horários, escola e comunidade; perguntas e respostas simples; pequenos diálogos e textos ilustrados.',
+'Enriquecimento: descrição de pessoas e lugares, rotina e preferências; compreensão de textos curtos; vocabulário e expressões frequentes.',
+'Interação e apresentação pessoal; repertório lexical; estratégias de leitura; presente simples e contínuo; textos sobre família, escola e rotina.',
+'Interação em situações cotidianas; passado simples e contínuo; planos futuros; leitura de biografias e notícias curtas; escrita de relatos.',
+'Opiniões e preferências; comparativos e superlativos; present perfect em contextos; leitura crítica de textos multimodais; produção de mensagens e narrativas.',
+'Argumentação e debate; condição e hipótese; discursos diretos e indiretos em contextos; leitura crítica de mídias; produção de textos para públicos e objetivos distintos.'
+],
+'Leitura':[
+'Consciência fonológica; reconhecimento de letras e palavras; leitura compartilhada; compreensão de personagens, cenário e sequência de fatos.',
+'Fluência e entonação; localizar informações explícitas; recontar histórias; identificar assunto, personagens e sequência; ampliar vocabulário.',
+'Inferir sentidos pelo contexto; identificar ideia principal; reconhecer narrador e personagens; comparar versões; ler poemas, contos e textos informativos.',
+'Identificar finalidade e público; distinguir fato e opinião em textos simples; inferir informações; reconhecer humor e recursos expressivos.',
+'Comparar informações de fontes; reconhecer ponto de vista; interpretar gráficos e imagens associados a textos; apreciar narrativas e poemas.',
+'Inferência, tema e intenção; elementos narrativos; informações explícitas e implícitas; leitura de textos multissemióticos e estratégias de estudo.',
+'Análise de narrador, conflito e linguagem figurada; confiabilidade de fontes; relações entre textos; leitura de crônicas, reportagens e poemas.',
+'Leitura crítica de argumentos e evidências; ironia e ambiguidade; intertextualidade; análise de notícias, divulgação científica e literatura.',
+'Análise crítica de discursos e mídias; tese, evidências e vieses; interpretação de obras literárias; leitura autônoma e repertório cultural.'
+]
+};
+function renderCurriculum(){
+ const root=$('#curriculumContent');if(!root)return;
+ const year=Number.parseInt(state?.year||'1',10)||1;
+ const order=['Matemática','Português','Ciências','História','Geografia','Arte','Inglês','Leitura'];
+ root.innerHTML='<div class="curriculum-intro"><b>Guia de aprendizagem — 1º ao 9º ano</b><p>Conteúdos organizados em progressão escolar, com base na BNCC. Selecione um ano para consultar as oito matérias.</p><div class="curriculum-years">'+Array.from({length:9},(_,i)=>'<button type="button" class="curriculum-year '+(year===i+1?'active':'')+'" data-curriculum-year="'+(i+1)+'">'+(i+1)+'º ano</button>').join('')+'</div></div><div class="curriculum-grid">'+order.map(name=>'<article class="curriculum-card"><h3>'+name+'</h3><p>'+escapeHTML(curriculum[name][year-1].replace(/^ /,''))+'</p></article>').join('')+'</div><p class="curriculum-footnote">Este guia é uma síntese de conteúdos essenciais. A BNCC também organiza habilidades por blocos de anos em alguns componentes; redes e escolas podem complementar a sequência curricular.</p>';
+ root.querySelectorAll('[data-curriculum-year]').forEach(button=>button.addEventListener('click',()=>{const n=Number(button.dataset.curriculumYear);state.curriculumYear=n+'º ano';const previous=state.year;state.year=n+'º ano';renderCurriculum();state.year=previous;}));
+}
+
 let state=null,accountKey='',quiz=null,math={index:0,table:2,correct:0,questions:[],answered:false};
 const brNow=()=>new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
 function dateKey(d= new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
