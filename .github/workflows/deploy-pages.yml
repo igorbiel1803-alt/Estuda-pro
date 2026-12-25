@@ -76,9 +76,13 @@ jobs:
         with:
           enablement: true
       - name: Preparar arquivos do site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+      - name: Enviar artefato do site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
