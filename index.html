@@ -34,8 +34,8 @@
 
 .teacher{position:fixed;right:22px;bottom:18px;z-index:8;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:pan-y}
 .teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}
-.foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite}
-.foguinho-helper .mascot-3d-frame{width:100%;height:100%;border:0;display:block;background:transparent;pointer-events:auto;overflow:hidden}
+.foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite;touch-action:none;cursor:grab;user-select:none}
+.foguinho-helper .mascot-3d-frame{width:100%;height:100%;border:0;display:block;background:transparent;pointer-events:none;overflow:hidden}
 .teacher.helping .foguinho-helper{animation:foguinho-celebrate .65s ease-in-out 2}
 .teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}
 @keyframes foguinho-helper-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -51,7 +51,7 @@ body.authenticated #teacher{display:flex!important}
 body.authenticated #app{display:block!important;min-height:100vh}
 html,body{min-height:100%;overflow-x:hidden}
 
-#diagFab{position:fixed;right:14px;bottom:14px;z-index:9999;background:#172b45;color:#fff;border-radius:999px;padding:11px 15px;font-weight:800;box-shadow:0 5px 18px #0003}#diagPanel{position:fixed;right:12px;bottom:66px;z-index:10000;width:min(390px,calc(100vw - 24px));max-height:65vh;overflow:auto;background:#fff;border:1px solid #d7e1ed;border-radius:16px;padding:16px;box-shadow:0 15px 45px #10243c35;color:#172b45}#diagPanel h3{margin:0 0 8px}#diagPanel p{font-size:12px;color:#65758b}#diagResults{font-size:12px;display:grid;gap:7px;margin-top:10px}.diag-row{padding:8px;border-radius:9px;background:#f2f6fb}.diag-ok{border-left:4px solid #23965b}.diag-warn{border-left:4px solid #d38b1e}.diag-err{border-left:4px solid #d74747}#diagPanel button{padding:8px 11px;border-radius:9px;background:#eaf3ff;color:#1457a6;font-weight:700;margin:3px}
+
 
 .daily-completion{margin-top:14px;padding:15px 17px;border:1px solid #bfe5cc;background:#effaf2;color:#216b3b;border-radius:14px;font-weight:750}
 .daily-completion[hidden]{display:none!important}
@@ -92,7 +92,6 @@ html,body{min-height:100%;overflow-x:hidden}
 </div></main></div></div>
 <!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
 
-<button id="diagFab" type="button" aria-expanded="false">Verificar botões</button><section id="diagPanel" class="hidden" aria-live="polite"><h3>Diagnóstico do EstudaPro</h3><p>O sistema registra cliques, erros JavaScript e mudanças visíveis. Ele não envia formulários nem altera contas durante a varredura.</p><button type="button" id="diagScan">Analisar botões da tela</button><button type="button" id="diagClear">Limpar relatório</button><div id="diagSummary" class="small">Nenhuma análise executada.</div><div id="diagResults"></div></section>
 <aside id="teacher" class="teacher hidden" aria-label="Foguinho, assistente de estudos">
  <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Eu sou o Foguinho. Vamos estudar?</div>
  <div class="foguinho-helper">
@@ -149,7 +148,7 @@ function shiftKey(k,delta){const d=dateFromKey(k);d.setUTCDate(d.getUTCDate()+de
 const SUPABASE_URL='https://ylrsammepgzyopdmlspu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iyZolJm0sTqz2j_Xu_Yq9w_Gl1PFk4i';
 let supabase=null, supabaseLoadPromise=null;
-function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return supabase;}return null;}
+function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){try{localStorage.removeItem('sb-ylrsammepgzyopdmlspu-auth-token')}catch(e){}supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});return supabase;}return null;}
 async function requireSupabase(){
  if(initSupabaseClient())return supabase;
  if(!supabaseLoadPromise){
@@ -360,23 +359,41 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  R.setAnimationLoop(ms=>{const t=ms/1000,p=(t/1.8)%1,dy=key(B,p),fy=key(F,p),a=key(A,p),q=Math.max(0,-dy);body.position.y=dy+q*.08;body.scale.set(1+q*.12,1-q*.1,1+q*.12);toy.rotation.y=spin+Math.sin(t*.8)*.25;burn(t);glow.position.set(0,2+dy,1.4);eyes.forEach(e=>e.scale.y=t%3<.12?.1:1);for(const L of legs){const hip=new V(L.s*.25,.82+dy,0),foot=new V(L.s*.36,.2+fy,0),d=hip.distanceTo(foot),knee=hip.clone().add(foot).multiplyScalar(.5);knee.z+=Math.sqrt(Math.max(0,.16-d*d/4));link(L.a,hip,knee);link(L.b,knee,foot);L.j.position.copy(knee);L.shoe.position.copy(foot)}for(const m of arms){const sh=new V(m.s*.45,1.08,0),el=new V(m.s*.85,.82+a*.25,.2),hand=new V(m.s*1.02,1+a*.75,.55);link(m.a,sh,el);link(m.b,el,hand);m.h.position.copy(hand)}sparks.forEach((v,i)=>{const u=(t*.45+i*.137)%1,an=i*2.4;v.position.set(Math.cos(an)*(.8+u*.4),1+dy+u*2.2,Math.sin(an)*.8);v.scale.setScalar(1-u)});R.render(S,C)});
  }catch(e){document.body.innerHTML='<div style="color:#fff;font:12px sans-serif;text-align:center">3D indisponível neste aparelho</div>'}<\/script></body></html>`;
 })();
+// Arraste o Foguinho pela tela com mouse ou toque.
+(()=>{
+ const mascot=document.getElementById('teacher');
+ const handle=mascot?.querySelector('.foguinho-helper');
+ if(!mascot||!handle)return;
+ let active=false,startX=0,startY=0,originX=0,originY=0;
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  const rect=mascot.getBoundingClientRect();
+  active=true;startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
+  mascot.style.left=rect.left+'px';mascot.style.top=rect.top+'px';
+  mascot.style.right='auto';mascot.style.bottom='auto';
+  handle.style.cursor='grabbing';
+  mascot.setPointerCapture?.(e.pointerId);
+  e.preventDefault();
+ });
+ mascot.addEventListener('pointermove',e=>{
+  if(!active)return;
+  const rect=mascot.getBoundingClientRect();
+  const x=Math.max(0,Math.min(window.innerWidth-rect.width,originX+e.clientX-startX));
+  const y=Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY));
+  mascot.style.left=x+'px';mascot.style.top=y+'px';
+ });
+ const stop=e=>{if(!active)return;active=false;handle.style.cursor='grab';if(e?.pointerId!==undefined&&mascot.hasPointerCapture?.(e.pointerId))mascot.releasePointerCapture(e.pointerId)};
+ mascot.addEventListener('pointerup',stop);
+ mascot.addEventListener('pointercancel',stop);
+ window.addEventListener('resize',()=>{
+  if(!mascot.style.left||!mascot.style.top)return;
+  const r=mascot.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth-r.width,r.left)),y=Math.max(0,Math.min(innerHeight-r.height,r.top));
+  mascot.style.left=x+'px';mascot.style.top=y+'px';
+ });
+})();
+
 window.addEventListener('message',e=>{if(e.source!==document.getElementById('foguinho3DFrame')?.contentWindow||e.data?.type!=='foguinho-tip')return;const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
 
-
-// Diagnóstico: monitora erros e interações reais sem disparar ações automaticamente.
-(()=>{
- const panel=document.getElementById('diagPanel'),fab=document.getElementById('diagFab'),results=document.getElementById('diagResults'),summary=document.getElementById('diagSummary');
- if(!panel||!fab||!results||!summary)return;
- const logs=[];let errors=0;
- const add=(msg,kind='ok')=>{logs.unshift({msg,kind});logs.splice(40);render()};
- function render(){results.innerHTML=logs.map(x=>`<div class="diag-row diag-${x.kind}">${x.msg}</div>`).join('');summary.textContent=`${logs.length} registro(s) • ${errors} erro(s) JavaScript capturado(s).`;}
- fab.addEventListener('click',()=>{panel.classList.toggle('hidden');fab.setAttribute('aria-expanded',String(!panel.classList.contains('hidden')))});
- window.addEventListener('error',e=>{errors++;add('Erro JavaScript: '+(e.message||'erro desconhecido')+' ('+(e.filename||'')+':'+(e.lineno||'?')+')','err')});
- window.addEventListener('unhandledrejection',e=>{errors++;const r=e.reason;add('Falha assíncrona: '+(r?.message||String(r)),'err')});
- document.addEventListener('click',e=>{const b=e.target.closest('button,[role="button"]');if(!b||b.id==='diagFab'||b.id==='diagScan'||b.id==='diagClear')return;const label=(b.innerText||b.getAttribute('aria-label')||b.id||'Botão sem nome').trim().replace(/\s+/g,' ').slice(0,75);const before=document.body.innerText;const view=document.querySelector('.view.active')?.id||'';setTimeout(()=>{const after=document.body.innerText;const newView=document.querySelector('.view.active')?.id||'';const changed=before!==after||view!==newView;add('Clique recebido: “'+label+'”. '+(changed?'Houve mudança visível na tela.':'Nenhuma mudança textual/ de navegação detectada; confira se a ação esperada ocorreu.'),changed?'ok':'warn')},700)},true);
- document.getElementById('diagScan').addEventListener('click',()=>{const buttons=[...document.querySelectorAll('button:not(#diagFab):not(#diagScan):not(#diagClear),[role="button"]')].filter(b=>!b.disabled&&b.getClientRects().length);let linked=0,unknown=0;const rows=buttons.map(b=>{const has=typeof b.onclick==='function'||b.hasAttribute('onclick')||b.matches('[data-view],[data-subject],[data-task],[data-choice],[data-answer]')||['loginForm','nextActivity','finishActivity','showEmailLogin','createAccountBtn','resetPasswordBtn','logoutBtn','menuBtn','bell','startMath','nextMath','again'].includes(b.id);if(has)linked++;else unknown++;const label=(b.innerText||b.getAttribute('aria-label')||b.id||'Sem nome').trim().replace(/\s+/g,' ').slice(0,65);return {label,has}});logs.length=0;rows.forEach(x=>logs.push({msg:(x.has?'Possível ação associada: ':'Ação não detectada: ')+x.label,kind:x.has?'ok':'warn'}));summary.textContent=`${buttons.length} botões visíveis: ${linked} com ação identificável e ${unknown} sem ação identificável. Isso é uma triagem, não prova de funcionamento.`;render()});
- document.getElementById('diagClear').addEventListener('click',()=>{logs.length=0;errors=0;render();summary.textContent='Relatório limpo.'});
-})();
 
 // Restaura a sessão segura do Supabase; os dados do aluno são carregados do perfil protegido.
 initializeAuth().catch(err=>{console.error('Inicialização da autenticação:',err);const note=document.createElement('p');note.className='muted-note';note.textContent='Autenticação indisponível: '+(err.message||'verifique a conexão e recarregue a página.');document.querySelector('.login-box')?.appendChild(note);});
