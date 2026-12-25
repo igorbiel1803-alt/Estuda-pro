@@ -225,7 +225,25 @@ async function authenticateUsername(e){
  }
 }
 async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
-async function initializeAuth(){await requireSupabase();const {data,error}=await supabase.auth.getSession();if(error)throw error;if(data.session?.user){await ensureProfile(data.session.user,'',$('#studentYear').value);}supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){authUser=null;state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}else if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);}})}
+async function initializeAuth(){
+ // Bloqueio explícito: nenhuma sessão anterior pode abrir o app automaticamente.
+ authUser=null;accountKey='';state=null;
+ document.body.classList.remove('authenticated');
+ $('#app').classList.add('hidden');$('#login').classList.remove('hidden');
+ await requireSupabase();
+ // Revoga somente a sessão local deste navegador; não altera a conta nem outros dispositivos.
+ const {error}=await supabase.auth.signOut({scope:'local'});
+ if(error)console.warn('Não foi possível limpar a sessão local:',error.message);
+ authUser=null;accountKey='';state=null;
+ $('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
+ supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){
+   authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
+  }else if(event==='PASSWORD_RECOVERY'){
+   recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);
+  }
+ });
+}
 function freshState(name,year){const now=new Date();return {name,year,avatar:'🧑‍🎓',firstAccess:brDateTime(now),createdAt:now.toISOString(),doneByDate:{},completedDays:[],flameAwards:[],lastFlameAt:null,streak:0,record:0,history:[],notifications:[{title:'Bem-vindo ao EstudaPro',body:'Seu espaço de aprendizagem está pronto.',at:brDateTime(now),read:false}]}}
 function tasksForYear(){const n=parseInt(state.year,10);const count=n<=4?1:n<=6?2:3;const templates=[['Matemática','➗','Matemática'],['Português','📖','Português'],['Ciências','🔬','Ciências']];return templates.slice(0,count).map(([title,icon,subject],i)=>({id:`${state.year}-${i+1}`,title,icon,subject}))}
 function currentDone(){return state.doneByDate[dateKey()]||[]}
