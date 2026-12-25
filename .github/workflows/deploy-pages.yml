@@ -45,19 +45,19 @@ jobs:
           for (const id of required) {
             if (!html.includes('id="' + id + '"')) throw new Error('Elemento obrigatório ausente: ' + id);
           }
-          const authMatch = html.match(/async function initializeAuth\\(\\)\\s*\\{([\\s\\S]*?)\\n\\}/);
+          const authMatch = html.match(/async function initializeAuth\(\)\s*\{([\s\S]*?)\n\}/);
           if (!authMatch) throw new Error('Inicialização de autenticação não encontrada.');
-          if (/getSession\\s*\\(|ensureProfile\\s*\\(/.test(authMatch[1])) throw new Error('A inicialização não pode restaurar sessão nem abrir perfil automaticamente.');
-          if (!/signOut\\(\\{\\s*scope:\\s*['"]local['"]\\s*\\}\\)/.test(authMatch[1])) throw new Error('A sessão local anterior precisa ser encerrada antes do login.');
+          if (/getSession\s*\(|ensureProfile\s*\(/.test(authMatch[1])) throw new Error('A inicialização não pode restaurar sessão nem abrir perfil automaticamente.');
+          if (!/signOut\(\{\s*scope:\s*['"]local['"]\s*\}\)/.test(authMatch[1])) throw new Error('A sessão local anterior precisa ser encerrada antes do login.');
           if (!html.includes('class="foguinho-2d"')) throw new Error('O mascote 2D do Foguinho está ausente.');
-          if (/three\\.min\\.js|foguinho3DFrame|mascot-3d-frame/.test(html)) throw new Error('Foi encontrada uma dependência antiga do mascote 3D.');
+          if (/three\.min\.js|foguinho3DFrame|mascot-3d-frame/.test(html)) throw new Error('Foi encontrada uma dependência antiga do mascote 3D.');
           for (const id of ['studentUsername','studentPassword']) {
             const field = html.match(new RegExp('<input[^>]*id="' + id + '"[^>]*>'));
-            if (!field || !/\\brequired\\b/.test(field[0])) throw new Error('Campo obrigatório de login sem required: ' + id);
+            if (!field || !/\brequired\b/.test(field[0])) throw new Error('Campo obrigatório de login sem required: ' + id);
           }
-          const taskSource = html.match(/function tasksForYear\\(\\)\\s*\\{([\\s\\S]*?)\\n\\}/);
+          const taskSource = html.match(/function tasksForYear\(\)\s*\{([\s\S]*?)\n\}/);
           if (!taskSource) throw new Error('Regra de tarefas diárias não encontrada.');
-          const tasksForYear = new Function('state', 'return function(){' + taskSource[1] + '\\n}') ;
+          const tasksForYear = new Function('state', 'return function(){' + taskSource[1] + '\n}');
           for (const [year, expected] of [['1º ano',1],['4º ano',1],['5º ano',2],['6º ano',2],['7º ano',3],['9º ano',3]]) {
             const actual = tasksForYear({year})();
             if (actual.length !== expected) throw new Error('Quantidade incorreta de tarefas para ' + year + ': ' + actual.length);
