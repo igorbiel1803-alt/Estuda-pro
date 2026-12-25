@@ -34,7 +34,7 @@
 
 .teacher{position:fixed;right:22px;bottom:18px;z-index:8;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:pan-y}
 .teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}
-.foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite;touch-action:none;cursor:grab;user-select:none}
+.foguinho-helper{width:150px;height:180px;transform-origin:50% 90%;animation:foguinho-helper-bob 2s ease-in-out infinite;touch-action:pan-y;cursor:grab;user-select:none}.teacher.drag-mode .foguinho-helper{touch-action:none}.mascot-move-toggle{position:absolute;right:0;top:-24px;padding:5px 10px;border-radius:9px;background:#1457a6;color:#fff;font-size:11px;font-weight:800;box-shadow:0 3px 10px #17395c24}.teacher.drag-mode .mascot-move-toggle{background:#e84b55}
 .foguinho-helper .foguinho-2d{width:100%;height:100%;display:block;overflow:visible;pointer-events:none;animation:foguinho-2d-bob 2.2s ease-in-out infinite;transform-origin:50% 90%}.foguinho-2d-body{transform-origin:50% 90%;animation:foguinho-2d-sway 2.8s ease-in-out infinite}.foguinho-2d-arm{transform-origin:145px 158px;animation:foguinho-2d-wave 2.4s ease-in-out infinite}.foguinho-2d-arm-left{transform-origin:43px 148px;animation:foguinho-2d-wave-left 3.2s ease-in-out infinite}@keyframes foguinho-2d-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes foguinho-2d-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}@keyframes foguinho-2d-wave{0%,72%,100%{transform:rotate(0)}82%{transform:rotate(-12deg)}91%{transform:rotate(8deg)}}@keyframes foguinho-2d-wave-left{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
 .teacher.helping .foguinho-helper{animation:foguinho-celebrate .65s ease-in-out 2}
 .teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}
@@ -93,6 +93,7 @@ html,body{min-height:100%;overflow-x:hidden}
 <!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
 
 <aside id="teacher" class="teacher hidden" aria-label="Foguinho, assistente de estudos">
+ <button type="button" id="teacherMoveToggle" class="mascot-move-toggle" aria-pressed="false" title="Ativar modo para mover o Foguinho">Mover</button>
  <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Eu sou o Foguinho. Vamos estudar?</div>
  <div class="foguinho-helper" role="img" aria-label="Foguinho, mascote em forma de chama com óculos e régua">
   <svg class="foguinho-2d" viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -394,23 +395,31 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
 (()=>{
  const mascot=document.getElementById('teacher');
  const handle=mascot?.querySelector('.foguinho-helper');
+ const moveToggle=document.getElementById('teacherMoveToggle');
  if(!mascot||!handle)return;
- let active=false,startX=0,startY=0,originX=0,originY=0;
+ moveToggle?.addEventListener('click',()=>{
+  const enabled=mascot.classList.toggle('drag-mode');
+  moveToggle.setAttribute('aria-pressed',String(enabled));
+  moveToggle.textContent=enabled?'Concluir':'Mover';
+  moveToggle.title=enabled?'Concluir movimento e liberar a rolagem':'Ativar modo para mover o Foguinho';
+ });
+ let active=false,startX=0,startY=0,originX=0,originY=0,pointerType='mouse';
  handle.addEventListener('pointerdown',e=>{
   if(e.button!==undefined&&e.button!==0)return;
   const rect=mascot.getBoundingClientRect();
-  active=true;startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
+  active=true;pointerType=e.pointerType||'mouse';startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
   mascot.style.left=rect.left+'px';mascot.style.top=rect.top+'px';
   mascot.style.right='auto';mascot.style.bottom='auto';
   handle.style.cursor='grabbing';
   mascot.setPointerCapture?.(e.pointerId);
-  e.preventDefault();
+  if(pointerType!=='touch'||mascot.classList.contains('drag-mode'))e.preventDefault();
  });
  mascot.addEventListener('pointermove',e=>{
   if(!active)return;
   const rect=mascot.getBoundingClientRect();
   const x=Math.max(0,Math.min(window.innerWidth-rect.width,originX+e.clientX-startX));
-  const y=Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY));
+  const allowVertical=pointerType!=='touch'||mascot.classList.contains('drag-mode');
+  const y=allowVertical?Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY)):originY;
   mascot.style.left=x+'px';mascot.style.top=y+'px';
  });
  const stop=e=>{if(!active)return;active=false;handle.style.cursor='grab';if(e?.pointerId!==undefined&&mascot.hasPointerCapture?.(e.pointerId))mascot.releasePointerCapture(e.pointerId)};
