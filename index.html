@@ -511,7 +511,7 @@ async function initializeAuth(){
  });
 }
 function freshState(name,year){const now=new Date();return {name,year,avatar:'🧑‍🎓',firstAccess:brDateTime(now),createdAt:now.toISOString(),doneByDate:{},completedDays:[],flameAwards:[],lastFlameAt:null,streakMilestones:[],streak:0,record:0,history:[],notifications:[{title:'Bem-vindo ao EstudaPro',body:'Seu espaço de aprendizagem está pronto.',at:brDateTime(now),read:false}]}}
-function tasksForYear(){const n=parseInt(state.year,10);const count=n<=4?1:n<=6?2:3;const templates=[['Matemática','➗','Matemática'],['Português','📖','Português'],['Ciências','🔬','Ciências']];return templates.slice(0,count).map(([title,icon,subject],i)=>({id:`${state.year}-${i+1}`,title,icon,subject}))}
+function tasksForYear(){const n=parseInt(state.year,10);const count=n<=3?1:n<=6?2:3;const templates=[['Matemática','➗','Matemática'],['Português','📖','Português'],['Ciências','🔬','Ciências']];return templates.slice(0,count).map(([title,icon,subject],i)=>({id:`${state.year}-${i+1}`,title,icon,subject}))}
 function currentDone(){return state.doneByDate[dateKey()]||[]}
 function calcStreak(){const days=[...new Set((state.completedDays||[]).filter(Boolean))].sort();if(!days.length)return 0;const today=dateKey(),yesterday=shiftKey(today,-1);let cursor=days.includes(today)?today:days.includes(yesterday)?yesterday:null;if(!cursor)return 0;let streak=0;const set=new Set(days);while(set.has(cursor)){streak++;cursor=shiftKey(cursor,-1)}return streak}
 function updateStreak(){state.streak=calcStreak();state.record=Math.max(Number(state.record)||0,state.streak);}
