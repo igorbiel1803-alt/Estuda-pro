@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "foguinho-3d.html"
       - ".github/workflows/deploy-pages.yml"
       - "supabase/**"
   workflow_dispatch:
@@ -49,7 +50,7 @@ jobs:
           if (!authMatch) throw new Error('Inicialização de autenticação não encontrada.');
           if (/getSession\s*\(|ensureProfile\s*\(/.test(authMatch[1])) throw new Error('A inicialização não pode restaurar sessão nem abrir perfil automaticamente.');
           if (!/signOut\(\{\s*scope:\s*['"]local['"]\s*\}\)/.test(authMatch[1])) throw new Error('A sessão local anterior precisa ser encerrada antes do login.');
-          if (!html.includes('iframe src="./foguinho-3d.html"') || html.includes('foguinho-2d')) throw new Error('O mascote deve ser o Foguinho 3D, sem desenho 2D.');
+          if (!/iframe src="\.\/foguinho-3d\.html(?:\?[^"]*)?"/.test(html) || html.includes('foguinho-2d')) throw new Error('O mascote deve ser o Foguinho 3D, sem desenho 2D.');
           const mascot3d = fs.readFileSync('foguinho-3d.html', 'utf8');
           if (!mascot3d.includes('alpha:true') || !mascot3d.includes('setClearColor(0x000000,0)') || !mascot3d.includes('three.min.js')) throw new Error('O arquivo do Foguinho 3D precisa carregar Three.js com fundo transparente.');
           for (const id of ['studentUsername','studentPassword']) {
@@ -99,6 +100,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp foguinho-3d.html _site/foguinho-3d.html
       - name: Enviar artefato do site
         uses: actions/upload-pages-artifact@v3
         with:
