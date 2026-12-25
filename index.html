@@ -273,7 +273,7 @@ async function authenticateUsername(e){
  if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.');return;}
  if(!guardianRegistration&&(password.length<8||password.length>72)){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
  if((registering||guardianRegistration)&&name.length<2){showLoginNotice('Informe o nome completo.');return;}
- if(guardianRegistration&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){showLoginNotice('Informe um e-mail válido do responsável.');return;}
+ if(guardianRegistration&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showLoginNotice('Informe um e-mail válido do responsável.');return;}
  const submit=$('#usernameSubmit');
  submit.disabled=true;submit.textContent=guardianRegistration?'Enviando convite…':registering?'Criando conta…':'Entrando…';
  try{
