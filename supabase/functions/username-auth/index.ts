@@ -165,10 +165,10 @@ Deno.serve(async (req: Request) => {
     }
 
     const { data: profile, error: profileLookupError } = await admin
-      .from("profiles").select("id,username,display_name,school_year,account_type")
+      .from("profiles").select("id,username,display_name,school_year,account_type,is_blocked")
       .eq("username", username).maybeSingle();
     if (profileLookupError) throw profileLookupError;
-    if (!profile) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
+    if (!profile || profile.is_blocked) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
 
     const { data: userData, error: userError } = await admin.auth.admin.getUserById(profile.id);
     if (userError || !userData.user?.email) return json({ error: "Nome de usuário ou senha inválidos. Confira os dados ou crie uma conta de aluno." }, 401);
