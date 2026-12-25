@@ -69,7 +69,17 @@ jobs:
           if (!html.includes(".from('profiles').update({display_name:state.name") || html.includes(".from('profiles').upsert({id:authUser.id")) throw new Error('O salvamento do perfil deve usar UPDATE no registro próprio, não UPSERT.');
           const profileMigration = fs.readFileSync('supabase/migrations/20261225044500_restrict_profile_update_columns.sql', 'utf8').toLowerCase();
           if (!profileMigration.includes('revoke update on table public.profiles from public, anon, authenticated') || !profileMigration.includes('grant update (display_name, school_year, student_data, updated_at)')) throw new Error('As colunas de identificação do perfil não estão protegidas.');
-          console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano e rate limit verificados.');
+          const guardianSource = fs.readFileSync('supabase/functions/guardian-link/index.ts', 'utf8');
+          for (const marker of ['auth.auth.getUser(token)', 'create_invite', 'accept_invite', 'list_children', 'revoke_link', 'consume_guardian_invite']) {
+            if (!guardianSource.includes(marker)) throw new Error('Fluxo seguro de responsáveis incompleto: ' + marker);
+          }
+          if (!authSource.includes('register_guardian') || !authSource.includes('inviteUserByEmail') || !authSource.includes('guardian_contacts')) throw new Error('Cadastro de responsável com confirmação por e-mail ausente.');
+          if (!html.includes('id="guardianEmailField"') || !html.includes('id="view-guardian"') || !html.includes('id="acceptGuardianInviteBtn"')) throw new Error('Interface da área dos responsáveis incompleta.');
+          const guardianMigration = fs.readFileSync('supabase/migrations/20261225050000_guardian_accounts_and_secure_linking.sql', 'utf8').toLowerCase();
+          if (!guardianMigration.includes('guardian_invites') || !guardianMigration.includes('account_type') || !guardianMigration.includes('enable row level security')) throw new Error('Migration de responsáveis incompleta.');
+          const rpcMigration = fs.readFileSync('supabase/migrations/20261225051500_restrict_profile_insert_and_secure_guardian_rpc.sql', 'utf8').toLowerCase();
+          if (!rpcMigration.includes('revoke insert on table public.profiles') || !rpcMigration.includes('grant execute on function public.consume_guardian_invite(text, uuid) to service_role') || !rpcMigration.includes('security invoker')) throw new Error('Permissões de cadastro ou vínculo inseguras.');
+          console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano, rate limit e área dos responsáveis verificados.');
           NODE
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
