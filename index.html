@@ -144,7 +144,7 @@ const bank={
 // Inglês nos anos 1º–5º aparece como enriquecimento; na BNCC é componente dos anos finais.
 const curriculum={
 'Matemática':[
-'Contagem, leitura e escrita de números até 100; comparação e ordenação; adição e subtração; figuras planas; medidas e calendário.',
+'Contagem e comparação de quantidades; leitura, escrita e ordenação de números até duas ordens; composição e decomposição; adição e subtração com números de até dois algarismos; sequências, posição, formas, medidas e calendário.',
 'Sistema de numeração decimal até centenas; adição e subtração; introdução à multiplicação e divisão; sequências; figuras geométricas; medidas e dinheiro.',
 'Números até unidade de milhar; multiplicação e divisão; frações simples; localização e formas; medidas; tabelas e gráficos.',
 'Valor posicional até dezenas de milhar; operações e problemas; frações e números decimais; simetria; perímetro e área; gráficos.',
@@ -455,18 +455,85 @@ function completeTask(id,title){
  save();renderHome();renderProfile();renderHistory();renderNotices();renderLearningOverview();
 }
 function makeMathActivity(year){
-const n=Number.parseInt(String(year),10)||1,rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const make=(q,a,e)=>{const wrong=new Set();while(wrong.size<3){let v=a+rand(-Math.max(4,Math.ceil(Math.abs(a)*.25)),Math.max(4,Math.ceil(Math.abs(a)*.25)));if(v!==a)wrong.add(v)}const opts=[String(a),...Array.from(wrong,String)].sort(()=>Math.random()-.5);return {q,o:opts,a:String(a),e}};
-const add=(lo,hi)=>{const a=rand(lo,hi),b=rand(lo,hi);return make(`Quanto é ${a} + ${b}?`,a+b,`Some ${a} com ${b}. O resultado é ${a+b}.`)};
-const sub=(lo,hi)=>{let a=rand(lo,hi),b=rand(lo,a);return make(`Quanto é ${a} − ${b}?`,a-b,`Faça ${a} menos ${b}. O resultado é ${a-b}.`)};
-const mul=(lo,hi)=>{const a=rand(lo,hi),b=rand(lo,hi);return make(`Quanto é ${a} × ${b}?`,a*b,`${a} grupos de ${b} formam ${a*b}.`)};
-const div=(lo,hi)=>{const b=rand(lo,hi),ans=rand(lo,hi),a=b*ans;return make(`Quanto é ${a} ÷ ${b}?`,ans,`${a} dividido em ${b} grupos iguais resulta em ${ans}.`)};
-const mix=(items)=>items.map(fn=>fn());
-if(n>=1&&n<=3)return mix([()=>add(12,70),()=>sub(20,90),()=>mul(2,9)]);
-if(n===4)return mix([()=>add(25,120),()=>sub(40,180),()=>mul(2,12)]);
-if(n>=5&&n<=6)return mix([()=>mul(6,18),()=>div(4,15),()=>rand(0,1)?add(80,450):sub(100,700)]);
-if(n===7)return mix([()=>mul(12,35),()=>div(8,24),()=>{const x=rand(4,18),a=rand(3,12);return make(`Resolva: ${a}x = ${a*x}. Qual é o valor de x?`,x,`Divida os dois lados por ${a}: x = ${x}.`)}]);
-return mix([()=>div(12,35),()=>{const x=rand(5,22),a=rand(3,9),b=rand(4,30);return make(`Resolva: ${a}x + ${b} = ${a*x+b}. Qual é x?`,x,`Subtraia ${b} dos dois lados e depois divida por ${a}. x = ${x}.`)},()=>{const a=rand(3,12),b=rand(3,12);return make(`Quanto é ${a}² + ${b}?`,a*a+b,`Primeiro calcule ${a}² = ${a*a}; depois some ${b}.`) }]);
+ const n=Math.max(1,Math.min(9,Number.parseInt(String(year),10)||1));
+ const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+ const fmt=v=>Number.isInteger(v)?String(v):String(Number(v.toFixed(2))).replace('.',',');
+ const make=(q,answer,explanation,wrong)=>{
+  const a=fmt(answer),opts=[...new Set([a,...wrong.map(fmt)])].slice(0,4);
+  while(opts.length<4){const delta=rand(1,Math.max(4,Math.ceil(Math.abs(answer)*.2)));const v=answer+(Math.random()<.5?-delta:delta),f=fmt(v);if(!opts.includes(f))opts.push(f)}
+  return {q,o:opts.sort(()=>Math.random()-.5),a,e:explanation};
+ };
+ const add=(lo,hi,maxSum=Infinity)=>{let a,b;do{a=rand(lo,hi);b=rand(lo,hi)}while(a+b>maxSum);return make(`Quanto é ${a} + ${b}?`,a+b,`Some ${a} com ${b}. O resultado é ${a+b}.`,[a+b-1,a+b+1,Math.max(0,a+b-10)])};
+ const sub=(lo,hi)=>{const a=rand(lo,hi),b=rand(0,a);return make(`Quanto é ${a} − ${b}?`,a-b,`Retire ${b} de ${a}. O resultado é ${a-b}.`,[a-b+1,Math.max(0,a-b-1),a-b+10])};
+ const mul=(lo,hi)=>{const a=rand(lo,hi),b=rand(lo,hi);return make(`Quanto é ${a} × ${b}?`,a*b,`${a} grupos de ${b} formam ${a*b}.`,[a*b+a,a*b-b,a*b+2])};
+ const div=(lo,hi)=>{const b=rand(lo,hi),ans=rand(lo,hi),a=b*ans;return make(`Quanto é ${a} ÷ ${b}?`,ans,`Como ${b} × ${ans} = ${a}, então ${a} ÷ ${b} = ${ans}.`,[ans+1,Math.max(0,ans-1),ans+2])};
+ const pct=()=>{const p=[5,10,20,25,50][rand(0,4)],base=[40,60,80,100,120,200][rand(0,5)],v=base*p/100;return make(`Quanto é ${p}% de ${base}?`,v,`Calcule ${base} × ${p}/100 = ${v}.`,[v+5,Math.max(0,v-5),v+10])};
+ const qs=[];
+ if(n===1){
+  for(let i=0;i<5;i++)qs.push(add(0,50,99));
+  for(let i=0;i<5;i++)qs.push(sub(0,99));
+ }else if(n===2){
+  for(let i=0;i<3;i++)qs.push(add(0,499,999));
+  for(let i=0;i<3;i++)qs.push(sub(0,999));
+  for(let i=0;i<2;i++)qs.push(mul(2,5));
+  for(let i=0;i<2;i++){const v=rand(2,20)*2;qs.push(make(`Qual é a metade de ${v}?`,v/2,`Metade significa dividir por 2: ${v} ÷ 2 = ${v/2}.`,[v/2+1,v/2+2,v/2-1]))}
+ }else if(n===3){
+  for(let i=0;i<2;i++)qs.push(add(0,999,1999));
+  for(let i=0;i<2;i++)qs.push(sub(0,1999));
+  for(let i=0;i<3;i++)qs.push(mul(2,10));
+  for(let i=0;i<2;i++)qs.push(div(2,10));
+  qs.push(make('Qual fração representa uma de quatro partes iguais?','1/4','Uma de quatro partes iguais é representada por 1/4.',['1/2','1/3','1/5']));
+ }else if(n===4){
+  for(let i=0;i<2;i++)qs.push(add(100,9999,19999));
+  for(let i=0;i<2;i++)qs.push(sub(100,19999));
+  for(let i=0;i<2;i++)qs.push(mul(2,20));
+  for(let i=0;i<2;i++)qs.push(div(2,20));
+  qs.push(make('Quanto é 1/2 + 1/4?','3/4','Metade equivale a 2/4; 2/4 + 1/4 = 3/4.',['1/4','2/4','1/2']));
+  qs.push(make('Quanto é 2,5 + 1,2?',3.7,'Some décimos e unidades: 2,5 + 1,2 = 3,7.',['3,5','3,6','4,7']));
+ }else if(n===5){
+  for(let i=0;i<2;i++)qs.push(mul(3,30));
+  for(let i=0;i<2;i++)qs.push(div(2,30));
+  qs.push(make('Quanto é 3/4 de 20?',15,'Divida 20 em 4 partes (5 cada) e considere 3 partes: 15.',['5','10','16']));
+  qs.push(make('Quanto é 25% de 80?',20,'25% é um quarto; 80 ÷ 4 = 20.',['10','15','25']));
+  qs.push(make('Quanto é 2,4 + 1,35?',3.75,'Alinhe as casas decimais: 2,40 + 1,35 = 3,75.',['3,65','3,85','4,75']));
+  qs.push(make('Qual é o próximo múltiplo de 6 depois de 24?',30,'Os múltiplos de 6 avançam de 6 em 6: 24 + 6 = 30.',['28','32','36']));
+  qs.push(pct());qs.push(add(100,9999,19999));
+ }else if(n===6){
+  qs.push(make('Qual é o menor número primo?',2,'O número 2 tem exatamente dois divisores positivos: 1 e 2.',['1','3','4']));
+  qs.push(make('Qual é o MMC de 4 e 6?',12,'O menor múltiplo comum positivo de 4 e 6 é 12.',['8','10','24']));
+  qs.push(make('Quanto é 3/5 + 1/5?','4/5','Com denominadores iguais, somamos os numeradores: 3/5 + 1/5 = 4/5.',['2/5','3/10','1/5']));
+  qs.push(make('Quanto é 1,5 × 2?',3,'Uma vez e meia, duas vezes, resulta em 3.',['2,5','3,5','4']));
+  qs.push(pct());qs.push(pct());
+  for(let i=0;i<2;i++)qs.push(add(100,99999,199999));
+  for(let i=0;i<2;i++)qs.push(div(2,30));
+ }else if(n===7){
+  qs.push(make('Qual é o resultado de −8 + 13?',5,'Partindo de −8 e avançando 13 unidades, chegamos a 5.',['−5','−21','21']));
+  qs.push(make('Quanto é 3/4 de 20?',15,'20 ÷ 4 = 5; 5 × 3 = 15.',['10','12','16']));
+  qs.push(make('Resolva: x + 7 = 19.','12','Subtraia 7 dos dois lados: x = 19 − 7 = 12.',['11','13','26']));
+  qs.push(make('Quanto é 15% de 200?',30,'10% de 200 é 20 e 5% é 10; juntos, 30.',['15','20','35']));
+  qs.push(make('Se 3 cadernos custam R$ 24, quanto custa 1?',8,'Divida 24 por 3: cada caderno custa R$ 8.',['6','7','9']));
+  for(let i=0;i<3;i++)qs.push(mul(12,35));
+  qs.push(pct());qs.push(sub(0,500));
+ }else if(n===8){
+  qs.push(make('Quanto é 2⁵?',32,'2 × 2 × 2 × 2 × 2 = 32.',['16','25','64']));
+  qs.push(make('Qual é a raiz quadrada de 81?',9,'9 × 9 = 81; portanto, √81 = 9.',['8','7','18']));
+  qs.push(make('Resolva: 3x + 5 = 20.','5','Subtraia 5: 3x = 15. Divida por 3: x = 5.',['4','6','15']));
+  qs.push(make('Quanto é 12,5% de 80?',10,'12,5% corresponde a 1/8; 80 ÷ 8 = 10.',['8','12','15']));
+  qs.push(make('Se y = 2x e x = 7, quanto vale y?',14,'Substitua x por 7: y = 2 × 7 = 14.',['9','12','16']));
+  qs.push(pct());qs.push(make('Qual é a fração geratriz de 0,5?','1/2','0,5 equivale a cinco décimos, que simplificam para 1/2.',['1/5','5/100','2/5']));
+  for(let i=0;i<3;i++)qs.push(mul(10,30));
+ }else{
+  qs.push(make('Qual destes números é irracional?','√2','√2 não pode ser representado como fração de dois inteiros.',['0,5','3/4','−2']));
+  qs.push(make('Quanto é 3² + 4²?',25,'3² = 9 e 4² = 16; 9 + 16 = 25.',['12','24','49']));
+  qs.push(make('Resolva: x² = 49. Qual é a solução positiva?',7,'A solução positiva é 7, pois 7² = 49.',['6','8','14']));
+  qs.push(make('Um triângulo retângulo tem catetos 3 e 4. Qual é a hipotenusa?',5,'Pelo teorema de Pitágoras: 3² + 4² = 9 + 16 = 25; √25 = 5.',['6','7','8']));
+  qs.push(make('Quanto é 10% de 250?',25,'10% é a décima parte: 250 ÷ 10 = 25.',['20','15','30']));
+  qs.push(make('Em notação científica, 4.500 é:', '4,5 × 10³','4.500 = 4,5 × 1.000 = 4,5 × 10³.',['45 × 10²','4,5 × 10²','45 × 10³']));
+  qs.push(make('Resolva: 2x + 3 = 17.','7','Subtraia 3: 2x = 14; divida por 2: x = 7.',['6','8','10']));
+  qs.push(pct());qs.push(make('Qual é a raiz quadrada de 144?',12,'12 × 12 = 144.',['10','11','14']));
+  qs.push(make('Se uma grandeza dobra enquanto outra permanece constante, a razão entre elas muda?', 'Sim','A relação entre as grandezas depende de como uma varia em relação à outra.',['Não','Nunca','Somente se forem iguais']));
+ }
+ return qs.sort(()=>Math.random()-.5);
 }
 function openSubject(name,taskId=null){let qs,restored=false;const saved=state.activeAttempt;if(saved&&saved.subject===name&&(saved.taskId||null)===(taskId||null)&&Array.isArray(saved.questions)&&saved.questions.length){restored=confirm('Há uma atividade de '+name+' em andamento. Deseja continuar de onde parou?');if(restored)qs=saved.questions;}if(!qs){if(saved&&saved.subject===name)delete state.activeAttempt;qs=name==='Matemática'?makeMathActivity(state.year):[...(bank[name]||bank['Leitura'])].sort(()=>Math.random()-.5).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));}const answers=restored&&Array.isArray(saved.answers)?saved.answers:[];quiz={name,taskId,questions:qs,index:restored?Math.min(Number(saved.index)||0,qs.length-1):0,correct:answers.filter(a=>a&&a.correct).length,answers,locked:false};state.activeAttempt={subject:name,taskId:taskId||null,questions:qs,index:quiz.index,answers,updatedAt:new Date().toISOString()};save();$('#activityTitle').textContent=name;$('#activitySubtitle').textContent=`Atividade de ${state.year} • questões variadas`;showView('activity');showActivityQuestion()}
 function foguinhoTalk(message,kind='help'){
