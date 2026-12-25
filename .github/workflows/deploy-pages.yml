@@ -65,7 +65,7 @@ jobs:
           const authSource = fs.readFileSync('supabase/functions/username-auth/index.ts', 'utf8');
           if (!authSource.includes('checkRateLimit') || !authSource.includes('consume_username_auth_attempt') || !authSource.includes('Retry-After')) throw new Error('Proteção contra tentativas repetidas ausente na função de autenticação.');
           const migration = fs.readFileSync('supabase/migrations/20261225043500_add_username_auth_rate_limiting.sql', 'utf8');
-          if (!migration.includes('ENABLE ROW LEVEL SECURITY') || !migration.includes('grant execute on function public.consume_username_auth_attempt') || !migration.includes('revoke all on table public.username_auth_rate_limits')) throw new Error('Migration de limite de tentativas sem proteção RLS adequada.');
+          if (!migration.toLowerCase().includes('enable row level security') || !migration.toLowerCase().includes('grant execute on function public.consume_username_auth_attempt') || !migration.toLowerCase().includes('revoke all on table public.username_auth_rate_limits')) throw new Error('Migration de limite de tentativas sem proteção RLS adequada.');
           console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano e rate limit verificados.');
           NODE
       - name: Configurar GitHub Pages
