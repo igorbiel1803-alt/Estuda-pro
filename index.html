@@ -67,15 +67,17 @@ html,body{min-height:100%;overflow-x:hidden}
   <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
    <div class="field"><label for="studentUsername">Nome de usuário</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
-   <div class="field"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
+   <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
+   <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
    <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
    <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
+   <button type="button" class="email-toggle" id="guardianAccountBtn" style="margin-top:7px">Criar conta de responsável</button>
    <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
   </form>
  <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p><p class="muted-note">Qualquer aluno do 1º ao 9º ano pode participar. Se ainda não tem conta, toque em “Criar conta de aluno” para se cadastrar gratuitamente. <span class="legal-links">Privacidade · Termos</span></p></div></section>
 </div>
 <div id="app" class="app hidden"><div class="shell">
-<aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><button data-view="subjects"><span class="ico">▦</span>Matérias</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
+<aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><button data-view="subjects"><span class="ico">▦</span>Matérias</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button><button data-view="guardian" hidden><span class="ico">⌂</span>Área do responsável</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
 <main class="main"><header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div><div class="eyebrow">ÁREA DO ALUNO</div><div class="page-title" id="pageTitle">Início</div></div></div><div class="top-actions"><span id="saveStatus" class="small" role="status" aria-live="polite">Progresso sincronizado</span><div class="streak">🔥 <span id="streakCount">0</span> foguinhos</div><button class="bell new" id="bell" aria-label="Notificações">♧</button><div class="avatar" id="topAvatar">🧑‍🎓</div></div><div class="notification-panel" id="notices"><h3>Notificações</h3><div class="notice"><b>Seu espaço está pronto!</b>Comece pelas atividades liberadas para hoje.</div><div class="notice"><b>Uma dica do Foguinho</b>Pratique um pouco todos os dias. A constância faz diferença.</div></div></header>
 <div class="content"><div id="connectionStatus" class="daily-completion" hidden role="alert">Você está sem conexão. Suas respostas ficam guardadas neste aparelho e serão sincronizadas quando a internet voltar.</div>
 <section class="view active" id="view-home"><div class="welcome"><div><div class="eyebrow">BEM-VINDO AO ESTUDAPRO</div><h1>Olá, <span id="welcomeName">estudante</span>!</h1><p>Vamos aprender algo novo hoje?</p></div></div>
@@ -87,8 +89,8 @@ html,body{min-height:100%;overflow-x:hidden}
 <section class="view" id="view-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Explore os conteúdos do seu ano escolar.</p></div></div><input class="subject-search" id="allSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="allSubjects"></div></section>
 <section class="view" id="view-activity"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2 id="activityTitle">Atividade</h2><p id="activitySubtitle">Prática de conhecimentos • nível introdutório.</p></div></div><div class="panel"><div class="activity-top"><b id="activityCounter">Questão 1 de 3</b><span class="pill" id="activityScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="activityProgress" style="width:0%"></div></div><div class="question" id="activityQuestion"></div><div class="answers" id="activityAnswers"></div><div id="activityFeedback" aria-live="polite"></div><button class="primary hidden" id="nextActivity" style="margin-top:15px">Próxima questão</button><button class="primary hidden" id="finishActivity" style="margin-top:15px">Concluir atividade</button></div></div></section>
 <section class="view" id="view-tabuada"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2>Treino de tabuada</h2><p>Dez questões por treino. Escolha uma tabuada para praticar.</p></div></div><div class="panel" id="mathSetup"><div class="field"><label for="tableChoice">Escolha a tabuada</label><select id="tableChoice" style="padding:13px;border:1px solid var(--line);border-radius:12px"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><button class="primary" id="startMath">Começar treino</button><p class="small">A meta diária é de 10 acertos. Seus resultados ficam salvos neste navegador.</p></div><div class="panel hidden" id="mathRun"><div class="activity-top"><b id="mathCounter">Questão 1 de 10</b><span class="pill" id="mathScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="mathProgress" style="width:10%"></div></div><div class="question" id="mathQuestion"></div><div class="answers" id="mathAnswers"></div><div id="mathFeedback"></div><button class="primary hidden" id="nextMath" style="margin-top:15px">Próxima questão</button></div><div class="panel hidden" id="mathResult"></div></div></section>
-<section class="view" id="view-profile"><div class="section-head" style="margin-top:0"><div><h2>Meu perfil</h2><p>Veja suas informações e seu progresso.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div class="profile-pic" id="profilePic">🧑‍🎓</div><h2 id="profileName">Estudante</h2><p class="small" id="profileYear">Ano escolar</p><label class="small" style="display:inline-block;margin-top:12px">Escolher personagem <select id="avatarChoice" style="display:block;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:10px"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option></select></label></div><div class="panel"><h3>Seu caminho de aprendizagem</h3><div class="stat-grid"><div class="stat"><span class="small">Atividades concluídas</span><b id="profileDone">0</b></div><div class="stat"><span class="small">Sequência atual</span><b id="profileStreak">0</b></div><div class="stat"><span class="small">Recorde</span><b id="profileRecord">0</b></div></div><p class="small" style="margin-top:20px">Primeiro acesso: <b id="firstAccess">Hoje</b></p></div></div></section>
-<section class="view" id="view-history"><div class="section-head" style="margin-top:0"><div><h2>Meu histórico</h2><p>Treinos e atividades registrados com data e horário de Brasília.</p></div></div><div class="panel" id="historyList"><div class="empty">Você ainda não concluiu atividades.</div></div></section><section class="view" id="view-help"><div class="section-head" style="margin-top:0"><div><h2>Ajuda e perguntas frequentes</h2><p>Orientações para usar o EstudaPro.</p></div></div><div class="panel"><h3>Como acompanhar meu progresso?</h3><p>Conclua as atividades disponíveis. O histórico, os dias de estudo e o desempenho por matéria são atualizados após cada conclusão.</p><h3>Como funcionam os foguinhos?</h3><p>O primeiro é concedido após uma atividade concluída. Os próximos dependem de 24 horas completas desde a última conquista. A sequência considera os dias em que houve atividade concluída.</p><h3>O que acontece quando erro uma questão?</h3><p>O EstudaPro mostra a resposta correta e uma explicação para ajudar na aprendizagem.</p><h3>Meu progresso fica salvo?</h3><p>O progresso é sincronizado com sua conta quando a conexão está disponível. Evite sair antes de aparecer a confirmação de conclusão.</p><h3>Como proteger minha conta?</h3><p>Não compartilhe sua senha. Cada aluno deve usar sua própria conta.</p></div></section>
+<section class="view" id="view-profile"><div class="section-head" style="margin-top:0"><div><h2>Meu perfil</h2><p>Veja suas informações e seu progresso.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div class="profile-pic" id="profilePic">🧑‍🎓</div><h2 id="profileName">Estudante</h2><p class="small" id="profileYear">Ano escolar</p><label class="small" style="display:inline-block;margin-top:12px">Escolher personagem <select id="avatarChoice" style="display:block;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:10px"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option></select></label></div><div class="panel"><h3>Seu caminho de aprendizagem</h3><div class="stat-grid"><div class="stat"><span class="small">Atividades concluídas</span><b id="profileDone">0</b></div><div class="stat"><span class="small">Sequência atual</span><b id="profileStreak">0</b></div><div class="stat"><span class="small">Recorde</span><b id="profileRecord">0</b></div></div><p class="small" style="margin-top:20px">Primeiro acesso: <b id="firstAccess">Hoje</b></p></div></div><div class="panel" style="margin-top:16px"><h3>Vincular responsável</h3><p class="small">Se o responsável enviou um código de convite, insira-o aqui para compartilhar seu progresso com segurança.</p><div class="field"><label for="guardianInviteCode">Código de convite</label><input id="guardianInviteCode" maxlength="60" autocomplete="off" placeholder="Cole o código recebido"></div><button class="primary" type="button" id="acceptGuardianInviteBtn">Vincular responsável</button><p id="guardianLinkNotice" class="small" role="status" aria-live="polite"></p></div></section>
+<section class="view" id="view-history"><div class="section-head" style="margin-top:0"><div><h2>Meu histórico</h2><p>Treinos e atividades registrados com data e horário de Brasília.</p></div></div><div class="panel" id="historyList"><div class="empty">Você ainda não concluiu atividades.</div></div></section><section class="view" id="view-guardian"><div class="section-head" style="margin-top:0"><div><h2>Área do responsável</h2><p>Acompanhe somente os alunos vinculados à sua conta.</p></div></div><div class="panel"><h3>Vincular um aluno</h3><p>Gere um código temporário e peça ao aluno para inseri-lo no próprio perfil. O código expira em 30 minutos e só pode ser usado uma vez.</p><button class="primary" type="button" id="createGuardianInviteBtn">Gerar código de vínculo</button><div id="guardianInviteResult" class="small" role="status" aria-live="polite" style="margin-top:12px"></div></div><div class="section-head"><div><h2>Alunos vinculados</h2><p>Os dados são carregados da conta e protegidos por vínculo individual.</p></div></div><div id="guardianChildren" class="panel"><div class="empty">Carregando...</div></div></section><section class="view" id="view-help"><div class="section-head" style="margin-top:0"><div><h2>Ajuda e perguntas frequentes</h2><p>Orientações para usar o EstudaPro.</p></div></div><div class="panel"><h3>Como acompanhar meu progresso?</h3><p>Conclua as atividades disponíveis. O histórico, os dias de estudo e o desempenho por matéria são atualizados após cada conclusão.</p><h3>Como funcionam os foguinhos?</h3><p>O primeiro é concedido após uma atividade concluída. Os próximos dependem de 24 horas completas desde a última conquista. A sequência considera os dias em que houve atividade concluída.</p><h3>O que acontece quando erro uma questão?</h3><p>O EstudaPro mostra a resposta correta e uma explicação para ajudar na aprendizagem.</p><h3>Meu progresso fica salvo?</h3><p>O progresso é sincronizado com sua conta quando a conexão está disponível. Evite sair antes de aparecer a confirmação de conclusão.</p><h3>Como proteger minha conta?</h3><p>Não compartilhe sua senha. Cada aluno deve usar sua própria conta.</p></div></section>
 </div></main></div></div>
 <!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
 
@@ -205,13 +207,18 @@ async function requireSupabase(){
  }
  return await supabaseLoadPromise;
 }
-let authUser=null,saveTimer=null,recoveryMode=false;
+let authUser=null,saveTimer=null,recoveryMode=false,currentAccountType='student';
 function readAccounts(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return {}}}
 function keyFor(name,year){return String(name||'').trim().toLocaleLowerCase('pt-BR')+'|'+year}
 function save(){if(!state||!authUser)return;const status=$('#saveStatus');try{localStorage.setItem('estudapro_backup_'+authUser.id,JSON.stringify({updatedAt:Date.now(),data:state}));if(status)status.textContent='Salvando...'}catch(e){console.warn('Backup local indisponível:',e)}clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{const {error}=await supabase.from('profiles').update({display_name:state.name,school_year:parseInt(state.year,10),student_data:state,updated_at:new Date().toISOString()}).eq('id',authUser.id);if(error){if(status)status.textContent='Salvo neste aparelho; sincronização pendente';console.error('Falha ao sincronizar progresso:',error.message)}else if(status)status.textContent='Progresso salvo'}catch(err){if(status)status.textContent='Salvo neste aparelho; sincronização pendente';console.error('Falha ao sincronizar progresso:',err)}},500)}
 async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireSupabase();
- const {data:profile,error}=await supabase.from('profiles').select('id,display_name,school_year,student_data,updated_at').eq('id',user.id).maybeSingle();
+ const {data:profile,error}=await supabase.from('profiles').select('id,display_name,school_year,student_data,updated_at,account_type').eq('id',user.id).maybeSingle();
  if(error)throw new Error('Sua conta foi autenticada, mas não foi possível carregar o perfil: '+error.message);
+ currentAccountType=profile?.account_type||'student';
+ if(currentAccountType==='guardian'){
+  state=freshState(profile?.display_name||nameHint||'Responsável','1º ano');
+  authUser=user;accountKey=user.id;enterApp();return;
+ }
  if(profile&&profile.student_data&&Object.keys(profile.student_data).length){
   state=profile.student_data;
   state.name=profile.display_name||state.name;
@@ -235,54 +242,95 @@ async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireS
  authUser=user;accountKey=user.id;save();enterApp();
 }
 let usernameAuthMode='login';
+function setUsernameAuthMode(mode){
+ usernameAuthMode=mode;
+ const registeringStudent=mode==='register',registeringGuardian=mode==='register_guardian';
+ const registering=registeringStudent||registeringGuardian;
+ $('#studentNameField').classList.toggle('hidden',!registering);
+ $('#studentName').required=registering;
+ $('#guardianEmailField').classList.toggle('hidden',!registeringGuardian);
+ $('#guardianEmail').required=registeringGuardian;
+ $('#studentYear').parentElement.classList.toggle('hidden',registeringGuardian);
+ $('#studentPasswordField').classList.toggle('hidden',registeringGuardian);
+ $('#studentPassword').required=!registeringGuardian;
+ $('#studentPassword').autocomplete=registering?'new-password':'current-password';
+ $('#usernameSubmit').textContent=registeringStudent?'Criar minha conta':registeringGuardian?'Enviar convite por e-mail':'Entrar no EstudaPro';
+ $('#createAccountBtn').textContent=registeringStudent?'Já tenho uma conta':'Criar conta de aluno';
+ $('#guardianAccountBtn').textContent=registeringGuardian?'Voltar ao login':'Criar conta de responsável';
+ $('#loginNotice').hidden=true;
+}
 async function authenticateUsername(e){
  e.preventDefault();
- const username=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value;
+ const username=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value,email=$('#guardianEmail').value.trim().toLowerCase();
+ const guardianRegistration=usernameAuthMode==='register_guardian',registering=usernameAuthMode==='register';
  if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.');return;}
- if(password.length<8||password.length>72){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
- if(usernameAuthMode==='register'&&name.length<2){showLoginNotice('Informe o nome completo do aluno.');return;}
- const submit=$('#usernameSubmit'),registering=usernameAuthMode==='register';
- submit.disabled=true;submit.textContent=registering?'Criando conta…':'Entrando…';
+ if(!guardianRegistration&&(password.length<8||password.length>72)){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
+ if((registering||guardianRegistration)&&name.length<2){showLoginNotice('Informe o nome completo.');return;}
+ if(guardianRegistration&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){showLoginNotice('Informe um e-mail válido do responsável.');return;}
+ const submit=$('#usernameSubmit');
+ submit.disabled=true;submit.textContent=guardianRegistration?'Enviando convite…':registering?'Criando conta…':'Entrando…';
  try{
   await requireSupabase();
-  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:registering?'register':'login',username,password,displayName:name,year}});
+  const action=guardianRegistration?'register_guardian':registering?'register':'login';
+  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action,username,password,displayName:name,year,email}});
   if(error){
    let detail='';
-   if(error.context&&typeof error.context.json==='function'){
-    try{const payload=await error.context.json();detail=payload?.error||payload?.message||'';}catch(_){}
-   }
+   if(error.context&&typeof error.context.json==='function'){try{const payload=await error.context.json();detail=payload?.error||payload?.message||'';}catch(_){}}
    throw new Error(detail||error.message||'Falha ao comunicar com o servidor de autenticação.');
   }
   if(data?.error)throw new Error(data.error);
+  if(guardianRegistration&&data?.invitationSent){
+   showLoginNotice(data.message||'Convite enviado. Confira o e-mail para confirmar a conta e definir sua senha.');
+   setUsernameAuthMode('login');return;
+  }
   if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('O servidor não retornou uma sessão válida. Tente novamente.');
   const {data:sessionData,error:setError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
   if(setError)throw setError;
   if(!sessionData?.user)throw new Error('A sessão foi criada, mas o usuário não foi carregado. Entre novamente.');
   await ensureProfile(sessionData.user,registering?name:'',year);
  }catch(err){
-  showLoginNotice(err?.message||'Não foi possível concluir o acesso. Confira o nome e a senha.');
+  showLoginNotice(err?.message||'Não foi possível concluir o acesso. Confira os dados.');
  }finally{
-  submit.disabled=false;submit.textContent=usernameAuthMode==='register'?'Criar minha conta':'Entrar no EstudaPro';
+  submit.disabled=false;
+  if(usernameAuthMode==='register')submit.textContent='Criar minha conta';
+  else if(usernameAuthMode==='register_guardian')submit.textContent='Enviar convite por e-mail';
+  else submit.textContent='Entrar no EstudaPro';
  }
 }
-async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
+async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
 async function initializeAuth(){
- // Bloqueio explícito: nenhuma sessão anterior pode abrir o app automaticamente.
- authUser=null;accountKey='';state=null;
- document.body.classList.remove('authenticated');
- $('#app').classList.add('hidden');$('#login').classList.remove('hidden');
+ authUser=null;accountKey='';state=null;currentAccountType='student';
+ document.body.classList.remove('authenticated');$('#app').classList.add('hidden');$('#login').classList.remove('hidden');
  await requireSupabase();
- // Revoga somente a sessão local deste navegador; não altera a conta nem outros dispositivos.
+ const hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
+ const queryParams=new URLSearchParams(location.search);
+ const flowType=hashParams.get('type')||queryParams.get('type');
+ const accessToken=hashParams.get('access_token'),refreshToken=hashParams.get('refresh_token'),tokenHash=queryParams.get('token_hash');
+ if(flowType==='invite'||flowType==='recovery'){
+  let flowError=null,flowSession=null;
+  if(accessToken&&refreshToken){
+   const result=await supabase.auth.setSession({access_token:accessToken,refresh_token:refreshToken});flowError=result.error;flowSession=result.data?.session;
+  }else if(tokenHash){
+   const result=await supabase.auth.verifyOtp({token_hash:tokenHash,type:flowType});flowError=result.error;flowSession=result.data?.session;
+  }
+  if(!flowError&&flowSession){
+   history.replaceState(null,document.title,location.pathname+location.search.split('?')[0]);
+   const newPassword=prompt(flowType==='invite'?'Defina a senha da sua conta de responsável (mínimo de 8 caracteres):':'Digite sua nova senha (mínimo de 8 caracteres):');
+   if(newPassword&&newPassword.length>=8){
+    const updated=await supabase.auth.updateUser({password:newPassword});
+    if(updated.error)showLoginNotice('Não foi possível salvar a senha: '+updated.error.message);
+    else showLoginNotice('Senha definida com sucesso. Entre com seu nome de usuário e a nova senha.');
+   }else showLoginNotice('A senha não foi alterada. Você pode abrir novamente o link do e-mail.');
+   await supabase.auth.signOut({scope:'local'});
+   return;
+  }else if(flowError)showLoginNotice('O link de confirmação expirou ou já foi utilizado. Solicite um novo convite.');
+ }
  const {error}=await supabase.auth.signOut({scope:'local'});
  if(error)console.warn('Não foi possível limpar a sessão local:',error.message);
- authUser=null;accountKey='';state=null;
- $('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
+ authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
  supabase.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'){
-   authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
-  }else if(event==='PASSWORD_RECOVERY'){
-   recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);
-  }
+  if(event==='SIGNED_OUT'){authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
+  else if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);}
  });
 }
 function freshState(name,year){const now=new Date();return {name,year,avatar:'🧑‍🎓',firstAccess:brDateTime(now),createdAt:now.toISOString(),doneByDate:{},completedDays:[],flameAwards:[],lastFlameAt:null,streak:0,record:0,history:[],notifications:[{title:'Bem-vindo ao EstudaPro',body:'Seu espaço de aprendizagem está pronto.',at:brDateTime(now),read:false}]}}
@@ -363,25 +411,72 @@ function foguinhoTalk(message,kind='help'){
 }
 function showActivityQuestion(){const q=quiz.questions[quiz.index],prior=quiz.answers&&quiz.answers[quiz.index];quiz.locked=!!prior;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}" ${prior?'disabled':''}>${o}</button>`).join('');$('#activityFeedback').innerHTML=prior?`<div class="feedback">${prior.correct?'Resposta registrada.':'Resposta registrada. A resposta correta é <b>'+escapeHTML(q.a)+'</b>.'} ${escapeHTML(q.e)}</div>`:'';if(prior){$$('#activityAnswers [data-choice]').forEach(b=>{if(b.textContent===prior.selected)b.classList.add(prior.correct?'selected':'wrong');if(b.textContent===q.a&&!prior.correct)b.classList.add('correct')})}$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;playFeedbackTone(correct);quiz.answers=quiz.answers||[];quiz.answers[quiz.index]={question:q.q,selected:q.o[i],correct,correctAnswer:q.a,explanation:q.e};state.activeAttempt={subject:quiz.name,taskId:quiz.taskId||null,questions:quiz.questions,index:quiz.index,question:quiz.index+1,total:quiz.questions.length,answers:quiz.answers,updatedAt:new Date().toISOString()};save();if(correct){quiz.correct++;b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{b.classList.add('wrong');const correctButton=$$('#activityAnswers [data-choice]').find(x=>x.textContent===q.a);if(correctButton)correctButton.classList.add('correct');$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')});if(prior){if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')}}
 $('#nextActivity').onclick=()=>{if(!quiz||!quiz.locked)return;quiz.index++;if(state.activeAttempt){state.activeAttempt.index=quiz.index;state.activeAttempt.updatedAt=new Date().toISOString();save()}showActivityQuestion()};$('#finishActivity').onclick=()=>{if(!quiz||!quiz.locked)return;const {name,taskId,correct,questions}=quiz;const resultTitle=`${name}: ${correct}/${questions.length} acertos`;completeTask(taskId,resultTitle);quiz=null;renderHome();renderProfile();renderHistory();showView('home');window.scrollTo({top:0,behavior:'smooth'});const pct=Math.round(correct/questions.length*100);const message=pct===100?'Desempenho excelente: você acertou todas as questões!':pct>=70?'Bom trabalho! Você demonstrou boa compreensão do conteúdo.':pct>=40?'Você avançou, mas vale revisar as explicações e praticar mais um pouco.':'Use as explicações para revisar o conteúdo e tente uma nova atividade depois.';foguinhoTalk(message,'success');};
-function showView(v){if(quiz&&v!=='activity'){if(!confirm('Você tem uma atividade em andamento. Deseja sair sem concluí-la?'))return;}$$('.view').forEach(x=>x.classList.remove('active'));const target=$('#view-'+v);if(target)target.classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=({home:'Início',subjects:'Matérias',activity:'Atividade',tabuada:'Treino de tabuada',profile:'Meu perfil',history:'Meu histórico',help:'Ajuda'})[v]||'EstudaPro';$('#sidebar').classList.remove('open')}
+function showView(v){if(quiz&&v!=='activity'){if(!confirm('Você tem uma atividade em andamento. Deseja sair sem concluí-la?'))return;}$$('.view').forEach(x=>x.classList.remove('active'));const target=$('#view-'+v);if(target)target.classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=({home:'Início',subjects:'Matérias',activity:'Atividade',tabuada:'Treino de tabuada',profile:'Meu perfil',history:'Meu histórico',help:'Ajuda',guardian:'Área do responsável'})[v]||'EstudaPro';$('#sidebar').classList.remove('open')}
 function renderProfile(){$('#profileName').textContent=state.name;$('#profileYear').textContent=state.year;$('#profilePic').textContent=state.avatar;$('#topAvatar').textContent=state.avatar;$('#profileStreak').textContent=state.streak;$('#profileRecord').textContent=state.record;$('#profileDone').textContent=state.history.length;$('#firstAccess').textContent=state.firstAccess||'—';$('#avatarChoice').value=state.avatar}
 function renderHistory(){$('#historyList').innerHTML=state.history.length?state.history.map(h=>`<div class="task"><div><strong>${escapeHTML(h.title)}</strong><div class="small">${escapeHTML(h.date)}</div></div><span class="pill done">Registrado</span></div>`).join(''):'<div class="empty">Você ainda não concluiu atividades.</div>'}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
-function enterApp(){resetInactivityTimer();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});$('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));foguinhoTalk((hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite')+', '+state.name+'! Eu sou o Foguinho. Vou acompanhar seus estudos e ajudar você a entender as atividades. Toque em mim quando quiser uma dica.','success')}
+function enterApp(){resetInactivityTimer();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
+ if(currentAccountType==='guardian'){
+  $('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
+  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='👨‍👩‍👧';
+  $('#welcomeName').textContent=state.name;showView('guardian');loadGuardianDashboard();return;
+ }
+ $('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian');
+ $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
+ $('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
+ const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
+ foguinhoTalk((hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite')+', '+state.name+'! Eu sou o Foguinho. Vou acompanhar seus estudos e ajudar você a entender as atividades. Toque em mim quando quiser uma dica.','success')}
+async function invokeGuardianLink(action,payload={}){
+ const {data,error}=await supabase.functions.invoke('guardian-link',{body:{action,...payload}});
+ if(error){let detail='';if(error.context&&typeof error.context.json==='function'){try{const x=await error.context.json();detail=x?.error||'';}catch(_){}}throw new Error(detail||error.message||'Falha na área do responsável.');}
+ if(data?.error)throw new Error(data.error);return data;
+}
+async function createGuardianInvite(){
+ const output=$('#guardianInviteResult');output.textContent='Gerando código…';
+ try{const data=await invokeGuardianLink('create_invite');output.textContent='Código: '+data.code+' · válido por 30 minutos. Copie e envie somente ao aluno correto.';}
+ catch(err){output.textContent=err.message;}
+}
+async function acceptGuardianInvite(){
+ const code=$('#guardianInviteCode').value.trim(),output=$('#guardianLinkNotice');
+ if(!code){output.textContent='Cole o código enviado pelo responsável.';return;}
+ output.textContent='Validando convite…';
+ try{await invokeGuardianLink('accept_invite',{code});output.textContent='Responsável vinculado com sucesso.';$('#guardianInviteCode').value='';}
+ catch(err){output.textContent=err.message;}
+}
+function downloadGuardianReport(student){
+ const data=student.student_data||{},today=dateKey(),from=shiftKey(today,-6),rows=[['Data','Atividades concluídas','IDs das tarefas','Sequência']];
+ Object.keys(data.doneByDate||{}).sort().filter(day=>day>=from&&day<=today).forEach(day=>{
+  const ids=data.doneByDate[day]||[];rows.push([day,ids.length,ids.join(' | '),data.streak||0]);
+ });
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='relatorio-semanal-'+String(student.display_name||'aluno').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+async function loadGuardianDashboard(){
+ const list=$('#guardianChildren');list.textContent='Carregando alunos vinculados…';
+ try{
+  const data=await invokeGuardianLink('list_children'),children=data.children||[];
+  list.replaceChildren();
+  if(!children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum aluno vinculado ainda. Gere um código e peça ao aluno para aceitá-lo no próprio perfil.';list.appendChild(empty);return;}
+  children.forEach(row=>{
+   const child=Array.isArray(row.profiles)?row.profiles[0]:row.profiles;if(!child)return;
+   const state=child.student_data||{},card=document.createElement('div');card.className='task';
+   const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('div');
+   name.textContent=child.display_name||'Aluno';meta.className='small';meta.textContent=(child.school_year||'—')+'º ano · '+((state.history||[]).length)+' atividades registradas';
+   info.append(name,meta);
+   const report=document.createElement('button');report.type='button';report.className='email-toggle';report.textContent='Baixar relatório semanal';report.addEventListener('click',()=>downloadGuardianReport(child));
+   const remove=document.createElement('button');remove.type='button';remove.className='email-toggle';remove.textContent='Desvincular';remove.addEventListener('click',async()=>{if(!confirm('Desvincular este aluno da sua conta?'))return;try{await invokeGuardianLink('revoke_link',{student_id:child.id});loadGuardianDashboard();}catch(err){alert(err.message);}});
+   card.append(info,report,remove);list.appendChild(card);
+  });
+ }catch(err){list.textContent=err.message;}
+}
 function showLoginNotice(message){const box=$('#loginNotice');if(!box)return;box.textContent=message;box.hidden=false;}
-$('#createAccountBtn').addEventListener('click',()=>{
- usernameAuthMode=usernameAuthMode==='login'?'register':'login';
- const registering=usernameAuthMode==='register';
- $('#studentNameField').classList.toggle('hidden',!registering);
- $('#studentName').required=registering;
- $('#studentPassword').autocomplete=registering?'new-password':'current-password';
- $('#usernameSubmit').textContent=registering?'Criar minha conta':'Entrar no EstudaPro';
- $('#createAccountBtn').textContent=registering?'Já tenho uma conta':'Criar conta de aluno';
- $('#loginNotice').hidden=true;
- if(registering)$('#studentName').focus();else $('#studentUsername').focus();
-});
+$('#createAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register'?'login':'register');if(usernameAuthMode==='register')$('#studentName').focus();else $('#studentUsername').focus();});
+$('#guardianAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register_guardian'?'login':'register_guardian');if(usernameAuthMode==='register_guardian')$('#guardianEmail').focus();else $('#studentUsername').focus();});
+$('#acceptGuardianInviteBtn').addEventListener('click',acceptGuardianInvite);
+$('#createGuardianInviteBtn').addEventListener('click',createGuardianInvite);
 $('#logoutBtn').onclick=()=>{if(confirm('Deseja sair da sua conta?'))signOut().catch(err=>alert(err.message))};
 document.addEventListener('click',e=>{const nav=e.target.closest('.nav button[data-view]');if(nav){e.preventDefault();showView(nav.dataset.view);return;}const subject=e.target.closest('[data-subject]');if(subject){e.preventDefault();openSubject(subject.dataset.subject);return;}const task=e.target.closest('[data-task]');if(task&&!task.disabled){e.preventDefault();const tasks=tasksForYear()||[];const item=tasks.find(x=>x.id===task.dataset.task);if(item)openSubject(item.subject,item.id);return;}});$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#bell').onclick=()=>{$('#notices').classList.toggle('open');state.notifications.forEach(n=>n.read=true);save();renderNotices()};$('#avatarChoice').onchange=e=>{state.avatar=e.target.value;save();renderProfile()};
 function makeQuestions(){const nums=Array.from({length:10},(_,i)=>i+1).sort(()=>Math.random()-.5);math.questions=nums.map(b=>({a:math.table,b,answer:math.table*b}))}
