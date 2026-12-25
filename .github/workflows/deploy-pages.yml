@@ -79,7 +79,16 @@ jobs:
           if (!guardianMigration.includes('guardian_invites') || !guardianMigration.includes('account_type') || !guardianMigration.includes('enable row level security')) throw new Error('Migration de responsáveis incompleta.');
           const rpcMigration = fs.readFileSync('supabase/migrations/20261225051500_restrict_profile_insert_and_secure_guardian_rpc.sql', 'utf8').toLowerCase();
           if (!rpcMigration.includes('revoke insert on table public.profiles') || !rpcMigration.includes('grant execute on function public.consume_guardian_invite(text, uuid) to service_role') || !rpcMigration.includes('security invoker')) throw new Error('Permissões de cadastro ou vínculo inseguras.');
-          console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano, rate limit e área dos responsáveis verificados.');
+          const adminSource = fs.readFileSync('supabase/functions/admin-manage/index.ts', 'utf8');
+          for (const marker of ['auth.auth.getUser(token)', 'estudapro_admins', 'list_students', 'block_student', 'unblock_student', 'delete_student', 'list_audit']) {
+            if (!adminSource.includes(marker)) throw new Error('Painel administrativo incompleto: ' + marker);
+          }
+          if (!authSource.includes('request_guardian_reset') || !authSource.includes('profile.is_blocked')) throw new Error('Recuperação por e-mail ou bloqueio de contas ausente.');
+          if (!guardianSource.includes('reset_student_password')) throw new Error('Redefinição de senha pelo responsável ausente.');
+          if (!html.includes('id="view-admin"') || !html.includes('estudapro_admins') || !html.includes("invokeAdmin('list_students')")) throw new Error('Interface administrativa incompleta.');
+          const adminMigration = fs.readFileSync('supabase/migrations/20261225053000_admin_roles_audit_and_student_blocking.sql', 'utf8').toLowerCase();
+          if (!adminMigration.includes('estudapro_admins') || !adminMigration.includes('admin_audit_log') || !adminMigration.includes('is_blocked')) throw new Error('Migration administrativa incompleta.');
+          console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano, rate limit área dos responsáveis e administração verificados.');
           NODE
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
