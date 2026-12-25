@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - ".github/workflows/deploy-pages.yml"
+      - "supabase/**"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +45,28 @@ jobs:
           for (const id of required) {
             if (!html.includes('id="' + id + '"')) throw new Error('Elemento obrigatório ausente: ' + id);
           }
-          console.log('Validação concluída: ' + scripts.length + ' script(s), elementos essenciais presentes.');
+          const authMatch = html.match(/async function initializeAuth\\(\\)\\s*\\{([\\s\\S]*?)\\n\\}/);
+          if (!authMatch) throw new Error('Inicialização de autenticação não encontrada.');
+          if (/getSession\\s*\\(|ensureProfile\\s*\\(/.test(authMatch[1])) throw new Error('A inicialização não pode restaurar sessão nem abrir perfil automaticamente.');
+          if (!/signOut\\(\\{\\s*scope:\\s*['"]local['"]\\s*\\}\\)/.test(authMatch[1])) throw new Error('A sessão local anterior precisa ser encerrada antes do login.');
+          if (!html.includes('class="foguinho-2d"')) throw new Error('O mascote 2D do Foguinho está ausente.');
+          if (/three\\.min\\.js|foguinho3DFrame|mascot-3d-frame/.test(html)) throw new Error('Foi encontrada uma dependência antiga do mascote 3D.');
+          for (const id of ['studentUsername','studentPassword']) {
+            const field = html.match(new RegExp('<input[^>]*id="' + id + '"[^>]*>'));
+            if (!field || !/\\brequired\\b/.test(field[0])) throw new Error('Campo obrigatório de login sem required: ' + id);
+          }
+          const taskSource = html.match(/function tasksForYear\\(\\)\\s*\\{([\\s\\S]*?)\\n\\}/);
+          if (!taskSource) throw new Error('Regra de tarefas diárias não encontrada.');
+          const tasksForYear = new Function('state', 'return function(){' + taskSource[1] + '\\n}') ;
+          for (const [year, expected] of [['1º ano',1],['4º ano',1],['5º ano',2],['6º ano',2],['7º ano',3],['9º ano',3]]) {
+            const actual = tasksForYear({year})();
+            if (actual.length !== expected) throw new Error('Quantidade incorreta de tarefas para ' + year + ': ' + actual.length);
+          }
+          const authSource = fs.readFileSync('supabase/functions/username-auth/index.ts', 'utf8');
+          if (!authSource.includes('checkRateLimit') || !authSource.includes('consume_username_auth_attempt') || !authSource.includes('Retry-After')) throw new Error('Proteção contra tentativas repetidas ausente na função de autenticação.');
+          const migration = fs.readFileSync('supabase/migrations/20261225043500_add_username_auth_rate_limiting.sql', 'utf8');
+          if (!migration.includes('ENABLE ROW LEVEL SECURITY') || !migration.includes('grant execute on function public.consume_username_auth_attempt') || !migration.includes('revoke all on table public.username_auth_rate_limits')) throw new Error('Migration de limite de tentativas sem proteção RLS adequada.');
+          console.log('Validação concluída: ' + scripts.length + ' script(s), login obrigatório, Foguinho 2D, tarefas por ano e rate limit verificados.');
           NODE
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
