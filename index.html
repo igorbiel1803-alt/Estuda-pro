@@ -407,11 +407,6 @@ async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireS
   state=freshState(profile?.display_name||nameHint||'Professor','1º ano');
   authUser=user;accountKey=user.id;enterApp();return;
  }
- if(currentAccountType==='teacher'){
-  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='teacher');
-  $('#teacher').classList.remove('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='🎓';
-  $('#welcomeName').textContent=state.name;showView('teacher');loadTeacherDashboard();return;
- }
  if(currentAccountType==='guardian'){
   state=freshState(profile?.display_name||nameHint||'Responsável','1º ano');
   authUser=user;accountKey=user.id;enterApp();return;
@@ -718,6 +713,13 @@ function enterApp(){document.body.classList.add('authenticated');$('#login').cla
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='admin');
   $('#teacher').classList.remove('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='⚙';
   $('#welcomeName').textContent=state.name;showView('admin');loadAdminDashboard();return;
+ }
+ if(currentAccountType==='teacher'){
+  document.querySelectorAll('.nav button').forEach(b=>b.hidden=b.dataset.view!=='teacher');
+  document.querySelectorAll('.nav-group-label').forEach(b=>b.hidden=true);
+  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='🎓';
+  $('.eyebrow').textContent='ÁREA DO PROFESSOR';
+  $('#welcomeName').textContent=state.name;showView('teacher');loadTeacherDashboard();return;
  }
  if(currentAccountType==='guardian'){
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
