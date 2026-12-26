@@ -501,6 +501,63 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 @keyframes estuda-light{to{transform:translateX(100%)}}
 @keyframes estuda-fade-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.estuda-transition,.estuda-transition:before,.estuda-transition .et-wall,.estuda-transition .et-content,.estuda-transition .et-boy{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+/* Identidade visual geral: branco, azul e laranja em toda a área logada. */
+#app .shell{
+ background:
+  radial-gradient(ellipse at 92% 8%,#f28a2418 0,transparent 30%),
+  radial-gradient(ellipse at 15% 92%,#2478d414 0,transparent 34%),
+  #fff!important;
+}
+#app .sidebar{
+ background:linear-gradient(180deg,#1457a6 0%,#103f79 100%)!important;
+ border-right:0!important;
+ color:#fff!important;
+ box-shadow:8px 0 28px #123b6812;
+}
+#app .sidebar .logo{color:#fff!important}
+#app .sidebar .logo span{color:#ffad45!important}
+#app .sidebar .nav-group-label{color:#c4dcf7!important}
+#app .sidebar .nav button{color:#eaf3ff!important}
+#app .sidebar .nav button:hover,
+#app .sidebar .nav button.active{
+ background:#fff!important;
+ color:#1457a6!important;
+ box-shadow:inset 4px 0 0 #f28a24;
+}
+#app .sidebar .side-bottom{
+ background:#ffffff18!important;
+ border:1px solid #ffffff25!important;
+ color:#eaf3ff!important;
+}
+#app .sidebar .side-bottom b{color:#fff!important}
+#app .sidebar .side-bottom .email-toggle{color:#ffd09a!important}
+#app .main{background:transparent!important}
+#app .topbar{background:#ffffffed!important;border-bottom:3px solid #f28a24!important}
+#app .content{background:transparent!important}
+#app .welcome{
+ background:linear-gradient(112deg,#eaf3ff 0%,#fff 66%,#fff2e4 100%)!important;
+ border:1px solid #d8e7f8!important;
+ box-shadow:0 10px 30px #1457a60b;
+}
+#app .welcome:after{
+ content:"";display:block;align-self:stretch;width:7px;min-height:65px;
+ background:linear-gradient(180deg,#1457a6 0 58%,#f28a24 58% 100%);
+ border-radius:8px;order:3;
+}
+#app .panel,#app .overview-card,#app .task{
+ background:#fff!important;border-color:#dce7f3!important;
+}
+#app .section-head h2{color:#1457a6!important}
+#app .primary{background:linear-gradient(105deg,#1457a6,#2478d4)!important}
+#app .primary:hover{background:linear-gradient(105deg,#104887,#1d67b7)!important}
+#app .progress-fill{background:linear-gradient(90deg,#2478d4 0 72%,#f28a24 100%)!important}
+#app .nav .subject-nav{border-left:2px solid #ffffff30;margin-left:5px}
+@media(max-width:760px){
+ #app .sidebar{box-shadow:15px 0 35px #102d4c38}
+ #app .welcome:after{width:5px;min-height:48px}
+}
+
 </style>
 </head>
 <body>
@@ -546,16 +603,16 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
  </main>
 </div>
 <div id="app" class="app hidden"><div class="shell">
-<aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><button data-view="subjects"><span class="ico">▦</span>Todas as matérias</button><div class="nav-group-label">DISCIPLINAS</div><button class="subject-nav" data-subject="Matemática"><span class="ico">➗</span>Matemática</button><button class="subject-nav" data-subject="Português"><span class="ico">📖</span>Português</button><button class="subject-nav" data-subject="Ciências"><span class="ico">🔬</span>Ciências</button><button class="subject-nav" data-subject="História"><span class="ico">🏛️</span>História</button><button class="subject-nav" data-subject="Geografia"><span class="ico">🌎</span>Geografia</button><button class="subject-nav" data-subject="Arte"><span class="ico">🎨</span>Arte</button><button class="subject-nav" data-subject="Inglês"><span class="ico">🔤</span>Inglês</button><button class="subject-nav" data-subject="Leitura"><span class="ico">📚</span>Leitura</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button><button data-view="guardian" hidden><span class="ico">⌂</span>Meus filhos</button><button data-view="guardian-reports" hidden><span class="ico">▤</span>Relatórios</button><button data-view="admin" hidden><span class="ico">⚙</span>Administração</button><button data-view="teacher" hidden><span class="ico">👥</span>Minhas turmas</button><button data-view="teacher-activities" hidden><span class="ico">✎</span>Minhas atividades</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
+<aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><div class="nav-group-label">DISCIPLINAS</div><button class="subject-nav" data-subject="Matemática"><span class="ico">➗</span>Matemática</button><button class="subject-nav" data-subject="Português"><span class="ico">📖</span>Português</button><button class="subject-nav" data-subject="Ciências"><span class="ico">🔬</span>Ciências</button><button class="subject-nav" data-subject="História"><span class="ico">🏛️</span>História</button><button class="subject-nav" data-subject="Geografia"><span class="ico">🌎</span>Geografia</button><button class="subject-nav" data-subject="Arte"><span class="ico">🎨</span>Arte</button><button class="subject-nav" data-subject="Inglês"><span class="ico">🔤</span>Inglês</button><button class="subject-nav" data-subject="Leitura"><span class="ico">📚</span>Leitura</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button><button data-view="guardian" hidden><span class="ico">⌂</span>Meus filhos</button><button data-view="guardian-reports" hidden><span class="ico">▤</span>Relatórios</button><button data-view="admin" hidden><span class="ico">⚙</span>Administração</button><button data-view="teacher" hidden><span class="ico">👥</span>Minhas turmas</button><button data-view="teacher-activities" hidden><span class="ico">✎</span>Minhas atividades</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
 <main class="main"><header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="top-brand" aria-label="EstudaPro">Estuda<span class="top-brand-pro"><span class="top-brand-p">P<i class="top-brand-spark"><b></b><b></b><b></b></i></span>ro</span></div><div class="top-page-label"><div class="eyebrow">ÁREA DO ALUNO</div><div class="page-title" id="pageTitle">Início</div></div></div><div class="top-actions"><span id="saveStatus" class="small" role="status" aria-live="polite">Progresso sincronizado</span><div class="streak">🔥 <span id="streakCount">0</span> foguinhos</div><button class="bell new" id="bell" aria-label="Notificações">♧</button><div class="avatar" id="topAvatar">🧑‍🎓</div></div><div class="notification-panel" id="notices"><h3>Notificações</h3><div class="notice"><b>Seu espaço está pronto!</b>Comece pelas atividades liberadas para hoje.</div><div class="notice"><b>Uma dica do Foguinho</b>Pratique um pouco todos os dias. A constância faz diferença.</div></div></header>
 <div class="content"><div id="connectionStatus" class="daily-completion" hidden role="alert">Você está sem conexão. Suas respostas ficam guardadas neste aparelho e serão sincronizadas quando a internet voltar.</div>
 <section class="view active" id="view-home"><div class="welcome"><div><div class="eyebrow">BEM-VINDO AO ESTUDAPRO</div><h1>Olá, <span id="welcomeName">estudante</span>!</h1><p>Vamos aprender algo novo hoje?</p></div></div>
 <div class="section-head"><div><h2>Seu progresso de hoje</h2><p>Conclua as atividades previstas para avançar.</p></div></div>
 <div class="progress-layout"><div class="panel"><div class="progress-row"><div><b>Atividades do dia</b><div class="small" id="taskProgressText">0 de 1 concluídas</div></div><b id="taskPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div><div class="flames" id="flames"><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span></div><div class="small" style="margin-top:8px">Últimos sete dias. O primeiro foguinho vem ao concluir uma matéria; os próximos são liberados após 24 horas completas.</div></div><div class="panel"><div class="progress-row"><b>Sequência de estudos</b><span class="flame-mascot" aria-label="Mascote foguinho animado" role="img"><svg viewBox="0 0 200 240"><path class="flame-layer" fill="#ff5a36" d="M100 230C45 230 25 190 35 150C42 122 62 112 58 75C85 88 92 110 94 118C112 90 108 50 90 15C145 45 150 95 143 125C156 118 162 105 163 92C192 135 185 230 100 230Z"/><path class="flame-layer flame-inner" fill="#ffa51f" d="M100 225C62 225 48 195 58 168C66 148 85 140 88 110C108 128 112 145 110 158C122 150 128 140 128 128C158 162 155 225 100 225Z"/><path class="flame-layer flame-inner" fill="#ffe45c" d="M100 220C78 220 70 202 78 186C85 173 98 166 100 148C122 168 134 220 100 220Z"/><circle class="flame-spark" cx="50" cy="80" r="5" fill="#ffa51f"/><circle class="flame-spark" cx="155" cy="70" r="4" fill="#ff5a36"/><circle class="flame-spark" cx="110" cy="40" r="3" fill="#ffa51f"/><g class="flame-eyes" fill="#3b1c12"><ellipse cx="82" cy="182" rx="8" ry="11"/><ellipse cx="118" cy="182" rx="8" ry="11"/></g><g fill="#fff"><circle cx="85" cy="178" r="3"/><circle cx="121" cy="178" r="3"/></g><path d="M86 201Q100 222 114 201Z" fill="#3b1c12"/><g fill="#ff5a36" opacity=".55"><ellipse cx="66" cy="199" rx="9" ry="5"/><ellipse cx="134" cy="199" rx="9" ry="5"/></g></svg></span></div><div style="font-size:30px;font-weight:900;margin-top:9px"><span id="streakBig">0</span> foguinhos</div><div class="flame-cycle"><span id="cycleLabel">0/7</span><div class="flame-cycle-track"><div class="flame-cycle-fill" id="cycleFill" style="width:0%"></div></div><strong id="cycleNext">Próximo marco: 7</strong></div><div class="streak-journey" aria-label="Histórico da sequência"><div class="streak-journey-head"><span>Sua sequência</span><small id="streakJourneyCaption">Dia a dia</small></div><div class="streak-days" id="streakDays" role="list" aria-label="Dias da sequência"></div></div><div class="small">Recorde: <b id="recordCount">0 foguinhos</b></div><div class="small" style="margin-top:10px">Cada novo foguinho fica disponível após 24 horas completas, contadas do horário da última conquista. Conquistas aos 3 dias e a cada novo ciclo de 7 dias: 7, 14, 21, 28 e assim por diante.</div><div class="small" id="nextFlameInfo" style="margin-top:8px" aria-live="polite">O primeiro foguinho será liberado ao concluir uma matéria.</div></div></div>
-<div class="section-head"><div><h2>Suas matérias</h2><p>Escolha uma matéria para abrir as atividades disponíveis.</p></div></div><input class="subject-search" id="homeSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="homeSubjects"></div>
+
 <div class="section-head"><div><h2>Atividades de hoje</h2><p>Somente tarefas liberadas para o seu ano escolar.</p></div></div><div class="task-list" id="dailyTasks"></div><div id="dailyCompletionMessage" class="daily-completion" hidden role="status" aria-live="polite"></div><div id="learningOverview"></div>
 </section>
-<section class="view" id="view-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Explore as matérias e consulte o que se aprende em cada ano.</p></div></div><input class="subject-search" id="allSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="allSubjects"></div><div id="curriculumContent"></div></section>
+
 <section class="view" id="view-activity"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2 id="activityTitle">Atividade</h2><p id="activitySubtitle">Prática de conhecimentos • nível introdutório.</p></div></div><div class="panel"><div class="activity-top"><b id="activityCounter">Questão 1 de 3</b><span class="pill" id="activityScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="activityProgress" style="width:0%"></div></div><div class="question" id="activityQuestion"></div><div class="answers" id="activityAnswers"></div><div id="activityFeedback" aria-live="polite"></div><button class="primary hidden" id="nextActivity" style="margin-top:15px">Próxima questão</button><button class="primary hidden" id="finishActivity" style="margin-top:15px">Concluir atividade</button></div></div></section>
 <section class="view" id="view-tabuada"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2>Treino de tabuada</h2><p>Dez questões por treino. Escolha uma tabuada para praticar.</p></div></div><div class="panel" id="mathSetup"><div class="field"><label for="tableChoice">Escolha a tabuada</label><select id="tableChoice" style="padding:13px;border:1px solid var(--line);border-radius:12px"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><button class="primary" id="startMath">Começar treino</button><p class="small">A meta diária é de 10 acertos. Seus resultados ficam salvos neste navegador.</p></div><div class="panel hidden" id="mathRun"><div class="activity-top"><b id="mathCounter">Questão 1 de 10</b><span class="pill" id="mathScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="mathProgress" style="width:10%"></div></div><div class="question" id="mathQuestion"></div><div class="answers" id="mathAnswers"></div><div id="mathFeedback"></div><button class="primary hidden" id="nextMath" style="margin-top:15px">Próxima questão</button></div><div class="panel hidden" id="mathResult"></div></div></section>
 <section class="view" id="view-profile"><div class="section-head" style="margin-top:0"><div><h2>Meu perfil</h2><p>Veja suas informações e seu progresso.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div class="profile-pic" id="profilePic">🧑‍🎓</div><h2 id="profileName">Estudante</h2><p class="small" id="profileYear">Ano escolar</p><label class="small" style="display:inline-block;margin-top:12px">Escolher personagem <select id="avatarChoice" style="display:block;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:10px"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option></select></label></div><div class="panel"><h3>Seu caminho de aprendizagem</h3><div class="stat-grid"><div class="stat"><span class="small">Atividades concluídas</span><b id="profileDone">0</b></div><div class="stat"><span class="small">Sequência atual</span><b id="profileStreak">0</b></div><div class="stat"><span class="small">Recorde</span><b id="profileRecord">0</b></div></div><p class="small" style="margin-top:20px">Primeiro acesso: <b id="firstAccess">Hoje</b></p></div></div><div class="panel" style="margin-top:16px"><h3>Vincular responsável</h3><p class="small">Se o responsável enviou um código de convite, insira-o aqui para compartilhar seu progresso com segurança.</p><div class="field"><label for="guardianInviteCode">Código de convite</label><input id="guardianInviteCode" maxlength="60" autocomplete="off" placeholder="Cole o código recebido"></div><button class="primary" type="button" id="acceptGuardianInviteBtn">Vincular responsável</button><p id="guardianLinkNotice" class="small" role="status" aria-live="polite"></p></div><div class="panel" style="margin-top:16px"><h3>Entrar em uma turma</h3><p class="small">Digite o código fornecido pelo professor. Ele só funciona para o seu ano escolar.</p><div class="field"><label for="studentClassCode">Código da turma</label><input id="studentClassCode" maxlength="8" autocomplete="off" placeholder="Ex.: A1B2C3D4"></div><button class="primary" type="button" id="joinTeacherClassBtn">Entrar na turma</button><p id="studentClassNotice" class="small" role="status" aria-live="polite"></p></div></section>
@@ -1031,7 +1088,7 @@ function renderHome(){
  $('#cycleNext').textContent=`Próximo marco: ${state.streak<7?7:state.streak+(7-cycle||7)}`;
  renderCalendar();
  renderStreakJourney();
- renderLearningOverview();renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderCurriculum();
+ renderLearningOverview();
 }
 function completeTask(id,title){
  const today=dateKey(),stamp=new Date(),previousStreak=calcStreak();
@@ -1174,7 +1231,7 @@ function enterApp(){document.body.classList.add('authenticated');$('#login').cla
  }
  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
  $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
- $('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
+ $('#welcomeName').textContent=state.name;renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
 }
 async function invokeAdmin(action,payload={}){
  const {data,error}=await supabase.functions.invoke('admin-manage',{body:{action,...payload}});
