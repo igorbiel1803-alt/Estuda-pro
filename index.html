@@ -1154,38 +1154,37 @@ function foguinhoTalk(message,kind='help'){
  window.foguinhoSpeechTimer=setTimeout(()=>mascot.classList.remove('helping'),2400);
 }
 
+function getEstudaAudioContext(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return Promise.resolve(null);
+ const ctx=window.estudaAudioContext||(window.estudaAudioContext=new AudioCtx());
+ if(ctx.state==='suspended')return ctx.resume().then(()=>ctx);
+ return Promise.resolve(ctx);
+}
+function playEstudaTone(frequencies,volume,type='sine'){
+ getEstudaAudioContext().then(ctx=>{
+  if(!ctx||ctx.state!=='running')return;
+  const now=ctx.currentTime;
+  frequencies.forEach(([freq,delay,length])=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type=type;osc.frequency.setValueAtTime(freq,now+delay);
+   gain.gain.setValueAtTime(.0001,now+delay);
+   gain.gain.exponentialRampToValueAtTime(volume,now+delay+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+length);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(now+delay);osc.stop(now+delay+length+.02);
+  });
+ }).catch(err=>console.debug('Áudio indisponível:',err));
+}
 function playEstudaClickSound(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-  const ctx=window.estudaAudioContext||(window.estudaAudioContext=new AudioCtx());
-  if(ctx.state==='suspended')ctx.resume();
-  const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(740,now);osc.frequency.exponentialRampToValueAtTime(520,now+.045);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.075);
- }catch(err){console.debug('Som de clique indisponível:',err)}
+ playEstudaTone([[880,0,.055],[660,.035,.065]],.075);
 }
 document.addEventListener('click',e=>{
- const target=e.target.closest('.nav button[data-view],.nav button[data-subject],#menuBtn,[data-subject],[data-task]');
- if(target)playEstudaClickSound();
+ const target=e.target.closest('button,a,[role="button"],[data-subject],[data-task]');
+ if(target&&!target.disabled&&target.getAttribute('aria-disabled')!=='true')playEstudaClickSound();
 },true);
 
 function playEstudaCorrectSound(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-  const ctx=window.estudaAudioContext||(window.estudaAudioContext=new AudioCtx());
-  if(ctx.state==='suspended')ctx.resume();
-  const now=ctx.currentTime;
-  // Toque original curto e ascendente para confirmar uma resposta correta.
-  [[523.25,0,.13],[659.25,.105,.14],[783.99,.215,.23]].forEach(([freq,delay,duration],i)=>{
-   const osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);
-   gain.gain.setValueAtTime(.0001,now+delay);
-   gain.gain.exponentialRampToValueAtTime(i===2?.095:.07,now+delay+.018);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+duration+.015);
-  });
- }catch(err){console.debug('Som de confirmação indisponível:',err)}
+ playEstudaTone([[523.25,0,.13],[659.25,.105,.14],[783.99,.215,.23]],.095);
 }
 
 function showActivityQuestion(){const q=quiz.questions[quiz.index],prior=quiz.answers&&quiz.answers[quiz.index];quiz.locked=!!prior;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}" ${prior?'disabled':''}>${o}</button>`).join('');$('#activityFeedback').innerHTML=prior?`<div class="feedback">${prior.correct?'Resposta registrada.':'Resposta registrada. A resposta correta é <b>'+escapeHTML(q.a)+'</b>.'} ${escapeHTML(q.e)}</div>`:'';if(prior){$$('#activityAnswers [data-choice]').forEach(b=>{if(b.textContent===prior.selected)b.classList.add(prior.correct?'selected':'wrong');if(b.textContent===q.a&&!prior.correct)b.classList.add('correct')})}$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;quiz.answers=quiz.answers||[];quiz.answers[quiz.index]={question:q.q,selected:q.o[i],correct,correctAnswer:q.a,explanation:q.e};state.activeAttempt={subject:quiz.name,taskId:quiz.taskId||null,questions:quiz.questions,index:quiz.index,question:quiz.index+1,total:quiz.questions.length,answers:quiz.answers,updatedAt:new Date().toISOString()};save();if(correct){quiz.correct++;playEstudaCorrectSound();b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{b.classList.add('wrong');const correctButton=$$('#activityAnswers [data-choice]').find(x=>x.textContent===q.a);if(correctButton)correctButton.classList.add('correct');$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')});if(prior){if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')}}
