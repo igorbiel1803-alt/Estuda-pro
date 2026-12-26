@@ -429,6 +429,28 @@ html,body{min-height:100%;overflow-x:hidden}
 }
 
 </style>
+<style>
+/* Abertura e encerramento cinematográficos do EstudaPro */
+.estuda-transition{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#173e68 0%,#0b1c31 58%,#071321 100%);color:#fff;isolation:isolate}
+.estuda-transition:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 0 48%,#ffffff08 50%,transparent 52%);transform:translateX(-100%);animation:estuda-light 1.8s ease-out forwards}
+.estuda-transition .et-wall{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#071321,#102c49);box-shadow:18px 0 55px #0008;transform-origin:left center;animation:estuda-wall 1.45s cubic-bezier(.7,0,.25,1) .25s forwards}
+.estuda-transition .et-content{position:relative;z-index:2;text-align:center;padding:24px;opacity:0;transform:translateY(12px);animation:estuda-brand-in .7s ease-out .65s forwards}
+.estuda-transition .et-brand{font-size:clamp(36px,8vw,68px);font-weight:900;letter-spacing:-3px}
+.estuda-transition .et-brand span{color:#e84b55}
+.estuda-transition .et-line{margin-top:9px;color:#c5d6e9;font-size:clamp(12px,2vw,16px);letter-spacing:2px;text-transform:uppercase}
+.estuda-transition .et-boy{position:absolute;z-index:3;left:0;bottom:12%;width:70px;height:80px;animation:estuda-boy-pull 1.7s cubic-bezier(.55,.05,.25,1) forwards}
+.estuda-transition.out{animation:estuda-fade-out .65s ease-in forwards}
+.estuda-transition.out .et-wall{transform-origin:right center;animation:estuda-close .7s cubic-bezier(.7,0,.25,1) forwards}
+.estuda-transition.out .et-content{animation:estuda-brand-out .35s ease-in forwards}
+@keyframes estuda-wall{to{transform:scaleX(0)}}
+@keyframes estuda-close{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes estuda-boy-pull{0%{left:0;transform:translateX(0)}75%{left:calc(100% - 70px);transform:translateX(0)}100%{left:calc(100% - 70px);transform:translateX(90px);opacity:0}}
+@keyframes estuda-brand-in{to{opacity:1;transform:translateY(0)}}
+@keyframes estuda-brand-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes estuda-light{to{transform:translateX(100%)}}
+@keyframes estuda-fade-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.estuda-transition,.estuda-transition:before,.estuda-transition .et-wall,.estuda-transition .et-content,.estuda-transition .et-boy{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
 </head>
 <body>
 <div id="login" class="login">
@@ -862,7 +884,7 @@ async function authenticateUsername(e){
   else submit.textContent='Entrar no EstudaPro';
  }
 }
-async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
+async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;await window.playEstudaProLoginExit?.();authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
 async function initializeAuth(){
  authUser=null;accountKey='';state=null;currentAccountType='student';
  document.body.classList.remove('authenticated');$('#app').classList.add('hidden');$('#login').classList.remove('hidden');
@@ -1078,7 +1100,7 @@ function renderHistory(){$('#historyList').innerHTML=state.history.length?state.
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
-function enterApp(){window.playEstudaProLoginExit?.();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
+function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
  const welcomeHour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
  foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'! Eu sou o Foguinho. Bem-vindo ao EstudaPro!','success');
  if(currentAccountType==='admin'){
@@ -1311,6 +1333,34 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
   form.querySelectorAll('.kid').forEach((kid,i)=>{const clone=kid.cloneNode(true);clone.className='login-exit-kid '+(i?'d':'e');clone.style.opacity='1';overlay.appendChild(clone)});
   document.body.appendChild(overlay);setTimeout(()=>overlay.remove(),2800);
  };
+})();
+</script>
+
+
+<script>
+(()=> {
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?80:ms));
+ function makeTransition(kind){
+  const overlay=document.createElement('div');overlay.className='estuda-transition'+(kind==='out'?' out':'');overlay.setAttribute('aria-hidden','true');
+  const wall=document.createElement('div');wall.className='et-wall';overlay.appendChild(wall);
+  const content=document.createElement('div');content.className='et-content';
+  content.innerHTML='<div class="et-brand">Estuda<span>Pro</span></div><div class="et-line">'+(kind==='out'?'Até a próxima jornada':'Aprender todos os dias')+'</div>';
+  overlay.appendChild(content);
+  const source=document.querySelector('#login .corrida');
+  if(source&&kind==='in'){const boy=source.cloneNode(true);boy.classList.add('et-boy');boy.removeAttribute('style');overlay.appendChild(boy);}
+  document.body.appendChild(overlay);
+  return overlay;
+ }
+ window.playEstudaProLoginExit=async()=>{
+  const overlay=makeTransition('out');await wait(760);overlay.remove();
+ };
+ function intro(){
+  if(document.body.classList.contains('authenticated'))return;
+  const overlay=makeTransition('in');
+  wait(2050).then(()=>{overlay.classList.add('out');return wait(700)}).then(()=>overlay.remove());
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intro,{once:true});else intro();
 })();
 </script>
 
