@@ -50,7 +50,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .daily-completion{margin-top:14px;padding:15px 17px;border:1px solid #bfe5cc;background:#effaf2;color:#216b3b;border-radius:14px;font-weight:750}
 .daily-completion[hidden]{display:none!important}
 .view.active{animation:estudaViewIn .18s ease-out}
-@keyframes estudaViewIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
 .subject-progress{height:5px;background:#ffffffa8;border-radius:9px;overflow:hidden;margin-top:8px;min-width:90px}.subject-progress i{display:block;height:100%;background:var(--blue2);border-radius:9px}.subject-search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:#fff;color:var(--ink)}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.overview-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.overview-card h3{margin:0 0 10px;font-size:16px}.grade-steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.grade-step{border-radius:8px;background:#eef3f8;padding:7px 2px;text-align:center;font-size:10px;color:#64758a}.grade-step.done{background:#e5f5eb;color:#216b3b;font-weight:800}.study-days{display:flex;gap:6px;flex-wrap:wrap}.study-day{width:28px;height:30px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:11px;color:#8793a2}.study-day.done{background:#fff0d8;color:#a35b12}.overview-note{font-size:12px;color:var(--muted);margin-top:8px}.loading-cover{position:fixed;inset:0;z-index:10001;background:#10243c65;display:grid;place-items:center}.loading-card{background:#fff;padding:22px 26px;border-radius:16px;box-shadow:0 15px 45px #10243c35;font-weight:800}.loading-card:before{content:'';display:inline-block;width:15px;height:15px;border:3px solid #dbeafa;border-top-color:var(--blue);border-radius:50%;margin-right:10px;vertical-align:-3px;animation:loadspin .7s linear infinite}@keyframes loadspin{to{transform:rotate(360deg)}}@media(max-width:760px){.overview-grid{grid-template-columns:1fr}.grade-steps{gap:3px}.grade-step{font-size:9px;padding:6px 1px}}.curriculum-intro{margin-top:24px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}.curriculum-intro h2{margin:0}.curriculum-intro p,.curriculum-footnote{color:var(--muted);font-size:13px;line-height:1.55}.curriculum-years{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.curriculum-year{border:1px solid var(--line);background:#f4f7fb;color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}.curriculum-year.active{background:var(--blue);color:#fff;border-color:var(--blue)}.curriculum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.curriculum-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.curriculum-card h3{font-size:15px;margin:0 0 8px;color:var(--blue)}.curriculum-card p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}.curriculum-footnote{margin:12px 2px}@media(max-width:760px){.curriculum-grid{grid-template-columns:1fr}}.answer.wrong{border-color:#dc5960;background:#fff0f0;color:#9c2630}.answer.correct{border-color:#36a36a;background:#eaf8ef;color:#216b3b;font-weight:800}
 /* Jornada visual da sequência de foguinhos */
 .streak-journey{margin-top:16px;padding:14px 12px;border:1px solid #f0d9c5;border-radius:16px;background:linear-gradient(135deg,#fffaf4,#fff)}
@@ -134,7 +134,7 @@ html,body{min-height:100%;overflow-x:hidden}
 #login .login-art{position:relative;isolation:isolate;overflow:hidden;flex:1 1 320px;min-width:0;min-height:100vh;padding:48px 32px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#fff;border:0}
 #login .login-art:before{content:"";display:block;position:absolute;inset:0;z-index:0;background:#000;transform:translateX(-100%);animation:login-puxa 2.2s linear forwards}
 #login .login-art>*{position:relative;z-index:1}
-@keyframes login-puxa{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
 #login .login-art h1{position:relative;z-index:1;text-align:center;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 20px;color:#fff;letter-spacing:-1.5px}
 #login .pro{position:relative;display:inline-block;white-space:nowrap}
 #login .p{position:relative;display:inline-block;color:#ffc928;transform-origin:50% 60%;animation:login-corre 5s linear 1 both}
@@ -147,7 +147,7 @@ html,body{min-height:100%;overflow-x:hidden}
 @keyframes login-corre{0%{transform:translate(100vw,0) rotate(-15deg)}7%{transform:translate(220px,-12px) rotate(-18deg)}13%{transform:translate(180px,0) rotate(-8deg)}19%{transform:translate(140px,-12px) rotate(-18deg)}25%{transform:translate(105px,0) rotate(-8deg)}30%{transform:translate(75px,0) scale(1.2,.8)}40%{transform:translate(35px,-85px) scale(1.3) rotate(-180deg)}49%{transform:translate(0,0) rotate(-360deg)}53%{transform:translate(0,6px) scale(1.3,.7) rotate(-360deg)}57%{transform:translate(0,-6px) scale(.9,1.1) rotate(-360deg)}61%,64%{transform:translate(0,0) rotate(-360deg)}71%{transform:translate(0,-28px) rotate(-360deg)}78%,100%{transform:translate(0,0) rotate(-360deg);opacity:1}}
 @keyframes login-risco{0%,50%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
 #login .corrida{position:absolute;top:calc(50% + 40px);left:0;width:70px;height:80px;z-index:2;animation:login-passa 2.2s linear forwards;will-change:left,transform;display:block;visibility:visible;pointer-events:none}
-@keyframes login-passa{from{left:0}to{left:100%}}
+
 #login .pula{animation:login-trote .35s ease-in-out infinite alternate}
 @keyframes login-trote{to{transform:translateY(-4px)}}
 #login .pa{transform-box:fill-box;transform-origin:50% 0;animation:login-passo .35s linear infinite alternate}
@@ -280,12 +280,12 @@ html,body{min-height:100%;overflow-x:hidden}
  transform:scaleX(0);transform-origin:left center!important;
  animation:estuda-wall-pull 2.2s linear forwards!important;
 }
-@keyframes estuda-wall-pull{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
 #login .login-art:after{display:none!important;content:none!important}
 #login .login-art>*{position:relative;z-index:1}
 #login .login-art>.corrida{position:absolute;z-index:2}
 #login .corrida{left:0;animation:estuda-boy-pull 2.2s linear forwards!important}
-@keyframes estuda-boy-pull{from{left:0}to{left:calc(100% - 70px)}}
+
 #login .login-box{
  width:min(370px,100%)!important;
  padding:20px!important;
@@ -295,7 +295,7 @@ html,body{min-height:100%;overflow-x:hidden}
 #login .login-box:before{border-radius:20px 20px 0 0!important;height:6px!important}
 @media(max-width:760px){
  #login .corrida{width:58px!important;height:68px!important;animation-name:estuda-boy-pull-mobile!important}
- @keyframes estuda-boy-pull-mobile{from{left:0}to{left:calc(100% - 58px)}}
+ 
  #login .login-box{width:min(350px,100%)!important;padding:18px!important;border-radius:18px!important}
  #login .login-box:before{border-radius:18px 18px 0 0!important}
 }
