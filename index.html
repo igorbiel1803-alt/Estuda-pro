@@ -351,12 +351,93 @@ html,body{min-height:100%;overflow-x:hidden}
 #app .top-brand{display:none}
 .content{max-width:1280px}
 }
+
+/* ===== EstudaPro: identidade premium da tela de entrada ===== */
+#login.login:not(.hidden){background:#f4f7fb!important;color:#15263d}
+#login .login-art{background:#071322!important;color:#fff!important;align-items:flex-start!important;text-align:left!important;padding:clamp(34px,6vw,88px)!important;gap:0!important}
+#login .login-art:before{background:radial-gradient(ellipse at 76% 24%,#173c63 0,transparent 42%),linear-gradient(135deg,#071322 0%,#0b1c30 58%,#102b49 100%)!important}
+#login .login-orbit{position:absolute!important;z-index:1!important;right:-5%!important;top:17%!important;width:min(42vw,390px)!important;opacity:.72;pointer-events:none}
+#login .login-orbit svg{display:block;width:100%;height:auto}
+#login .login-kicker{position:relative;z-index:4!important;display:flex;align-items:center;gap:10px;margin:0 0 23px;color:#a9c4e3;font-size:10px;font-weight:850;letter-spacing:1.65px}
+#login .login-kicker i{width:8px;height:8px;border-radius:50%;background:#e84b55;box-shadow:0 0 0 5px #e84b5526}
+#login .login-art h1{position:relative;z-index:4!important;font-size:clamp(58px,7vw,100px)!important;line-height:.98!important;letter-spacing:-5px!important;margin:0 0 22px!important;color:#fff!important;text-align:left!important}
+#login .login-art h1 .pro{color:#f2c66d!important}
+#login .login-art h1 .pro:after{height:4px;bottom:-9px;background:linear-gradient(90deg,#e84b55,#f2c66d,#7eb7ff)}
+#login .login-manifesto{position:relative;z-index:4!important;max-width:440px!important;margin:0!important;color:#c2d1e2!important;font-size:clamp(17px,2vw,23px)!important;line-height:1.45!important;font-weight:450}
+#login .login-manifesto strong{color:#fff;font-weight:800}
+#login .login-pillars{position:relative;z-index:4!important;display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+#login .login-pillars span{padding:8px 11px;border:1px solid #ffffff25;border-radius:999px;background:#ffffff0b;color:#dce8f5;font-size:11px;font-weight:700;letter-spacing:.1px}
+#login .turma{position:relative;z-index:3!important;max-width:390px!important;margin:34px 0 0!important;opacity:.88}
+#login .login-panel{background:radial-gradient(ellipse at 90% 10%,#e5eef9 0,transparent 38%),linear-gradient(145deg,#f8faff,#edf2f8)!important;padding:clamp(22px,4vw,64px)!important}
+#login .login-panel:before{height:5px!important;background:linear-gradient(90deg,#1457a6 0 48%,#e84b55 48% 61%,#f2c66d 61% 100%)!important}
+#login .tinta{display:none!important}
+#login .login-box{width:min(430px,100%)!important;max-width:430px!important;padding:34px 34px 27px!important;gap:9px!important;border:1px solid #dce5f0!important;border-radius:23px!important;background:#fff!important;color:#172b45!important;box-shadow:0 24px 70px #17365718,0 3px 10px #17365708!important;animation:none!important;overflow:visible!important}
+#login .login-box:before{height:5px!important;border-radius:23px 23px 0 0!important;background:linear-gradient(90deg,#1457a6 0 65%,#e84b55 65% 82%,#f2c66d 82%)!important}
+#login .login-box h2{margin:4px 0 2px!important;text-align:left!important;color:#142944!important;font-size:27px!important;font-weight:850!important;letter-spacing:-.8px}
+#login .login-box h2:after{content:"Seu próximo passo começa aqui.";display:block;margin-top:7px;color:#74849a;font-size:13px;font-weight:500;letter-spacing:0}
+#login .login-box .field{margin:8px 0!important;gap:6px!important}
+#login .login-box .field label{color:#31445d!important;font-size:12px!important;font-weight:800!important}
+#login .login-box .field input,#login .login-box .field select{min-height:48px!important;padding:12px 14px!important;border:1px solid #d9e2ed!important;border-radius:11px!important;background:#f7f9fc!important;color:#172b45!important;box-shadow:none!important}
+#login .login-box .field input:focus,#login .login-box .field select:focus{border-color:#397ac0!important;background:#fff!important;box-shadow:0 0 0 3px #2478d41b!important}
+#login .login-box .campo input{padding-right:74px!important}
+#login .login-box .campo.senha input{padding-left:74px!important;padding-right:14px!important}
+#login .login-box .kid{opacity:0!important;pointer-events:none!important}
+#login .login-box .login-submit{min-height:49px!important;margin:8px 0 3px!important;border-radius:11px!important;background:linear-gradient(105deg,#1457a6,#2478d4)!important;color:#fff!important;box-shadow:0 5px 0 #103f79!important;font-size:14px!important;font-weight:850!important;letter-spacing:.2px;animation:none!important}
+#login .login-box .login-submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#login .login-box .email-toggle{color:#315f96!important;font-size:12px!important;font-weight:750!important;padding:6px 4px!important}
+#login .login-box .email-toggle:hover{color:#e84b55!important}
+#login .login-box .login-notice{border:1px solid #f0d7ae!important;background:#fff8e9!important;color:#80520c!important}
+#login .login-box.v,#login .login-box.v.role-student,#login .login-box.v.role-guardian,#login .login-box.v.role-teacher{background:#fff!important;color:#172b45!important}
+#login .login-box.v:before{background:linear-gradient(90deg,#1457a6 0 65%,#e84b55 65% 82%,#f2c66d 82%)!important}
+#login .login-box.v h2,#login .login-box.v label,#login .login-box.v .email-toggle{color:#31445d!important}
+#login .login-box.v input,#login .login-box.v select{background:#f7f9fc!important;border-color:#d9e2ed!important;color:#172b45!important}
+#login .login-box.v .login-submit{background:linear-gradient(105deg,#1457a6,#2478d4)!important;color:#fff!important;box-shadow:0 5px 0 #103f79!important}
+#login .login-box.role-student,#login .login-box.role-guardian,#login .login-box.role-teacher{background:#fff!important;color:#172b45!important}
+#login .login-box.role-student h2,#login .login-box.role-guardian h2,#login .login-box.role-teacher h2,#login .login-box.role-student label,#login .login-box.role-guardian label,#login .login-box.role-teacher label,#login .login-box.role-student .email-toggle,#login .login-box.role-guardian .email-toggle,#login .login-box.role-teacher .email-toggle{color:#31445d!important}
+#login .login-box.role-student .login-submit,#login .login-box.role-guardian .login-submit,#login .login-box.role-teacher .login-submit{background:linear-gradient(105deg,#1457a6,#2478d4)!important;color:#fff!important;box-shadow:0 5px 0 #103f79!important}
+#login .login-box.role-student .field input,#login .login-box.role-guardian .field input,#login .login-box.role-teacher .field input,#login .login-box.role-student .field select,#login .login-box.role-guardian .field select,#login .login-box.role-teacher .field select{background:#f7f9fc!important;color:#172b45!important}
+#login .login-box button:focus-visible,#login .login-box input:focus-visible,#login .login-box select:focus-visible{outline:3px solid #e7b957!important;outline-offset:3px}
+@media(min-width:761px){
+ #login.login:not(.hidden){grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr)!important;min-height:100vh!important}
+ #login .login-art{position:relative!important;height:auto!important;min-height:100vh!important;justify-content:center!important;padding-left:clamp(48px,7vw,110px)!important}
+ #login .login-art h1{font-size:clamp(64px,7vw,104px)!important}
+ #login .turma{width:min(390px,75%)!important}
+ #login .login-panel{min-height:100vh!important}
+}
+@media(max-width:760px){
+ #login.login:not(.hidden){display:flex!important;flex-direction:column!important;min-height:100vh!important;overflow:visible!important}
+ #login .login-art{min-height:310px!important;height:auto!important;padding:28px 23px 20px!important;align-items:flex-start!important}
+ #login .login-kicker{font-size:9px!important;letter-spacing:1.15px!important;margin-bottom:15px!important}
+ #login .login-art h1{font-size:clamp(48px,13vw,66px)!important;letter-spacing:-3px!important;margin-bottom:12px!important}
+ #login .login-manifesto{font-size:16px!important}
+ #login .login-pillars{gap:6px!important;margin-top:15px!important}
+ #login .login-pillars span{font-size:9px!important;padding:6px 8px!important}
+ #login .login-orbit{width:180px!important;right:-48px!important;top:20px!important;opacity:.45}
+ #login .turma{display:none!important}
+ #login .login-panel{min-height:0!important;padding:24px 15px 34px!important}
+ #login .login-box{padding:29px 22px 22px!important;border-radius:19px!important}
+ #login .login-box:before{border-radius:19px 19px 0 0!important}
+ #login .login-box h2{font-size:24px!important}
+}
+@media(max-width:380px){
+ #login .login-art{padding-left:17px!important;padding-right:17px!important}
+ #login .login-pillars span{font-size:8px!important}
+ #login .login-box{padding-left:18px!important;padding-right:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #login .login-orbit,#login .login-art h1 .pro:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <div id="login" class="login">
  <header class="login-art">
+  <div class="login-orbit" aria-hidden="true"><svg viewBox="0 0 320 260" fill="none"><circle cx="160" cy="130" r="104" stroke="white" stroke-opacity=".13"/><circle cx="160" cy="130" r="74" stroke="white" stroke-opacity=".16" stroke-dasharray="3 9"/><path d="M35 190 110 115 184 154 278 48" stroke="#7eb7ff" stroke-opacity=".55" stroke-width="2"/><circle cx="35" cy="190" r="5" fill="#e84b55"/><circle cx="110" cy="115" r="6" fill="#f2c66d"/><circle cx="184" cy="154" r="5" fill="#7eb7ff"/><circle cx="278" cy="48" r="7" fill="#e84b55"/><path d="m149 24 8-15 8 15-8 15z" fill="#f2c66d" fill-opacity=".9"/></svg></div>
+  <div class="login-kicker"><i></i> PLATAFORMA DE APRENDIZAGEM · 1º AO 9º ANO</div>
   <h1 aria-label="EstudaPro">Estuda<span class="pro"><span class="p">P<i class="luz"><b></b><b></b><b></b></i></span>ro</span></h1>
+  <p class="login-manifesto">Aprender com método.<br><strong>Evoluir com confiança.</strong></p>
+  <div class="login-pillars" aria-label="Diferenciais do EstudaPro"><span>Conteúdo por ano</span><span>Atividades guiadas</span><span>Progresso de estudos</span></div>
   <svg class="corrida" viewBox="0 0 70 80" aria-hidden="true"><g class="pula" fill="none" stroke-linecap="round" stroke-width="7"><circle cx="46" cy="18" r="11" fill="#f2b98a"/><path d="M35 16q2-14 14-11t8 11q-10 1-14-6z" fill="#8a4b22"/><path d="M42 33l-8 21" stroke="#f59e0b" stroke-width="14"/><path d="M40 36L2 40M42 36l18 8" stroke="#f2b98a"/><path class="pa" d="M34 55l14 8v13" stroke="#3b82f6"/><path class="pa b" d="M34 55l-10 11-15 1" stroke="#3b82f6"/></g></svg>
   <div class="turma" aria-hidden="true">
    <svg viewBox="0 0 340 150" fill="none" stroke-linecap="round">
