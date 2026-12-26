@@ -1529,32 +1529,6 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
 
 
 <script>
-(()=>{
- const run=()=>{
-  const home=document.getElementById('view-home'),mascot=document.getElementById('teacher'),speech=document.getElementById('teacherSpeech');
-  if(!document.body.classList.contains('authenticated')||!home?.classList.contains('active')||!mascot||mascot.classList.contains('hidden')||mascot.dataset.homeGuideDone==='1')return;
-  mascot.dataset.homeGuideDone='1';
-  const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
-  const greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
-  const name=document.getElementById('welcomeName')?.textContent?.trim()||'estudante';
-  speech.textContent=greeting+', '+name+'!';
-  mascot.classList.remove('walking','pointing');
-  window.setTimeout(()=>{
-   if(!document.body.classList.contains('authenticated')||!home.classList.contains('active'))return;
-   speech.textContent='Vamos fazer sua primeira tarefa? Clique no menu acima e escolha o que quer fazer.';
-   mascot.classList.add('walking');
-   window.setTimeout(()=>{if(home.classList.contains('active'))mascot.classList.add('pointing')},1850);
-  },2300);
- };
- window.startEstudaHomeGuide=()=>window.setTimeout(run,250);
- document.addEventListener('click',e=>{
-  if(e.target.closest('.nav button[data-view],#menuBtn')){
-   const m=document.getElementById('teacher');m?.classList.remove('walking','pointing');
-   if(e.target.closest('.nav button[data-view="home"]')){m?.removeAttribute('data-home-guide-done');window.setTimeout(run,500)}
-  }
- });
- const observer=new MutationObserver(()=>{if(document.body.classList.contains('authenticated'))window.startEstudaHomeGuide?.();else{const m=document.getElementById('teacher');m?.removeAttribute('data-home-guide-done');m?.classList.remove('walking','pointing')}});
- observer.observe(document.body,{attributes:true,attributeFilter:['class']});
-})();
+(()=>{const send=mode=>document.querySelector('#teacher .foguinho-helper iframe')?.contentWindow?.postMessage({type:'estudapro-foguinho-guide',mode},location.origin);const run=()=>{const home=document.getElementById('view-home'),mascot=document.getElementById('teacher'),speech=document.getElementById('teacherSpeech');if(!document.body.classList.contains('authenticated')||!home?.classList.contains('active')||!mascot||mascot.classList.contains('hidden')||mascot.dataset.homeGuideDone==='1')return;mascot.dataset.homeGuideDone='1';mascot.classList.remove('walking','pointing');mascot.style.transition='';mascot.style.transform='';send('idle');const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));const greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite',name=document.getElementById('welcomeName')?.textContent?.trim()||'estudante';speech.textContent=greeting+', '+name+'!';setTimeout(()=>{if(!document.body.classList.contains('authenticated')||!home.classList.contains('active'))return;speech.textContent='Vamos fazer sua primeira tarefa? Clique no menu acima e escolha o que quer fazer.';const menu=document.querySelector('#sidebar .nav button[data-view]')||document.getElementById('menuBtn'),mr=menu?.getBoundingClientRect(),tr=mascot.getBoundingClientRect();if(!mr)return;const dx=mr.left+mr.width/2-(tr.left+tr.width/2),dy=mr.top+mr.height/2-(tr.top+tr.height/2);mascot.style.transition='transform 1.9s cubic-bezier(.2,.75,.25,1)';mascot.style.transform='translate('+dx+'px,'+dy+'px)';mascot.classList.add('walking');send('walk');setTimeout(()=>{if(!home.classList.contains('active'))return;mascot.classList.remove('walking');mascot.classList.add('pointing');send('point');},1950);},2300);};window.startEstudaHomeGuide=()=>setTimeout(run,250);document.addEventListener('click',e=>{if(e.target.closest('.nav button[data-view],#menuBtn')){const x=document.getElementById('teacher');x?.classList.remove('walking','pointing');if(x){x.style.transition='';x.style.transform='';}send('idle');if(e.target.closest('.nav button[data-view="home"]')){x?.removeAttribute('data-home-guide-done');setTimeout(run,500);}}});const ob=new MutationObserver(()=>{if(document.body.classList.contains('authenticated'))window.startEstudaHomeGuide?.();else{const x=document.getElementById('teacher');x?.removeAttribute('data-home-guide-done');x?.classList.remove('walking','pointing');if(x){x.style.transition='';x.style.transform='';}send('idle');}});ob.observe(document.body,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body></html>
