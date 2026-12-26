@@ -231,14 +231,14 @@ html,body{min-height:100%;overflow-x:hidden}
 #login .login-box.role-student .login-submit,#login .login-box.role-guardian .login-submit,#login .login-box.role-teacher .login-submit{background:#fff;color:#17171c;box-shadow:0 5px 0 #0004}
 #login .login-box.role-student .field input,#login .login-box.role-guardian .field input,#login .login-box.role-teacher .field input,#login .login-box.role-student .field select,#login .login-box.role-guardian .field select,#login .login-box.role-teacher .field select{background:#fff;color:#17171c}
 #login .login-box.v.role-student{background:#1d4ed8;color:#fff}#login .login-box.v.role-guardian{background:#6d28d9;color:#fff}#login .login-box.v.role-teacher{background:#15803d;color:#fff}
-#login .login-exit{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;perspective:1100px}
-#login .login-exit-sheet{position:absolute;inset:0;transform-origin:50% 100%;background:linear-gradient(#000 35%,transparent 35%),linear-gradient(90deg,#ffc928 0 25%,#2563eb 0 50%,#e5322d 0 75%,#8b5cf6 0);box-shadow:0 -12px 40px #0008;animation:lr-peel 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
+.login-exit{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;perspective:1100px}
+.login-exit-sheet{position:absolute;inset:0;transform-origin:50% 100%;background:linear-gradient(#000 35%,transparent 35%),linear-gradient(90deg,#ffc928 0 25%,#2563eb 0 50%,#e5322d 0 75%,#8b5cf6 0);box-shadow:0 -12px 40px #0008;animation:lr-peel 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
 @keyframes lr-peel{0%{transform:none}65%{transform:rotateX(-80deg);filter:brightness(.75)}100%{transform:translateY(60%) rotateX(-105deg);filter:brightness(.5);opacity:0}}
-#login .login-exit-kid{position:absolute;top:0;width:60px;height:80px;z-index:2;animation:lr-jump .8s ease-in both,lr-fall 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
-#login .login-exit-kid.e{left:12%}#login .login-exit-kid.d{right:12%}
+.login-exit-kid{position:absolute;top:0;width:60px;height:80px;z-index:2;animation:lr-jump .8s ease-in both,lr-fall 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
+.login-exit-kid.e{left:12%}.login-exit-kid.d{right:12%}
 @keyframes lr-jump{0%{transform:translateY(-160px)}70%{transform:translateY(-30px) scale(1.15)}100%{transform:none}}
 @keyframes lr-fall{0%{transform:none}65%{transform:translateY(68vh) rotate(25deg) scale(1.25)}100%{transform:translateY(120vh) rotate(70deg) scale(1.3)}}
-@media(max-width:760px){#login .role-stage{max-width:220px;margin-bottom:4px}#login .login-exit-kid{width:48px;height:64px}}
+@media(max-width:760px){#login .role-stage{max-width:220px;margin-bottom:4px}.login-exit-kid{width:48px;height:64px}}
 
 </style>
 </head>
