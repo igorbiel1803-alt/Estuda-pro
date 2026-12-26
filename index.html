@@ -324,6 +324,42 @@ html,body{min-height:100%;overflow-x:hidden}
  #login .login-panel{min-height:60vh!important;padding:22px!important}
 }
 
+
+/* CORREÇÃO: o menino acompanha a parede preta enquanto ela cobre o painel branco. */
+#login .login-art{
+  position:relative!important;overflow:hidden!important;isolation:isolate!important;
+  background:#fff!important;color:#fff!important;
+}
+#login .login-art:before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:1!important;background:#000!important;transform:scaleX(0)!important;
+  transform-origin:left center!important;animation:estudapro-parede 2.8s linear .15s forwards!important;
+}
+#login .login-art h1{
+  position:relative!important;z-index:2!important;color:#fff!important;
+  white-space:nowrap!important;
+}
+#login .login-art .corrida{
+  display:block!important;position:absolute!important;z-index:3!important;
+  left:-2px!important;top:58%!important;bottom:auto!important;
+  width:70px!important;height:80px!important;opacity:1!important;visibility:visible!important;
+  animation:estudapro-menino 2.8s linear .15s forwards!important;
+}
+@keyframes estudapro-parede{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes estudapro-menino{from{left:-2px}to{left:calc(100% - 68px)}}
+@media(max-width:760px){
+  #login .login-art{min-height:40vh!important;height:40vh!important;padding:24px 20px!important}
+  #login .login-art .corrida{
+    width:58px!important;height:68px!important;top:62%!important;
+    animation-name:estudapro-menino-mobile!important;
+  }
+  @keyframes estudapro-menino-mobile{from{left:-2px}to{left:calc(100% - 56px)}}
+}
+@media(prefers-reduced-motion:reduce){
+  #login .login-art:before{animation-duration:.01ms!important}
+  #login .login-art .corrida{animation-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
