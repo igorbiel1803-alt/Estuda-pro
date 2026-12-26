@@ -479,6 +479,38 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 @keyframes estudaViewIn{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.sidebar{background:linear-gradient(180deg,#123f73 0%,#1457a6 100%)}.welcome{padding:22px}.teacher-activity-form{grid-template-columns:1fr}.teacher-activity-form .field.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.view,.subject,.nav button,.primary,.answer,.email-toggle{animation:none!important;transition:none!important}}
+
+/* Tela inicial enxuta: branco e laranja, mantendo apenas o sistema de foguinhos. */
+body.authenticated,body.authenticated .shell,body.authenticated .main,body.authenticated .content,body.authenticated #view-home{background:#fff!important}
+body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
+#view-home .welcome{background:linear-gradient(110deg,#fff3e5 0%,#fff 78%);border:1px solid #ffd3a6}
+#view-home .welcome h1{color:#b85b0a}
+#view-home .welcome p{color:#76502f}
+#view-home>.section-head,#view-home>.task-list,#view-home>#dailyCompletionMessage,#view-home>#learningOverview{display:none!important}
+#view-home .progress-layout{display:block}
+#view-home .progress-layout>.panel:first-child{display:none!important}
+#view-home .progress-layout>.panel:nth-child(2){max-width:760px;margin:0 auto;border:1px solid #ffd3a6;box-shadow:0 12px 34px #f28a2418}
+#view-home .flame-cycle{background:#fff1df;color:#86430b}
+#view-home .flame-cycle-track{background:#f5d8b8}
+#view-home .flame-cycle-fill{background:linear-gradient(90deg,#f28a24,#ffb347)}
+#view-home .streak-journey{border-color:#ffd3a6;background:linear-gradient(135deg,#fff7ed,#fff)}
+#view-home .streak-day.earned{border-color:#f6b36d;background:#fff3e3}
+#teacher.walking{animation:estudaTeacherWalk 1.8s cubic-bezier(.2,.7,.25,1) forwards}
+#teacher.walking .foguinho-helper{animation:estudaWalkBob .28s ease-in-out infinite alternate}
+#teacher.pointing .foguinho-helper{position:relative}
+#teacher.pointing .foguinho-helper:after{content:"";position:absolute;left:-7px;top:47%;width:62px;height:13px;background:#f28a24;clip-path:polygon(0 37%,70% 37%,70% 0,100% 50%,70% 100%,70% 63%,0 63%);transform:rotate(-135deg);transform-origin:85% 50%;filter:drop-shadow(0 2px 1px #9b4b0a55);animation:estudaPoint 0.45s ease-out both}
+#teacher.pointing .speech{border-color:#f28a24;box-shadow:0 8px 26px #f28a2430}
+@keyframes estudaWalkBob{from{translate:0 0}to{translate:0 -5px}}
+@keyframes estudaPoint{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes estudaTeacherWalk{to{transform:translate(calc(653px - 100vw),calc(328px - 100vh))}}
+@media(max-width:760px){
+ #view-home .progress-layout>.panel:nth-child(2){padding:17px 14px}
+ #teacher.walking{animation-name:estudaTeacherWalkMobile}
+ @keyframes estudaTeacherWalkMobile{to{transform:translate(calc(287px - 100vw),calc(163px - 100vh))}}
+}
+@media(prefers-reduced-motion:reduce){
+ #teacher.walking,#teacher.walking .foguinho-helper,#teacher.pointing .foguinho-helper:after{animation:none!important}
+}
 </style>
 <style>
 /* Abertura e encerramento cinematográficos do EstudaPro */
@@ -1201,7 +1233,26 @@ function foguinhoTalk(message,kind='help'){
  clearTimeout(window.foguinhoSpeechTimer);
  window.foguinhoSpeechTimer=setTimeout(()=>mascot.classList.remove('helping'),2400);
 }
-function showActivityQuestion(){const q=quiz.questions[quiz.index],prior=quiz.answers&&quiz.answers[quiz.index];quiz.locked=!!prior;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}" ${prior?'disabled':''}>${o}</button>`).join('');$('#activityFeedback').innerHTML=prior?`<div class="feedback">${prior.correct?'Resposta registrada.':'Resposta registrada. A resposta correta é <b>'+escapeHTML(q.a)+'</b>.'} ${escapeHTML(q.e)}</div>`:'';if(prior){$$('#activityAnswers [data-choice]').forEach(b=>{if(b.textContent===prior.selected)b.classList.add(prior.correct?'selected':'wrong');if(b.textContent===q.a&&!prior.correct)b.classList.add('correct')})}$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;quiz.answers=quiz.answers||[];quiz.answers[quiz.index]={question:q.q,selected:q.o[i],correct,correctAnswer:q.a,explanation:q.e};state.activeAttempt={subject:quiz.name,taskId:quiz.taskId||null,questions:quiz.questions,index:quiz.index,question:quiz.index+1,total:quiz.questions.length,answers:quiz.answers,updatedAt:new Date().toISOString()};save();if(correct){quiz.correct++;b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{b.classList.add('wrong');const correctButton=$$('#activityAnswers [data-choice]').find(x=>x.textContent===q.a);if(correctButton)correctButton.classList.add('correct');$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')});if(prior){if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')}}
+
+function playEstudaCorrectSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  const ctx=window.estudaAudioContext||(window.estudaAudioContext=new AudioCtx());
+  if(ctx.state==='suspended')ctx.resume();
+  const now=ctx.currentTime;
+  // Toque original curto e ascendente para confirmar uma resposta correta.
+  [[523.25,0,.13],[659.25,.105,.14],[783.99,.215,.23]].forEach(([freq,delay,duration],i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);
+   gain.gain.setValueAtTime(.0001,now+delay);
+   gain.gain.exponentialRampToValueAtTime(i===2?.095:.07,now+delay+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+duration+.015);
+  });
+ }catch(err){console.debug('Som de confirmação indisponível:',err)}
+}
+
+function showActivityQuestion(){const q=quiz.questions[quiz.index],prior=quiz.answers&&quiz.answers[quiz.index];quiz.locked=!!prior;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}" ${prior?'disabled':''}>${o}</button>`).join('');$('#activityFeedback').innerHTML=prior?`<div class="feedback">${prior.correct?'Resposta registrada.':'Resposta registrada. A resposta correta é <b>'+escapeHTML(q.a)+'</b>.'} ${escapeHTML(q.e)}</div>`:'';if(prior){$$('#activityAnswers [data-choice]').forEach(b=>{if(b.textContent===prior.selected)b.classList.add(prior.correct?'selected':'wrong');if(b.textContent===q.a&&!prior.correct)b.classList.add('correct')})}$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;quiz.answers=quiz.answers||[];quiz.answers[quiz.index]={question:q.q,selected:q.o[i],correct,correctAnswer:q.a,explanation:q.e};state.activeAttempt={subject:quiz.name,taskId:quiz.taskId||null,questions:quiz.questions,index:quiz.index,question:quiz.index+1,total:quiz.questions.length,answers:quiz.answers,updatedAt:new Date().toISOString()};save();if(correct){quiz.correct++;playEstudaCorrectSound();b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{b.classList.add('wrong');const correctButton=$$('#activityAnswers [data-choice]').find(x=>x.textContent===q.a);if(correctButton)correctButton.classList.add('correct');$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')});if(prior){if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')}}
 $('#nextActivity').onclick=()=>{if(!quiz||!quiz.locked)return;quiz.index++;if(state.activeAttempt){state.activeAttempt.index=quiz.index;state.activeAttempt.updatedAt=new Date().toISOString();save()}showActivityQuestion()};$('#finishActivity').onclick=()=>{if(!quiz||!quiz.locked)return;const {name,taskId,correct,questions}=quiz;const resultTitle=`${name}: ${correct}/${questions.length} acertos`;completeTask(taskId,resultTitle);quiz=null;renderHome();renderProfile();renderHistory();showView('home');window.scrollTo({top:0,behavior:'smooth'});const pct=Math.round(correct/questions.length*100);const message=pct===100?'Desempenho excelente: você acertou todas as questões!':pct>=70?'Bom trabalho! Você demonstrou boa compreensão do conteúdo.':pct>=40?'Você avançou, mas vale revisar as explicações e praticar mais um pouco.':'Use as explicações para revisar o conteúdo e tente uma nova atividade depois.';foguinhoTalk(message,'success');};
 function showView(v){if(quiz&&v!=='activity'){if(!confirm('Você tem uma atividade em andamento. Deseja sair sem concluí-la?'))return;}$$('.view').forEach(x=>x.classList.remove('active'));const target=$('#view-'+v);if(target)target.classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=({home:'Início',subjects:'Matérias',activity:'Atividade',tabuada:'Treino de tabuada',profile:'Meu perfil',history:'Meu histórico',help:'Ajuda',guardian:'Meus filhos','guardian-reports':'Relatórios',admin:'Administração',teacher:'Minhas turmas','teacher-activities':'Minhas atividades'})[v]||'EstudaPro';$('#sidebar').classList.remove('open')}
 function renderProfile(){$('#profileName').textContent=state.name;$('#profileYear').textContent=state.year;$('#profilePic').textContent=state.avatar;$('#topAvatar').textContent=state.avatar;$('#profileStreak').textContent=state.streak;$('#profileRecord').textContent=state.record;$('#profileDone').textContent=state.history.length;$('#firstAccess').textContent=state.firstAccess||'—';$('#avatarChoice').value=state.avatar}
@@ -1211,7 +1262,7 @@ function renderNotices(){const list=state.notifications||[];$('#notices').innerH
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
 function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
  const welcomeHour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
- foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'! Eu sou o Foguinho. Bem-vindo ao EstudaPro!','success');
+ foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'!','success');
  if(currentAccountType==='admin'){
   document.querySelectorAll('.nav button').forEach(b=>b.hidden=b.dataset.view!=='admin');
   document.querySelectorAll('.nav-group-label').forEach(b=>b.hidden=true);
@@ -1232,7 +1283,7 @@ function enterApp(){document.body.classList.add('authenticated');$('#login').cla
  }
  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
  $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
- $('#welcomeName').textContent=state.name;renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
+ $('#welcomeName').textContent=state.name;renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();window.startEstudaHomeGuide?.();
 }
 async function invokeAdmin(action,payload={}){
  const {data,error}=await supabase.functions.invoke('admin-manage',{body:{action,...payload}});
@@ -1366,7 +1417,7 @@ $('#createGuardianInviteBtn').addEventListener('click',createGuardianInvite);
 $('#logoutBtn').onclick=()=>{if(confirm('Deseja sair da sua conta?'))signOut().catch(err=>alert(err.message))};
 document.addEventListener('click',e=>{const sidebar=$('#sidebar');if(sidebar.classList.contains('open')&&!e.target.closest('#sidebar')&&!e.target.closest('#menuBtn')){sidebar.classList.remove('open');return;}const subjectNav=e.target.closest('.nav button[data-subject]');if(subjectNav){e.preventDefault();const sidebar=$('#sidebar');const currentView=$$('.view').find(v=>v.classList.contains('active'));if(sidebar.classList.contains('open')&&currentView?.id==='view-activity'&&quiz?.name===subjectNav.dataset.subject){sidebar.classList.remove('open');return;}openSubject(subjectNav.dataset.subject);return;}const nav=e.target.closest('.nav button[data-view]');if(nav){e.preventDefault();showView(nav.dataset.view);return;}const subject=e.target.closest('[data-subject]');if(subject){e.preventDefault();openSubject(subject.dataset.subject);return;}const task=e.target.closest('[data-task]');if(task&&!task.disabled){e.preventDefault();const tasks=tasksForYear()||[];const item=tasks.find(x=>x.id===task.dataset.task);if(item)openSubject(item.subject,item.id);return;}});$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#bell').onclick=()=>{$('#notices').classList.toggle('open');state.notifications.forEach(n=>n.read=true);save();renderNotices()};$('#avatarChoice').onchange=e=>{state.avatar=e.target.value;save();renderProfile()};
 function makeQuestions(){const nums=Array.from({length:10},(_,i)=>i+1).sort(()=>Math.random()-.5);math.questions=nums.map(b=>({a:math.table,b,answer:math.table*b}))}
-function showMathQuestion(){const q=math.questions[math.index];math.answered=false;$('#mathCounter').textContent=`Questão ${math.index+1} de 10` ;$('#mathScore').textContent=math.correct+' acertos';$('#mathProgress').style.width=(math.index*10)+'%';$('#mathQuestion').textContent=`Quanto é ${q.a} × ${q.b}?`;let vals=new Set([q.answer]);while(vals.size<4){const delta=(Math.floor(Math.random()*7)+1)*(Math.random()<.5?-1:1);const v=q.answer+delta;if(v>=0)vals.add(v)}const opts=[...vals].sort(()=>Math.random()-.5);$('#mathAnswers').innerHTML=opts.map(x=>`<button class="answer" data-answer="${x}">${x}</button>`).join('');$('#mathFeedback').innerHTML='';$('#nextMath').classList.add('hidden');$$('[data-answer]').forEach(b=>b.onclick=()=>{if(math.answered)return;math.answered=true;if(+b.dataset.answer===q.answer){math.correct++;b.classList.add('selected');$('#mathFeedback').innerHTML='<div class="feedback">Correto! Você encontrou o resultado da multiplicação.</div>';foguinhoTalk('Muito bem! Você encontrou o resultado. Continue assim.','success')}else{const groups=Array.from({length:q.a},()=>`<span class="count-group">${Array.from({length:q.b},()=>'<i></i>').join('')}</span>`).join('');$('#mathFeedback').innerHTML=`<div class="feedback"><b>Vamos contar juntos:</b> ${q.a} grupos com ${q.b} elementos em cada grupo. Some os grupos: ${q.b} + ${q.b} + ${q.b}${q.a>3?' + …':''} = ${q.answer}. A resposta correta é <b>${q.answer}</b>.<div class="count-groups" aria-label="${q.a} grupos com ${q.b} elementos cada">${groups}</div></div>`;foguinhoTalk(`Vamos aprender: são ${q.a} grupos com ${q.b} em cada um. Conte de ${q.b} em ${q.b} até chegar a ${q.answer}.`)}$('#mathScore').textContent=math.correct+' acertos';$('#nextMath').textContent=math.index===9?'Ver resultado':'Próxima questão';$('#nextMath').classList.remove('hidden')})}
+function showMathQuestion(){const q=math.questions[math.index];math.answered=false;$('#mathCounter').textContent=`Questão ${math.index+1} de 10` ;$('#mathScore').textContent=math.correct+' acertos';$('#mathProgress').style.width=(math.index*10)+'%';$('#mathQuestion').textContent=`Quanto é ${q.a} × ${q.b}?`;let vals=new Set([q.answer]);while(vals.size<4){const delta=(Math.floor(Math.random()*7)+1)*(Math.random()<.5?-1:1);const v=q.answer+delta;if(v>=0)vals.add(v)}const opts=[...vals].sort(()=>Math.random()-.5);$('#mathAnswers').innerHTML=opts.map(x=>`<button class="answer" data-answer="${x}">${x}</button>`).join('');$('#mathFeedback').innerHTML='';$('#nextMath').classList.add('hidden');$$('[data-answer]').forEach(b=>b.onclick=()=>{if(math.answered)return;math.answered=true;if(+b.dataset.answer===q.answer){math.correct++;playEstudaCorrectSound();b.classList.add('selected');$('#mathFeedback').innerHTML='<div class="feedback">Correto! Você encontrou o resultado da multiplicação.</div>';foguinhoTalk('Muito bem! Você encontrou o resultado. Continue assim.','success')}else{const groups=Array.from({length:q.a},()=>`<span class="count-group">${Array.from({length:q.b},()=>'<i></i>').join('')}</span>`).join('');$('#mathFeedback').innerHTML=`<div class="feedback"><b>Vamos contar juntos:</b> ${q.a} grupos com ${q.b} elementos em cada grupo. Some os grupos: ${q.b} + ${q.b} + ${q.b}${q.a>3?' + …':''} = ${q.answer}. A resposta correta é <b>${q.answer}</b>.<div class="count-groups" aria-label="${q.a} grupos com ${q.b} elementos cada">${groups}</div></div>`;foguinhoTalk(`Vamos aprender: são ${q.a} grupos com ${q.b} em cada um. Conte de ${q.b} em ${q.b} até chegar a ${q.answer}.`)}$('#mathScore').textContent=math.correct+' acertos';$('#nextMath').textContent=math.index===9?'Ver resultado':'Próxima questão';$('#nextMath').classList.remove('hidden')})}
 $('#startMath').onclick=()=>{math.table=+$('#tableChoice').value;math.index=0;math.correct=0;makeQuestions();$('#mathSetup').classList.add('hidden');$('#mathResult').classList.add('hidden');$('#mathRun').classList.remove('hidden');showMathQuestion()};$('#nextMath').onclick=()=>{if(!math.answered)return;if(math.index<9){math.index++;showMathQuestion()}else{const stamp=brDateTime();state.history.unshift({title:`Tabuada do ${math.table}: ${math.correct}/10 acertos`,date:stamp,type:'Tabuada'});if(!state.mathDaily)state.mathDaily={};const today=dateKey();state.mathDaily[today]=(state.mathDaily[today]||0)+math.correct;save();renderHistory();$('#mathRun').classList.add('hidden');$('#mathResult').classList.remove('hidden');$('#mathResult').innerHTML=`<h2>Treino concluído</h2><p>Você acertou <b>${math.correct} de 10</b> questões.</p><p class="small">Meta diária: ${Math.min(10,state.mathDaily[today])} de 10 acertos registrados hoje. Conclusão: ${stamp}.</p><button class="primary" id="again">Novo treino</button>`;$('#again').onclick=()=>{$('#mathResult').classList.add('hidden');$('#mathSetup').classList.remove('hidden')}}};
 // Atualiza a contagem regressiva do próximo foguinho usando o horário do dispositivo, exibido no fuso de Brasília.
 setInterval(renderFlameStatus,1000);
@@ -1476,4 +1527,34 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
 })();
 </script>
 
+
+<script>
+(()=>{
+ const run=()=>{
+  const home=document.getElementById('view-home'),mascot=document.getElementById('teacher'),speech=document.getElementById('teacherSpeech');
+  if(!document.body.classList.contains('authenticated')||!home?.classList.contains('active')||!mascot||mascot.classList.contains('hidden')||mascot.dataset.homeGuideDone==='1')return;
+  mascot.dataset.homeGuideDone='1';
+  const hour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
+  const greeting=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
+  const name=document.getElementById('welcomeName')?.textContent?.trim()||'estudante';
+  speech.textContent=greeting+', '+name+'!';
+  mascot.classList.remove('walking','pointing');
+  window.setTimeout(()=>{
+   if(!document.body.classList.contains('authenticated')||!home.classList.contains('active'))return;
+   speech.textContent='Vamos fazer sua primeira tarefa? Clique no menu acima e escolha o que quer fazer.';
+   mascot.classList.add('walking');
+   window.setTimeout(()=>{if(home.classList.contains('active'))mascot.classList.add('pointing')},1850);
+  },2300);
+ };
+ window.startEstudaHomeGuide=()=>window.setTimeout(run,250);
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.nav button[data-view],#menuBtn')){
+   const m=document.getElementById('teacher');m?.classList.remove('walking','pointing');
+   if(e.target.closest('.nav button[data-view="home"]')){m?.removeAttribute('data-home-guide-done');window.setTimeout(run,500)}
+  }
+ });
+ const observer=new MutationObserver(()=>{if(document.body.classList.contains('authenticated'))window.startEstudaHomeGuide?.();else{const m=document.getElementById('teacher');m?.removeAttribute('data-home-guide-done');m?.classList.remove('walking','pointing')}});
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body></html>
