@@ -1491,6 +1491,41 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  const pass=document.getElementById('studentPassword');
  if(show&&pass&&!show.dataset.bound){show.dataset.bound='1';show.addEventListener('click',()=>{const visible=pass.type==='password';pass.type=visible?'text':'password';show.textContent=visible?'Ocultar senha':'Mostrar senha';});}
  if(form&&!form.dataset.animationBound){form.dataset.animationBound='1';window.setTimeout(()=>{if(form.isConnected)form.classList.add('v');},2300);}
+ // O primeiro gesto do usuário libera o áudio e reinicia a animação original do P.
+ const p=root.querySelector('.pro .p'),light=root.querySelector('.pro .luz');
+ function startLogoSound(){
+  if(root.dataset.logoSoundStarted==='1')return;
+  root.dataset.logoSoundStarted='1';
+  if(p&&light){
+   p.style.animation='none';light.style.animation='none';
+   void p.offsetWidth;
+   p.style.animation='';light.style.animation='';
+  }
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  let ctx;
+  try{ctx=window.estudaLogoAudioContext||(window.estudaLogoAudioContext=new AudioCtx());}catch(_){return;}
+  const schedule=()=>{
+   if(ctx.state!=='running')return;
+   const start=ctx.currentTime;
+   function thump(at){
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(105,at);osc.frequency.exponentialRampToValueAtTime(48,at+.16);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.34,at+.012);gain.gain.exponentialRampToValueAtTime(.0001,at+.19);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.21);
+   }
+   thump(start+2.65);thump(start+2.88);thump(start+3.11);
+   [[784,3.5],[1174.66,3.58],[1567.98,3.68]].forEach(([hz,delay])=>{
+    const at=start+delay,osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(hz,at);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.13,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+.62);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.65);
+   });
+  };
+  if(ctx.state==='suspended')ctx.resume().then(schedule).catch(()=>{});else schedule();
+ }
+ root.addEventListener('pointerdown',startLogoSound,{once:true,capture:true});
+ root.addEventListener('keydown',startLogoSound,{once:true,capture:true});
 })();
 </script>
 
