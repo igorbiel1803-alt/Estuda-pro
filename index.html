@@ -497,21 +497,17 @@ body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
 #view-home .flame-cycle-fill{background:linear-gradient(90deg,#f28a24,#ffb347)}
 #view-home .streak-journey{border-color:#ffd3a6;background:linear-gradient(135deg,#fff7ed,#fff)}
 #view-home .streak-day.earned{border-color:#f6b36d;background:#fff3e3}
-#teacher.walking{animation:estudaTeacherWalk 1.8s cubic-bezier(.2,.7,.25,1) forwards}
 #teacher.walking .foguinho-helper{animation:estudaWalkBob .28s ease-in-out infinite alternate}
 #teacher.pointing .foguinho-helper{position:relative}
 #teacher.pointing .foguinho-helper:after{content:"";position:absolute;left:-7px;top:47%;width:62px;height:13px;background:#f28a24;clip-path:polygon(0 37%,70% 37%,70% 0,100% 50%,70% 100%,70% 63%,0 63%);transform:rotate(-135deg);transform-origin:85% 50%;filter:drop-shadow(0 2px 1px #9b4b0a55);animation:estudaPoint 0.45s ease-out both}
 #teacher.pointing .speech{border-color:#f28a24;box-shadow:0 8px 26px #f28a2430}
 @keyframes estudaWalkBob{from{translate:0 0}to{translate:0 -5px}}
 @keyframes estudaPoint{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
-@keyframes estudaTeacherWalk{to{transform:translate(calc(653px - 100vw),calc(328px - 100vh))}}
 @media(max-width:760px){
  #view-home .progress-layout>.panel:nth-child(2){padding:17px 14px}
- #teacher.walking{animation-name:estudaTeacherWalkMobile}
- @keyframes estudaTeacherWalkMobile{to{transform:translate(calc(287px - 100vw),calc(163px - 100vh))}}
 }
 @media(prefers-reduced-motion:reduce){
- #teacher.walking,#teacher.walking .foguinho-helper,#teacher.pointing .foguinho-helper:after{animation:none!important}
+ #teacher.walking .foguinho-helper,#teacher.pointing .foguinho-helper:after{animation:none!important}
 }
 </style>
 <style>
@@ -1537,7 +1533,7 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  let timers=[],runId=0;
  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
  const wait=(fn,ms)=>timers.push(setTimeout(fn,ms));
- const reset=()=>{const x=document.getElementById('teacher');x?.classList.remove('walking','pointing');if(x){x.style.transition='';x.style.transform='';}document.querySelectorAll('#sidebar .nav button.guide-highlight').forEach(b=>b.classList.remove('guide-highlight'));send('idle',0)};
+ const reset=()=>{const x=document.getElementById('teacher');x?.classList.remove('walking','pointing');if(x){x.style.transition='';x.style.transform='';}document.querySelectorAll('#sidebar .nav button.guide-highlight,#menuBtn.guide-highlight').forEach(b=>b.classList.remove('guide-highlight'));send('idle',0)};
  const run=()=>{
   const id=++runId,home=document.getElementById('view-home'),mascot=document.getElementById('teacher'),speech=document.getElementById('teacherSpeech');
   if(!document.body.classList.contains('authenticated')||!home?.classList.contains('active')||!mascot||mascot.classList.contains('hidden')||mascot.dataset.homeGuideDone==='1')return;
