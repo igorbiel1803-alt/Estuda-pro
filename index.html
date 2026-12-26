@@ -130,9 +130,9 @@ html,body{min-height:100%;overflow-x:hidden}
 /* Reproducao da animacao do arquivo de referencia, isolada na tela de login. */
 #login.login{display:flex!important;flex-wrap:wrap;min-height:100vh;background:#fff;overflow:hidden;color:#17171c}
 #login .login-art{position:relative;isolation:isolate;overflow:hidden;flex:1 1 320px;min-width:0;min-height:100vh;padding:48px 32px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#fff;border:0}
-#login .login-art:before{content:"";display:block;position:absolute;inset:0;z-index:0;background:#000;transform:scaleX(0);transform-origin:left center;animation:login-puxa 2.2s linear forwards}
+#login .login-art:before{content:"";display:block;position:absolute;inset:0;z-index:0;background:#000;transform:translateX(-100%);animation:login-puxa 2.2s linear forwards}
 #login .login-art>*{position:relative;z-index:1}
-@keyframes login-puxa{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes login-puxa{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 #login .login-art h1{position:relative;z-index:1;text-align:center;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 20px;color:#fff;letter-spacing:-1.5px}
 #login .pro{position:relative;display:inline-block;white-space:nowrap}
 #login .p{position:relative;display:inline-block;color:#ffc928;transform-origin:50% 60%;animation:login-corre 5s linear 1 both}
@@ -144,8 +144,8 @@ html,body{min-height:100%;overflow-x:hidden}
 @keyframes login-luz{0%,66%{opacity:0}70%,75%{opacity:1}78%{opacity:.3}81%,100%{opacity:1}}
 @keyframes login-corre{0%{transform:translate(100vw,0) rotate(-15deg)}7%{transform:translate(220px,-12px) rotate(-18deg)}13%{transform:translate(180px,0) rotate(-8deg)}19%{transform:translate(140px,-12px) rotate(-18deg)}25%{transform:translate(105px,0) rotate(-8deg)}30%{transform:translate(75px,0) scale(1.2,.8)}40%{transform:translate(35px,-85px) scale(1.3) rotate(-180deg)}49%{transform:translate(0,0) rotate(-360deg)}53%{transform:translate(0,6px) scale(1.3,.7) rotate(-360deg)}57%{transform:translate(0,-6px) scale(.9,1.1) rotate(-360deg)}61%,64%{transform:translate(0,0) rotate(-360deg)}71%{transform:translate(0,-28px) rotate(-360deg)}78%,100%{transform:translate(0,0) rotate(-360deg);opacity:1}}
 @keyframes login-risco{0%,50%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
-#login .corrida{position:absolute;top:calc(50% + 40px);left:0;width:70px;height:80px;z-index:2;animation:login-passa 2.2s linear forwards;will-change:left,transform}
-@keyframes login-passa{from{left:0}to{left:calc(100% - 70px)}}
+#login .corrida{position:absolute;top:calc(50% + 40px);left:0;width:70px;height:80px;z-index:2;animation:login-passa 2.2s linear forwards;will-change:left,transform;display:block;visibility:visible;pointer-events:none}
+@keyframes login-passa{from{left:0}to{left:100%}}
 #login .pula{animation:login-trote .35s ease-in-out infinite alternate}
 @keyframes login-trote{to{transform:translateY(-4px)}}
 #login .pa{transform-box:fill-box;transform-origin:50% 0;animation:login-passo .35s linear infinite alternate}
