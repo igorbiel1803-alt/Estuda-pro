@@ -1491,11 +1491,12 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  const pass=document.getElementById('studentPassword');
  if(show&&pass&&!show.dataset.bound){show.dataset.bound='1';show.addEventListener('click',()=>{const visible=pass.type==='password';pass.type=visible?'text':'password';show.textContent=visible?'Ocultar senha':'Mostrar senha';});}
  if(form&&!form.dataset.animationBound){form.dataset.animationBound='1';window.setTimeout(()=>{if(form.isConnected)form.classList.add('v');},2300);}
- // O primeiro gesto do usuário libera o áudio e reinicia a animação original do P.
+ // O primeiro toque/clique libera o áudio e reinicia a animação original do P.
  const p=root.querySelector('.pro .p'),light=root.querySelector('.pro .luz');
+ let logoSoundStarted=false;
  function startLogoSound(){
-  if(root.dataset.logoSoundStarted==='1')return;
-  root.dataset.logoSoundStarted='1';
+  if(logoSoundStarted)return;
+  logoSoundStarted=true;
   if(p&&light){
    p.style.animation='none';light.style.animation='none';
    void p.offsetWidth;
@@ -1506,26 +1507,31 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
   let ctx;
   try{ctx=window.estudaLogoAudioContext||(window.estudaLogoAudioContext=new AudioCtx());}catch(_){return;}
   const schedule=()=>{
-   if(ctx.state!=='running')return;
-   const start=ctx.currentTime;
-   function thump(at){
+   const start=ctx.currentTime+.08;
+   function impact(at){
     const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type='sine';osc.frequency.setValueAtTime(105,at);osc.frequency.exponentialRampToValueAtTime(48,at+.16);
-    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.34,at+.012);gain.gain.exponentialRampToValueAtTime(.0001,at+.19);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.21);
+    osc.type='triangle';osc.frequency.setValueAtTime(145,at);osc.frequency.exponentialRampToValueAtTime(52,at+.20);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.8,at+.012);gain.gain.exponentialRampToValueAtTime(.0001,at+.24);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.26);
    }
-   thump(start+2.65);thump(start+2.88);thump(start+3.11);
-   [[784,3.5],[1174.66,3.58],[1567.98,3.68]].forEach(([hz,delay])=>{
+   impact(start+.12);impact(start+.58);impact(start+1.04);
+   [[659.25,1.62],[987.77,1.72],[1318.51,1.84]].forEach(([hz,delay])=>{
     const at=start+delay,osc=ctx.createOscillator(),gain=ctx.createGain();
     osc.type='sine';osc.frequency.setValueAtTime(hz,at);
-    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.13,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+.62);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.65);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.28,at+.025);gain.gain.exponentialRampToValueAtTime(.0001,at+.75);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.78);
    });
   };
-  if(ctx.state==='suspended')ctx.resume().then(schedule).catch(()=>{});else schedule();
+  try{
+   const resumed=ctx.state==='suspended'?ctx.resume():Promise.resolve();
+   resumed.then(()=>{if(ctx.state==='running')schedule();}).catch(()=>{});
+  }catch(_){}
  }
- root.addEventListener('pointerdown',startLogoSound,{once:true,capture:true});
- root.addEventListener('keydown',startLogoSound,{once:true,capture:true});
+ // Captura qualquer primeiro gesto na tela de login, inclusive em celulares.
+ document.addEventListener('pointerdown',e=>{if(root.contains(e.target))startLogoSound();},{capture:true});
+ document.addEventListener('touchstart',e=>{if(root.contains(e.target))startLogoSound();},{capture:true,passive:true});
+ document.addEventListener('click',e=>{if(root.contains(e.target))startLogoSound();},{capture:true});
+ document.addEventListener('keydown',e=>{if(root.contains(e.target))startLogoSound();},{capture:true});
 })();
 </script>
 
