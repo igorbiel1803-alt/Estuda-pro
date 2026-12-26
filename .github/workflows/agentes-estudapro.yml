@@ -1,0 +1,152 @@
+name: Agentes EstudaPro
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Descreva a alteração que deseja no EstudaPro"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentes-estudapro
+  cancel-in-progress: false
+
+jobs:
+  codex:
+    name: Diretor, Analista, Programador, Testador e Revisor
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Executar equipe de agentes com Codex
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          sandbox: workspace-write
+          safety-strategy: drop-sudo
+          output-file: codex-result.md
+          prompt: |
+            Você é a equipe de engenharia do EstudaPro. Execute as cinco funções em sequência:
+            1. DIRETOR: transforme o pedido em escopo e critérios de aceite. Não amplie o pedido.
+            2. ANALISTA: inspecione o código atual e identifique arquivos, dependências e riscos antes de editar.
+            3. PROGRAMADOR: implemente somente o escopo autorizado. Preserve o restante do projeto.
+            4. TESTADOR: execute verificações adequadas, incluindo sintaxe dos scripts HTML e testes disponíveis. Não invente testes.
+            5. REVISOR: examine o diff completo contra o pedido; reverta qualquer mudança fora do escopo e procure regressões e segredos.
+            
+            REGRAS OBRIGATÓRIAS:
+            - Não publique, não faça merge e não tente alterar a branch main.
+            - Não leia, imprima, copie, procure ou exponha valores de segredos, tokens ou chaves.
+            - Nunca inclua credenciais em arquivos, logs, comentários ou resultados.
+            - Não altere autenticação, Supabase, permissões, migrações, dados de alunos ou regras pedagógicas, a menos que o pedido solicite explicitamente essa área.
+            - Não altere arquivos de workflow do GitHub Actions nem esta automação.
+            - Não substitua arquivos inteiros por versões antigas.
+            - Se o pedido for ambíguo, arriscado ou exigir informação ausente, não faça a alteração; explique o bloqueio.
+            - Faça as alterações no diretório de trabalho. Não crie commits.
+            - Ao terminar, deixe um resumo claro do que foi alterado, testes executados e limitações em codex-result.md.
+            
+            PEDIDO DO RESPONSÁVEL:
+            ${{ inputs.task }}
+
+      - name: Preparar patch para revisão
+        shell: bash
+        run: |
+          git add -N .
+          git diff --check
+          git diff --binary HEAD > "$RUNNER_TEMP/estudapro.patch"
+          if [ ! -s "$RUNNER_TEMP/estudapro.patch" ]; then
+            echo "O agente não produziu alterações. Consulte o resultado da execução."
+            exit 1
+          fi
+
+      - name: Enviar patch e relatório
+        uses: actions/upload-artifact@v4
+        with:
+          name: estudapro-agent-output
+          path: |
+            ${{ runner.temp }}/estudapro.patch
+            codex-result.md
+          if-no-files-found: error
+          retention-days: 3
+
+  review-and-pr:
+    name: Testar patch e abrir Pull Request
+    needs: codex
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Baixar código limpo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Baixar resultado do agente
+        uses: actions/download-artifact@v4
+        with:
+          name: estudapro-agent-output
+          path: agent-output
+
+      - name: Aplicar e testar patch
+        shell: bash
+        run: |
+          git apply --check agent-output/estudapro.patch
+          git apply agent-output/estudapro.patch
+          git diff --check
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          for (const [i, match] of scripts.entries()) {
+            try { new Function(match[1]); }
+            catch (error) { throw new Error('Erro de sintaxe no script ' + (i + 1) + ': ' + error.message); }
+          }
+          if (!scripts.length) throw new Error('Nenhum script inline encontrado no index.html.');
+          const changed = require('node:child_process').execFileSync('git', ['diff', '--name-only'], {encoding:'utf8'}).trim().split('\\n').filter(Boolean);
+          if (changed.some(path => /(^|\\/)(\\.env|.*secret.*|.*credential.*)$/i.test(path))) {
+            throw new Error('O patch contém arquivo com nome potencialmente sensível.');
+          }
+          console.log('Teste básico aprovado: ' + scripts.length + ' script(s) analisados. Arquivos alterados: ' + changed.join(', '));
+          NODE
+          if grep -R -n -E 'sk-[A-Za-z0-9_-]{20,}|OPENAI_API_KEY[[:space:]]*=[[:space:]]*[^$]' --exclude-dir=.git .; then
+            echo "Possível credencial encontrada no código. Pull Request bloqueado."
+            exit 1
+          fi
+
+      - name: Abrir Pull Request para aprovação humana
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: codex/estudapro-${{ github.run_id }}
+          delete-branch: true
+          commit-message: "Propor alteração assistida por agentes no EstudaPro"
+          title: "EstudaPro: proposta gerada pelos agentes"
+          body: |
+            Esta proposta foi preparada pelo fluxo de agentes do EstudaPro.
+            
+            - Diretor: escopo e critérios.
+            - Analista: inspeção do código.
+            - Programador: implementação restrita.
+            - Testador: verificações automatizadas.
+            - Revisor: conferência do diff.
+            
+            **Pedido original:** ${{ inputs.task }}
+            
+            O patch passou pelos testes básicos do workflow. Revise o diff e o relatório antes de integrar. Esta automação não faz merge nem publica o site.
+          add-paths: |
+            .
