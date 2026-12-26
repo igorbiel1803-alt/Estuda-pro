@@ -433,15 +433,15 @@ html,body{min-height:100%;overflow-x:hidden}
 /* Abertura e encerramento cinematográficos do EstudaPro */
 .estuda-transition{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#173e68 0%,#0b1c31 58%,#071321 100%);color:#fff;isolation:isolate}
 .estuda-transition:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 0 48%,#ffffff08 50%,transparent 52%);transform:translateX(-100%);animation:estuda-light 1.8s ease-out forwards}
-.estuda-transition .et-wall{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#071321,#102c49);box-shadow:18px 0 55px #0008;transform-origin:left center;animation:estuda-wall 1.45s cubic-bezier(.7,0,.25,1) .25s forwards}
+.estuda-transition .et-wall{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#071321,#102c49);box-shadow:18px 0 55px #0008;transform-origin:left center;animation:estuda-wall 4.3s cubic-bezier(.7,0,.25,1) .25s forwards}
 .estuda-transition .et-content{position:relative;z-index:2;text-align:center;padding:24px;opacity:0;transform:translateY(12px);animation:estuda-brand-in .7s ease-out .65s forwards}
 .estuda-transition .et-brand{font-size:clamp(36px,8vw,68px);font-weight:900;letter-spacing:-3px}
 .estuda-transition .et-brand span{color:#e84b55}
 .estuda-transition .et-line{margin-top:9px;color:#c5d6e9;font-size:clamp(12px,2vw,16px);letter-spacing:2px;text-transform:uppercase}
-.estuda-transition .et-boy{position:absolute;z-index:3;left:0;bottom:12%;width:70px;height:80px;animation:estuda-boy-pull 1.7s cubic-bezier(.55,.05,.25,1) forwards}
-.estuda-transition.out{animation:estuda-fade-out .65s ease-in forwards}
-.estuda-transition.out .et-wall{transform-origin:right center;animation:estuda-close .7s cubic-bezier(.7,0,.25,1) forwards}
-.estuda-transition.out .et-content{animation:estuda-brand-out .35s ease-in forwards}
+.estuda-transition .et-boy{position:absolute;z-index:3;left:0;bottom:12%;width:70px;height:80px;animation:estuda-boy-pull 4.3s cubic-bezier(.55,.05,.25,1) forwards}
+.estuda-transition.out{animation:estuda-fade-out .7s ease-in 4.3s forwards}
+.estuda-transition.out .et-wall{transform-origin:right center;animation:estuda-close .7s cubic-bezier(.7,0,.25,1) 4.3s forwards}
+.estuda-transition.out .et-content{animation:estuda-brand-out .35s ease-in 4.3s forwards}
 @keyframes estuda-wall{to{transform:scaleX(0)}}
 @keyframes estuda-close{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes estuda-boy-pull{0%{left:0;transform:translateX(0)}75%{left:calc(100% - 70px);transform:translateX(0)}100%{left:calc(100% - 70px);transform:translateX(90px);opacity:0}}
@@ -1353,12 +1353,12 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
   return overlay;
  }
  window.playEstudaProLoginExit=async()=>{
-  const overlay=makeTransition('out');await wait(760);overlay.remove();
+  const overlay=makeTransition('out');await wait(5000);overlay.remove();
  };
  function intro(){
   if(document.body.classList.contains('authenticated'))return;
   const overlay=makeTransition('in');
-  wait(2050).then(()=>{overlay.classList.add('out');return wait(700)}).then(()=>overlay.remove());
+  wait(4300).then(()=>{overlay.classList.add('out');return wait(700)}).then(()=>overlay.remove());
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intro,{once:true});else intro();
 })();
