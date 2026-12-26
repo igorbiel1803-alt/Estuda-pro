@@ -545,6 +545,32 @@ body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
 #sidebar .side-bottom .email-toggle{background:linear-gradient(110deg,#f6e2a8,#c79b43)!important;color:#2b200c!important}
 @media(max-width:760px){#sidebar{background:linear-gradient(180deg,#211a0c 0%,#3a2a0d 48%,#17130a 100%)!important}}
 
+
+/* Correção final: menino e cortina usam o mesmo ciclo de 2,3 s. */
+#login .login-art:before{
+ animation-name:estuda-wall-pull!important;
+ animation-duration:2.3s!important;
+ animation-delay:0s!important;
+ animation-timing-function:linear!important;
+ animation-fill-mode:forwards!important;
+}
+#login .login-art>.corrida{
+ animation-name:estuda-mao-na-parede,estuda-menino-some!important;
+ animation-duration:2.3s,1ms!important;
+ animation-delay:0s,2.3s!important;
+ animation-timing-function:linear,linear!important;
+ animation-fill-mode:forwards,forwards!important;
+}
+@media(max-width:760px){
+ #login .login-art .corrida{
+  animation-name:estuda-mao-na-parede,estuda-menino-some!important;
+  animation-duration:2.3s,1ms!important;
+  animation-delay:0s,2.3s!important;
+  animation-timing-function:linear,linear!important;
+  animation-fill-mode:forwards,forwards!important;
+ }
+}
+
 </style>
 
 </head>
