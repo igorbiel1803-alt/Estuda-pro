@@ -510,85 +510,7 @@ body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
  #teacher.walking .foguinho-helper,#teacher.pointing .foguinho-helper:after{animation:none!important}
 }
 </style>
-<style>
-/* Abertura e encerramento cinematográficos do EstudaPro */
-.estuda-transition{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#173e68 0%,#0b1c31 58%,#071321 100%);color:#fff;isolation:isolate}
-.estuda-transition:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 0 48%,#ffffff08 50%,transparent 52%);transform:translateX(-100%);animation:estuda-light 1.8s ease-out forwards}
-.estuda-transition .et-wall{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#071321,#102c49);box-shadow:18px 0 55px #0008;transform-origin:left center;animation:estuda-wall 2.2s cubic-bezier(.7,0,.25,1) .12s forwards}
-.estuda-transition .et-content{position:relative;z-index:2;text-align:center;padding:24px;opacity:0;transform:translateY(12px);animation:estuda-brand-in .7s ease-out .65s forwards}
-.estuda-transition .et-brand{font-size:clamp(36px,8vw,68px);font-weight:900;letter-spacing:-3px}
-.estuda-transition .et-brand span{color:#f28a24}
-.estuda-transition .et-line{margin-top:9px;color:#c5d6e9;font-size:clamp(12px,2vw,16px);letter-spacing:2px;text-transform:uppercase}
-.estuda-transition .et-boy{position:absolute;z-index:3;left:0;bottom:12%;width:70px;height:80px;animation:estuda-boy-pull 2.2s cubic-bezier(.55,.05,.25,1) forwards}
-.estuda-transition.out{animation:estuda-fade-out .25s ease-in forwards}
-.estuda-transition.out .et-wall{transform-origin:right center;animation:estuda-close .25s cubic-bezier(.7,0,.25,1) forwards}
-.estuda-transition.out .et-content{animation:estuda-brand-out .2s ease-in forwards}
-@keyframes estuda-wall{to{transform:scaleX(0)}}
-@keyframes estuda-close{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes estuda-boy-pull{0%{left:0;transform:translateX(0)}75%{left:calc(100% - 70px);transform:translateX(0)}100%{left:calc(100% - 70px);transform:translateX(90px);opacity:0}}
-@keyframes estuda-brand-in{to{opacity:1;transform:translateY(0)}}
-@keyframes estuda-brand-out{to{opacity:0;transform:translateY(-8px)}}
-@keyframes estuda-light{to{transform:translateX(100%)}}
-@keyframes estuda-fade-out{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.estuda-transition,.estuda-transition:before,.estuda-transition .et-wall,.estuda-transition .et-content,.estuda-transition .et-boy{animation-duration:.01ms!important;animation-delay:0ms!important}}
 
-/* Identidade visual geral: branco, azul e laranja em toda a área logada. */
-#app .shell{
- background:
-  radial-gradient(ellipse at 92% 8%,#f28a2418 0,transparent 30%),
-  radial-gradient(ellipse at 15% 92%,#2478d414 0,transparent 34%),
-  #fff!important;
-}
-#app .sidebar{
- background:linear-gradient(180deg,#1457a6 0%,#103f79 100%)!important;
- border-right:0!important;
- color:#fff!important;
- box-shadow:8px 0 28px #123b6812;
-}
-#app .sidebar .logo{color:#fff!important}
-#app .sidebar .logo span{color:#ffad45!important}
-#app .sidebar .nav-group-label{color:#c4dcf7!important}
-#app .sidebar .nav button{color:#eaf3ff!important}
-#app .sidebar .nav button:hover,
-#app .sidebar .nav button.active{
- background:#fff!important;
- color:#1457a6!important;
- box-shadow:inset 4px 0 0 #f28a24;
-}
-#app .sidebar .side-bottom{
- background:#ffffff18!important;
- border:1px solid #ffffff25!important;
- color:#eaf3ff!important;
-}
-#app .sidebar .side-bottom b{color:#fff!important}
-#app .sidebar .side-bottom .email-toggle{color:#ffd09a!important}
-#app .main{background:transparent!important}
-#app .topbar{background:#ffffffed!important;border-bottom:3px solid #f28a24!important}
-#app .content{background:transparent!important}
-#app .welcome{
- background:linear-gradient(112deg,#eaf3ff 0%,#fff 66%,#fff2e4 100%)!important;
- border:1px solid #d8e7f8!important;
- box-shadow:0 10px 30px #1457a60b;
-}
-#app .welcome:after{
- content:"";display:block;align-self:stretch;width:7px;min-height:65px;
- background:linear-gradient(180deg,#1457a6 0 58%,#f28a24 58% 100%);
- border-radius:8px;order:3;
-}
-#app .panel,#app .overview-card,#app .task{
- background:#fff!important;border-color:#dce7f3!important;
-}
-#app .section-head h2{color:#1457a6!important}
-#app .primary{background:linear-gradient(105deg,#1457a6,#2478d4)!important}
-#app .primary:hover{background:linear-gradient(105deg,#104887,#1d67b7)!important}
-#app .progress-fill{background:linear-gradient(90deg,#2478d4 0 72%,#f28a24 100%)!important}
-#app .nav .subject-nav{border-left:2px solid #ffffff30;margin-left:5px}
-@media(max-width:760px){
- #app .sidebar{box-shadow:15px 0 35px #102d4c38}
- #app .welcome:after{width:5px;min-height:48px}
-}
-
-</style>
 </head>
 <body>
 <div id="login" class="login">
@@ -1232,6 +1154,22 @@ function foguinhoTalk(message,kind='help'){
  window.foguinhoSpeechTimer=setTimeout(()=>mascot.classList.remove('helping'),2400);
 }
 
+function playEstudaClickSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  const ctx=window.estudaAudioContext||(window.estudaAudioContext=new AudioCtx());
+  if(ctx.state==='suspended')ctx.resume();
+  const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(740,now);osc.frequency.exponentialRampToValueAtTime(520,now+.045);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.075);
+ }catch(err){console.debug('Som de clique indisponível:',err)}
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('.nav button[data-view],.nav button[data-subject],#menuBtn,[data-subject],[data-task]');
+ if(target)playEstudaClickSound();
+},true);
+
 function playEstudaCorrectSound(){
  try{
   const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
@@ -1498,32 +1436,7 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
 </script>
 
 
-<script>
-(()=> {
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?80:ms));
- function makeTransition(kind){
-  const overlay=document.createElement('div');overlay.className='estuda-transition'+(kind==='out'?' out':'');overlay.setAttribute('aria-hidden','true');
-  const wall=document.createElement('div');wall.className='et-wall';overlay.appendChild(wall);
-  const content=document.createElement('div');content.className='et-content';
-  content.innerHTML='<div class="et-brand">Estuda<span>Pro</span></div><div class="et-line">'+(kind==='out'?'Até a próxima jornada':'Aprender todos os dias')+'</div>';
-  overlay.appendChild(content);
-  const source=document.querySelector('#login .corrida');
-  if(source&&kind==='in'){const boy=source.cloneNode(true);boy.classList.add('et-boy');boy.removeAttribute('style');overlay.appendChild(boy);}
-  document.body.appendChild(overlay);
-  return overlay;
- }
- window.playEstudaProLoginExit=async()=>{
-  const overlay=makeTransition('out');await wait(2500);overlay.remove();
- };
- function intro(){
-  if(document.body.classList.contains('authenticated'))return;
-  const overlay=makeTransition('in');
-  wait(2300).then(()=>{overlay.classList.add('out');return wait(260)}).then(()=>overlay.remove());
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intro,{once:true});else intro();
-})();
-</script>
+
 
 
 <script>
