@@ -849,7 +849,15 @@ function shiftKey(k,delta){const d=dateFromKey(k);d.setUTCDate(d.getUTCDate()+de
 const SUPABASE_URL='https://ylrsammepgzyopdmlspu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iyZolJm0sTqz2j_Xu_Yq9w_Gl1PFk4i';
 let supabase=null, supabaseLoadPromise=null;
-function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){try{localStorage.removeItem('sb-ylrsammepgzyopdmlspu-auth-token')}catch(e){}supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});return supabase;}return null;}
+const AUTH_STORAGE_KEY='sb-ylrsammepgzyopdmlspu-auth-token',REMEMBER_LOGIN_KEY='estudapro_remember_login';
+function rememberLoginEnabled(){try{return localStorage.getItem(REMEMBER_LOGIN_KEY)==='yes'}catch(e){return false}}
+const authStorage={
+ getItem:async key=>{try{return (rememberLoginEnabled()?localStorage:sessionStorage).getItem(key)}catch(e){return null}},
+ setItem:async(key,value)=>{try{(rememberLoginEnabled()?localStorage:sessionStorage).setItem(key,value)}catch(e){console.warn('Não foi possível salvar a sessão:',e)}},
+ removeItem:async key=>{try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
+};
+function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:authStorage,storageKey:AUTH_STORAGE_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});return supabase;}return null;}
+async function askSaveLogin(){if(rememberLoginEnabled())return;const save=window.confirm('Salvar login neste aparelho?\n\nSe você escolher Salvar, na próxima visita poderá entrar automaticamente. Use isso somente em um aparelho pessoal e protegido.');if(!save)return;try{const token=await authStorage.getItem(AUTH_STORAGE_KEY);if(token){localStorage.setItem(REMEMBER_LOGIN_KEY,'yes');localStorage.setItem(AUTH_STORAGE_KEY,token);sessionStorage.removeItem(AUTH_STORAGE_KEY);showLoginNotice('Login salvo neste aparelho. Na próxima visita, você entrará automaticamente.');}}catch(e){showLoginNotice('Não foi possível salvar o login neste aparelho.');}}
 async function requireSupabase(){
  if(initSupabaseClient())return supabase;
  if(!supabaseLoadPromise){
@@ -956,6 +964,7 @@ async function authenticateUsername(e){
   if(setError)throw setError;
   if(!sessionData?.user)throw new Error('A sessão foi criada, mas o usuário não foi carregado. Entre novamente.');
   await ensureProfile(sessionData.user,registering?name:'',year);
+  if(!registering&&!teacherRegistration&&!guardianRegistration)await askSaveLogin();
  }catch(err){
   showLoginNotice(err?.message||'Não foi possível concluir o acesso. Confira os dados.');
  }finally{
@@ -966,7 +975,7 @@ async function authenticateUsername(e){
   else submit.textContent='Entrar no EstudaPro';
  }
 }
-async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;await window.playEstudaProLoginExit?.();authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
+async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;try{localStorage.removeItem(REMEMBER_LOGIN_KEY);localStorage.removeItem(AUTH_STORAGE_KEY);sessionStorage.removeItem(AUTH_STORAGE_KEY)}catch(e){}await window.playEstudaProLoginExit?.();authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
 async function initializeAuth(){
  authUser=null;accountKey='';state=null;currentAccountType='student';
  document.body.classList.remove('authenticated');$('#app').classList.add('hidden');$('#login').classList.remove('hidden');
@@ -994,13 +1003,14 @@ async function initializeAuth(){
    return;
   }else if(flowError)showLoginNotice('O link de confirmação expirou ou já foi utilizado. Solicite um novo convite.');
  }
- const {error}=await supabase.auth.signOut({scope:'local'});
- if(error)console.warn('Não foi possível limpar a sessão local:',error.message);
  authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
  supabase.auth.onAuthStateChange((event,session)=>{
   if(event==='SIGNED_OUT'){authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
   else if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);}
  });
+ const {data:existingSession,error:sessionError}=await supabase.auth.getSession();
+ if(sessionError)throw new Error('Não foi possível verificar o login salvo: '+sessionError.message);
+ if(existingSession?.session?.user){try{await ensureProfile(existingSession.session.user,'','1º ano')}catch(err){showLoginNotice('Não foi possível abrir a sessão salva: '+(err.message||'Entre novamente.'));await supabase.auth.signOut({scope:'local'});}}
 }
 function freshState(name,year){const now=new Date();return {name,year,avatar:'🧑‍🎓',firstAccess:brDateTime(now),createdAt:now.toISOString(),doneByDate:{},completedDays:[],flameAwards:[],lastFlameAt:null,streakMilestones:[],streak:0,record:0,history:[],notifications:[{title:'Bem-vindo ao EstudaPro',body:'Seu espaço de aprendizagem está pronto.',at:brDateTime(now),read:false}]}}
 // Regra diária: 1º–3º ano = 1 tarefa; 4º–6º = 2; 7º–9º = 3.
