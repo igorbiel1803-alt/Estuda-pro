@@ -65,7 +65,7 @@ jobs:
         run: |
           git add -N .
           git diff --check
-          git diff --binary HEAD > "$RUNNER_TEMP/estudapro.patch"
+          git diff --binary HEAD -- . ':(exclude)codex-result.md' > "$RUNNER_TEMP/estudapro.patch"
           if [ ! -s "$RUNNER_TEMP/estudapro.patch" ]; then
             echo "O agente não produziu alterações. Consulte o resultado da execução."
             exit 1
@@ -111,14 +111,14 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           for (const [i, match] of scripts.entries()) {
             try { new Function(match[1]); }
             catch (error) { throw new Error('Erro de sintaxe no script ' + (i + 1) + ': ' + error.message); }
           }
           if (!scripts.length) throw new Error('Nenhum script inline encontrado no index.html.');
-          const changed = require('node:child_process').execFileSync('git', ['diff', '--name-only'], {encoding:'utf8'}).trim().split('\\n').filter(Boolean);
-          if (changed.some(path => /(^|\\/)(\\.env|.*secret.*|.*credential.*)$/i.test(path))) {
+          const changed = require('node:child_process').execFileSync('git', ['diff', '--name-only'], {encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          if (changed.some(path => /(^|\/)(\.env|.*secret.*|.*credential.*)$/i.test(path))) {
             throw new Error('O patch contém arquivo com nome potencialmente sensível.');
           }
           console.log('Teste básico aprovado: ' + scripts.length + ' script(s) analisados. Arquivos alterados: ' + changed.join(', '));
@@ -127,6 +127,8 @@ jobs:
             echo "Possível credencial encontrada no código. Pull Request bloqueado."
             exit 1
           fi
+
+          rm -rf agent-output
 
       - name: Abrir Pull Request para aprovação humana
         uses: peter-evans/create-pull-request@v7
