@@ -530,7 +530,22 @@ body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
 .subject-start-panel .primary{background:#b4862e;color:#17120a;box-shadow:none}
 .subject-start-panel.gold .primary{background:#171717;color:#f7e6b5}
 @media(max-width:760px){.subject-directory{grid-template-columns:1fr}.subject-directory-card{min-height:108px;flex-direction:row;align-items:center}.subject-start-panel{padding:20px}}
- .saved-account-picker{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f7faff}.saved-account-picker p{margin:0 0 10px}.saved-account-picker .primary{width:100%;font-size:16px}.saved-account-picker .email-toggle{display:block;margin:10px auto 0}</style>
+ .saved-account-picker{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f7faff}.saved-account-picker p{margin:0 0 10px}.saved-account-picker .primary{width:100%;font-size:16px}.saved-account-picker .email-toggle{display:block;margin:10px auto 0}
+/* Menu de disciplinas em dourado; matérias acessadas somente pelo menu lateral. */
+#sidebar{background:linear-gradient(180deg,#211a0c 0%,#3a2a0d 48%,#17130a 100%)!important;border-right:1px solid #9d762b!important}
+#sidebar .logo{color:#f5d88d!important}
+#sidebar .logo span{color:#fff0c2!important}
+#sidebar .nav-group-label{color:#d7b96e!important}
+#sidebar .nav button{color:#f0dfb3!important;border:1px solid transparent}
+#sidebar .nav button .ico{color:#d9b65f!important}
+#sidebar .nav button.active,#sidebar .nav button:hover{background:linear-gradient(110deg,#f6e2a8,#c79b43)!important;color:#2b200c!important;border-color:#f5d88d!important;box-shadow:inset 4px 0 #fff1c2,0 5px 16px #0003!important}
+#sidebar .nav button.active .ico,#sidebar .nav button:hover .ico{color:#35250b!important}
+#sidebar .side-bottom{background:#ffffff12!important;border:1px solid #b58a394d!important;color:#e9d8ad!important}
+#sidebar .side-bottom b{color:#fff0c2!important}
+#sidebar .side-bottom .email-toggle{background:linear-gradient(110deg,#f6e2a8,#c79b43)!important;color:#2b200c!important}
+@media(max-width:760px){#sidebar{background:linear-gradient(180deg,#211a0c 0%,#3a2a0d 48%,#17130a 100%)!important}}
+
+</style>
 
 </head>
 <body>
@@ -1180,7 +1195,8 @@ function openSubject(name,taskId=null){
  const order=['Matemática','Português','Ciências','História','Geografia','Arte','Inglês','Leitura'];
  const directory=document.getElementById('subjectDirectory'),panel=document.getElementById('subjectStartPanel');
  if(!directory||!panel){startSubjectActivity(name,taskId);return;}
- directory.innerHTML=order.map((subject,i)=>'<button type="button" class="subject-directory-card" data-open-subject="'+escapeHTML(subject)+'"><small>MATÉRIA '+String(i+1).padStart(2,'0')+'</small><strong>'+escapeHTML(subject)+'</strong><small>VER CONTEÚDO →</small></button>').join('');
+ directory.innerHTML='';
+ directory.classList.add('hidden');
  panel.classList.add('hidden');
  const selected=order.indexOf(name);
  if(selected>=0){
