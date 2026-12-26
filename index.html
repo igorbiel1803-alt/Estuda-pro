@@ -126,45 +126,139 @@ html,body{min-height:100%;overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){#login .login-art .login-runner{animation:none}}
 
+
+/* Reproducao da animacao do arquivo de referencia, isolada na tela de login. */
+#login.login{display:flex!important;flex-wrap:wrap;min-height:100vh;background:#fff;overflow:hidden;color:#17171c}
+#login .login-art{position:relative;isolation:isolate;overflow:hidden;flex:1 1 320px;min-width:0;min-height:100vh;padding:48px 32px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#fff;border:0}
+#login .login-art:before{content:"";position:absolute;inset:0;z-index:-1;background:#000;transform:translateX(-100%);animation:login-puxa 2.2s linear forwards}
+@keyframes login-puxa{to{transform:none}}
+#login .login-art h1{position:relative;z-index:1;text-align:center;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 20px;color:#fff;letter-spacing:-1.5px}
+#login .pro{position:relative;display:inline-block;white-space:nowrap}
+#login .p{position:relative;display:inline-block;color:#ffc928;transform-origin:50% 60%;animation:login-corre 5s linear 1 both}
+#login .pro:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff6b5e,#ffc928,#27b97c);transform-origin:left;animation:login-risco 5s ease-in-out 1 both}
+#login .luz{position:absolute;left:50%;top:0;animation:login-luz 5s linear 1 both}
+#login .luz b{position:absolute;left:-2px;bottom:2px;width:5px;height:15px;border-radius:3px;background:#ffc928;transform-origin:50% 26px}
+#login .luz b:first-child{transform:rotate(-40deg)}
+#login .luz b:last-child{transform:rotate(40deg)}
+@keyframes login-luz{0%,66%{opacity:0}70%,75%{opacity:1}78%{opacity:.3}81%,100%{opacity:1}}
+@keyframes login-corre{0%{transform:translate(100vw,0) rotate(-15deg)}7%{transform:translate(220px,-12px) rotate(-18deg)}13%{transform:translate(180px,0) rotate(-8deg)}19%{transform:translate(140px,-12px) rotate(-18deg)}25%{transform:translate(105px,0) rotate(-8deg)}30%{transform:translate(75px,0) scale(1.2,.8)}40%{transform:translate(35px,-85px) scale(1.3) rotate(-180deg)}49%{transform:translate(0,0) rotate(-360deg)}53%{transform:translate(0,6px) scale(1.3,.7) rotate(-360deg)}57%{transform:translate(0,-6px) scale(.9,1.1) rotate(-360deg)}61%,64%{transform:translate(0,0) rotate(-360deg)}71%{transform:translate(0,-28px) rotate(-360deg)}78%,100%{transform:translate(0,0) rotate(-360deg);opacity:1}}
+@keyframes login-risco{0%,50%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+#login .corrida{position:absolute;top:calc(50% + 40px);left:0;width:70px;height:80px;animation:login-passa 2.2s linear forwards}
+@keyframes login-passa{to{left:100%}}
+#login .pula{animation:login-trote .35s ease-in-out infinite alternate}
+@keyframes login-trote{to{transform:translateY(-4px)}}
+#login .pa{transform-box:fill-box;transform-origin:50% 0;animation:login-passo .35s linear infinite alternate}
+#login .pa.b{animation-direction:alternate-reverse}
+@keyframes login-passo{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+#login .turma{width:100%;max-width:380px;margin:12px auto 0;opacity:0;animation:login-surge .6s ease-out 2.3s forwards}
+#login .turma svg{display:block;width:100%}
+@keyframes login-surge{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#login .aponta{transform-origin:5px 60px;animation:login-aponta 1.2s ease-in-out infinite alternate}
+@keyframes login-aponta{to{transform:rotate(-14deg)}}
+#login .cabeca{animation:login-ouve 1.4s ease-in-out infinite alternate}
+@keyframes login-ouve{to{transform:translateY(-4px)}}
+#login .giz text{opacity:0;animation:login-escreve .8s forwards 3s}
+#login .giz text+text{animation-delay:4s}
+@keyframes login-escreve{to{opacity:1}}
+#login .login-panel{position:relative;isolation:isolate;overflow:hidden;flex:1 1 320px;min-width:0;min-height:100vh;padding:40px 24px;display:flex;align-items:center;justify-content:center;background:#fff;color:#17171c;border:0}
+#login .login-panel:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:linear-gradient(90deg,#ffc928 0 25%,#2563eb 25% 50%,#e5322d 50% 75%,#8b5cf6 75%);z-index:0}
+#login .tinta{position:absolute;inset:10px 0 0;z-index:0;display:flex;pointer-events:none}
+#login .tinta i{flex:1;height:calc(100% + 40px);margin:0 -1px;border-radius:0 0 50% 50%/0 0 30px 30px;transform:translateY(-101%);animation:login-desce 2.5s ease-in-out forwards 3.9s}
+#login .tinta i:nth-child(1){background:#ffc928}
+#login .tinta i:nth-child(2){background:#2563eb;animation-delay:4.3s}
+#login .tinta i:nth-child(3){background:#e5322d;animation-delay:4.1s}
+#login .tinta i:nth-child(4){background:#8b5cf6;animation-delay:4.5s}
+@keyframes login-desce{to{transform:translateY(0)}}
+#login .login-box{position:relative;z-index:1;width:100%;max-width:360px;padding:32px 26px 18px;display:grid;gap:8px;background:#fff;color:#17171c;border-radius:28px;box-shadow:0 18px 40px #0005;overflow:hidden;animation:login-vira 1.4s ease-in-out 7s both}
+@keyframes login-vira{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(90deg)}50.1%{transform:perspective(900px) rotateY(-90deg)}100%{transform:perspective(900px) rotateY(0)}}
+#login .login-box:before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,#ffc928 0 25%,#2563eb 25% 50%,#e5322d 50% 75%,#8b5cf6 75%)}
+#login .login-box h2{text-align:center;font-size:1.7rem;color:#17171c;margin:6px 0 10px}
+#login .field{position:relative;display:grid;gap:7px;margin:8px 0}
+#login .field label{font-size:.9rem;font-weight:600;color:#17171c}
+#login .field input,#login .field select{width:100%;font:inherit;padding:15px 16px;border:2px solid transparent;border-radius:16px;background:#f1f3fb;color:#17171c;margin:0;outline:none}
+#login .field input:focus,#login .field select:focus{background:#fff;border-color:#2563eb;box-shadow:none}
+#login .campo{position:relative;margin-top:0}
+#login .campo input{padding-right:84px}
+#login .kid{position:absolute;right:10px;top:-45px;width:50px;height:66px;pointer-events:none;opacity:0;animation:login-aparece .7s cubic-bezier(.3,1.6,.5,1) 8.4s forwards}
+#login .kid-password{right:auto;left:10px}
+#login .perna{transform-origin:30px 57px;animation:login-balanca 1.6s ease-in-out infinite alternate}
+#login .perna.b{animation-direction:alternate-reverse}
+@keyframes login-balanca{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes login-aparece{from{opacity:0;transform:translateY(-30px) scale(.4)}to{opacity:1;transform:none}}
+#login .campo.senha input{padding-left:84px;padding-right:16px}
+#login .email-toggle{justify-self:center;width:100%;padding:6px 4px;background:transparent;border:0;color:#2563eb;text-decoration:none;font-size:.85rem;font-weight:600}
+#login .email-toggle:hover{text-decoration:underline}
+#login .login-submit{background:#2563eb;color:#fff;font-size:1.1rem;padding:16px;border-radius:16px;box-shadow:0 5px 0 #1b46a8;margin:6px 0 8px;animation:login-pulo 3s ease-in-out infinite}
+#login .login-submit:hover{box-shadow:0 8px 0 #1b46a8}
+#login .login-submit:active{box-shadow:0 0 0 #1b46a8}
+@keyframes login-pulo{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-6px)}94%{transform:translateY(1px)}}
+#login .login-box.v{background:#0a0a0a;color:#fff}
+#login .login-box.v:before{background:#22c55e}
+#login .login-box.v h2,#login .login-box.v label,#login .login-box.v .email-toggle{color:#22c55e}
+#login .login-box.v input,#login .login-box.v select{background:#1c1c1c;border-color:#2f6b45;color:#fff}
+#login .login-box.v input:focus,#login .login-box.v select:focus{border-color:#22c55e}
+#login .login-box.v .login-submit{background:#22c55e;color:#04170b;box-shadow:0 5px 0 #13813c}
+#login .login-box.v .login-submit:hover{box-shadow:0 8px 0 #13813c}
+#login .login-box.v .login-notice{background:#162b1c;color:#b9f6c9}
+#login .login-notice{margin:8px 0;padding:9px 10px;border-radius:10px;background:#fff4e8;color:#854d0e;font-size:12px}
+#login .login-box button:focus-visible,#login .login-box input:focus-visible,#login .login-box select:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+#login .login-box button:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){
+ #login.login{display:flex!important;flex-direction:column;flex-wrap:nowrap}
+ #login .login-art{flex:0 0 auto;min-height:260px;padding:22px 18px 8px}
+ #login .login-art h1{font-size:38px;margin:0 0 6px}
+ #login .corrida{top:55%;width:58px;height:68px}
+ #login .turma{max-width:300px;margin:0 auto}
+ #login .login-panel{flex:1 0 auto;min-height:calc(100vh - 260px);padding:28px 14px 34px}
+ #login .login-box{max-width:360px;padding:30px 22px 18px}
+ #login .kid{width:42px;height:56px;top:-39px}
+}
+@media(max-height:760px) and (min-width:761px){
+ #login .login-art,#login .login-panel{min-height:760px}
+ #login .login-box{padding-top:26px;padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ #login .corrida,#login .p,#login .pro:after,#login .tinta i,#login .turma,#login .giz text,#login .cabeca,#login .aponta,#login .kid,#login .login-box,#login .login-submit{animation:none!important}
+ #login .turma{opacity:1}
+ #login .giz text{opacity:1}
+}
 </style>
 </head>
 <body>
 <div id="login" class="login">
  <header class="login-art">
-  <div class="brand">Estuda<span>Pro</span></div>
-  <h1>Aprender hoje.<br>Conquistar amanhã.</h1>
-  <p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p>
-  <div class="book-stack" aria-hidden="true">
-   <svg class="login-classroom" viewBox="0 0 340 150" fill="none" stroke-linecap="round" aria-hidden="true">
+  <h1 aria-label="Estuda Pro">Estuda <span class="pro"><span class="p">P<i class="luz"><b></b><b></b><b></b></i></span>ro</span></h1>
+  <svg class="corrida" viewBox="0 0 70 80" aria-hidden="true"><g class="pula" fill="none" stroke-linecap="round" stroke-width="7"><circle cx="46" cy="18" r="11" fill="#f2b98a"/><path d="M35 16q2-14 14-11t8 11q-10 1-14-6z" fill="#8a4b22"/><path d="M42 33l-8 21" stroke="#f59e0b" stroke-width="14"/><path d="M40 36L2 40M42 36l18 8" stroke="#f2b98a"/><path class="pa" d="M34 55l14 8v13" stroke="#3b82f6"/><path class="pa b" d="M34 55l-10 11-15 1" stroke="#3b82f6"/></g></svg>
+  <div class="turma" aria-hidden="true">
+   <svg viewBox="0 0 340 150" fill="none" stroke-linecap="round">
     <rect x="85" y="8" width="170" height="82" rx="6" fill="#14532d" stroke="#a9713f" stroke-width="6"/>
-    <g fill="#fff" font-size="22" text-anchor="middle"><text x="170" y="42">2 + 3 = 5</text><text x="170" y="72">A B C</text></g>
-    <g transform="translate(42 0)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#9ca3af"/><path d="M0 56v30" stroke="#22c55e" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#cbd5e1" stroke-width="7"/><path d="M5 60l22-8 20-10" stroke="#e0a477" stroke-width="6"/></g>
-    <g transform="translate(298 0) scale(-1 1)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#8a4b22"/><path d="M0 56v30" stroke="#ec4899" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#cbd5e1" stroke-width="7"/><path d="M5 60l22-8 20-10" stroke="#e0a477" stroke-width="6"/></g>
-    <g><path d="M83 150q0-28 17-28t17 28z" fill="#f59e0b"/><circle cx="100" cy="112" r="13" fill="#8a4b22"/><path d="M131 150q0-28 17-28t17 28z" fill="#2563eb"/><circle cx="148" cy="112" r="13" fill="#a16207"/><path d="M179 150q0-28 17-28t17 28z" fill="#e5322d"/><circle cx="196" cy="112" r="13" fill="#7c2d12"/><path d="M227 150q0-28 17-28t17 28z" fill="#8b5cf6"/><circle cx="244" cy="112" r="13" fill="#9a6a3a"/></g>
+    <g class="giz" fill="#fff" font-size="22" text-anchor="middle"><text x="170" y="42">2 + 3 = 5</text><text x="170" y="72">A B C</text></g>
+    <g transform="translate(42 0)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#9ca3af"/><path d="M0 56v30" stroke="#22c55e" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#64748b" stroke-width="7"/><g class="aponta"><path d="M5 60l22-8" stroke="#e0a477" stroke-width="6"/><path d="M27 52l20-10" stroke="#ffc928" stroke-width="3"/></g></g>
+    <g transform="translate(298 0) scale(-1 1)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#8a4b22"/><path d="M0 56v30" stroke="#ec4899" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#64748b" stroke-width="7"/><g class="aponta"><path d="M5 60l22-8" stroke="#e0a477" stroke-width="6"/><path d="M27 52l20-10" stroke="#ffc928" stroke-width="3"/></g></g>
+    <g class="cabeca" style="animation-delay:0s"><path d="M83 150q0-28 17-28t17 28z" fill="#f59e0b"/><circle cx="100" cy="112" r="13" fill="#8a4b22"/></g>
+    <g class="cabeca" style="animation-delay:.3s"><path d="M131 150q0-28 17-28t17 28z" fill="#2563eb"/><circle cx="148" cy="112" r="13" fill="#a16207"/></g>
+    <g class="cabeca" style="animation-delay:.6s"><path d="M179 150q0-28 17-28t17 28z" fill="#e5322d"/><circle cx="196" cy="112" r="13" fill="#7c2d12"/></g>
+    <g class="cabeca" style="animation-delay:.9s"><path d="M227 150q0-28 17-28t17 28z" fill="#8b5cf6"/><circle cx="244" cy="112" r="13" fill="#9a6a3a"/></g>
    </svg>
   </div>
  </header>
  <main class="login-panel">
-  <div class="login-box">
-   <div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div>
+  <div class="tinta" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <form id="loginForm" class="login-box login-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
    <h2>Entrar no portal</h2>
-   <p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
    <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
-   <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
-    <div class="field"><label for="studentUsername">Matrícula ou e-mail</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Digite seu usuário" required></div>
-    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
-    <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Digite sua senha" required></div>
-    <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
-    <button class="primary" id="usernameSubmit" type="submit">Entrar</button>
-    <button type="button" class="email-toggle" id="forgotPasswordBtn" style="display:block;width:100%;margin-top:4px">Esqueci a senha do responsável</button>
-    <button type="button" class="email-toggle" id="createAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de aluno</button>
-    <button type="button" class="email-toggle" id="guardianAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de responsável</button>
-    <button type="button" class="email-toggle" id="teacherAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de professor</button>
-    <p class="muted-note">Informe o usuário e a senha da própria conta. Cada perfil mantém seu próprio progresso.</p>
-   </form>
+   <div class="field"><label for="studentUsername">Matrícula ou e-mail</label><div class="campo"><svg class="kid kid-user" viewBox="0 0 60 80" aria-hidden="true"><circle cx="12" cy="24" r="7" fill="#8a4b22"/><circle cx="48" cy="24" r="7" fill="#8a4b22"/><circle cx="30" cy="18" r="14" fill="#f2b98a"/><path d="M16 18Q17 3 30 3t14 15Q33 16 28 9q-3 7-12 9z" fill="#8a4b22"/><circle cx="25" cy="20" r="2" fill="#222"/><circle cx="35" cy="20" r="2" fill="#222"/><path d="M25 25q5 4 10 0" fill="none" stroke="#7a2e1d" stroke-width="2" stroke-linecap="round"/><path d="M20 34h20l3 22H17z" fill="#ec4899"/><path d="M21 37l-9 17M39 37l9 17" stroke="#f2b98a" stroke-width="6" stroke-linecap="round"/><g class="perna"><path d="M24 57v16" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/><ellipse cx="23" cy="75" rx="6" ry="4" fill="#e5322d"/></g><g class="perna b"><path d="M36 57v16" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/><ellipse cx="37" cy="75" rx="6" ry="4" fill="#e5322d"/></g><rect x="17" y="52" width="26" height="8" rx="4" fill="#8b5cf6"/></svg><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Digite seu usuário" required></div></div>
+   <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
+   <div class="field"><label for="studentPassword">Senha</label><div class="campo senha"><svg class="kid kid-password" viewBox="0 0 60 80" aria-hidden="true"><circle cx="30" cy="18" r="14" fill="#f2b98a"/><path d="M16 17Q14 2 31 3q15 1 13 14l-6-6q-9 4-22 6z" fill="#8a4b22"/><circle cx="25" cy="20" r="2" fill="#222"/><circle cx="35" cy="20" r="2" fill="#222"/><path d="M25 25q5 4 10 0" fill="none" stroke="#7a2e1d" stroke-width="2" stroke-linecap="round"/><path d="M20 34h20l3 22H17z" fill="#f59e0b"/><path d="M21 37l-9 17M39 37l9 17" stroke="#f2b98a" stroke-width="6" stroke-linecap="round"/><g class="perna"><path d="M24 57v16" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/><ellipse cx="23" cy="75" rx="6" ry="4" fill="#e5322d"/></g><g class="perna b"><path d="M36 57v16" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/><ellipse cx="37" cy="75" rx="6" ry="4" fill="#e5322d"/></g><rect x="17" y="52" width="26" height="8" rx="4" fill="#2563eb"/></svg><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Digite sua senha" required></div></div>
+   <button type="button" class="email-toggle" id="loginShowPassword">Mostrar senha</button>
+   <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
+   <button class="primary login-submit" id="usernameSubmit" type="submit">Entrar</button>
+   <button type="button" class="email-toggle" id="forgotPasswordBtn">Esqueci minha senha</button>
+   <button type="button" class="email-toggle" id="createAccountBtn">Criar conta de aluno</button>
+   <button type="button" class="email-toggle" id="guardianAccountBtn">Criar conta de responsável</button>
+   <button type="button" class="email-toggle" id="teacherAccountBtn">Criar conta de professor</button>
    <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p>
-   <p class="muted-note">EstudaPro · Aprender todos os dias. <span class="legal-links">Privacidade · Termos</span></p>
-  </div>
+  </form>
  </main>
 </div>
 <div id="app" class="app hidden"><div class="shell">
@@ -956,4 +1050,16 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);handle.addEventListener('lostpointercapture',stop);
  window.addEventListener('resize',()=>{if(!mascot.style.left)return;const r=mascot.getBoundingClientRect();mascot.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';mascot.style.top=Math.max(0,Math.min(innerHeight-r.height,r.top))+'px';});
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const root=document.getElementById('login');
+ if(!root)return;
+ const form=document.getElementById('loginForm');
+ const show=document.getElementById('loginShowPassword');
+ const pass=document.getElementById('studentPassword');
+ if(show&&pass&&!show.dataset.bound){show.dataset.bound='1';show.addEventListener('click',()=>{const visible=pass.type==='password';pass.type=visible?'text':'password';show.textContent=visible?'Ocultar senha':'Mostrar senha';});}
+ if(form&&!form.dataset.animationBound){form.dataset.animationBound='1';window.setTimeout(()=>{if(form.isConnected)form.classList.add('v');},7700);}
+})();
+</script>
+</body></html>
