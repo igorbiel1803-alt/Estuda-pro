@@ -218,6 +218,28 @@ html,body{min-height:100%;overflow-x:hidden}
  #login .login-box{padding-top:26px;padding-bottom:14px}
 }
 /* As animações da tela de login permanecem ativas, inclusive com movimento reduzido no aparelho. */
+
+/* Transições de cadastro reproduzidas do arquivo de referência. */
+#login .role-stage{width:100%;max-width:300px;margin:0 auto 8px;display:block}#login .role-stage[hidden]{display:none}#login .role-stage svg{display:block;width:100%;height:auto;overflow:visible}
+#login .role-stage .ap{transform-origin:62px 60px;animation:lr-ap .8s ease-in-out infinite alternate}@keyframes lr-ap{to{transform:rotate(-14deg)}}
+#login .role-stage .abE{animation:lr-abE .9s ease-in-out infinite alternate}#login .role-stage .abD{animation:lr-abD .9s ease-in-out infinite alternate}@keyframes lr-abE{from{transform:translate(-9px,-4px)}to{transform:none}}@keyframes lr-abD{from{transform:translate(9px,-4px)}to{transform:none}}
+#login .role-stage .s1,#login .role-stage .s2{animation:lr-sobe .8s ease-in-out infinite alternate}#login .role-stage .s2{animation-delay:.4s}@keyframes lr-sobe{from{transform:translateY(4px);opacity:.6}to{transform:translateY(-6px);opacity:1}}
+#login .role-stage .capelo{animation:lr-capelo 2.4s ease-out infinite}@keyframes lr-capelo{0%{transform:translateY(-55px)}35%,100%{transform:none}}
+#login .role-stage .fam{animation:lr-ninar 1.6s ease-in-out infinite alternate;transform-origin:150px 130px}@keyframes lr-ninar{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#login .login-box.role-student{background:#1d4ed8;color:#fff}#login .login-box.role-guardian{background:#6d28d9;color:#fff}#login .login-box.role-teacher{background:#15803d;color:#fff}
+#login .login-box.role-student h2,#login .login-box.role-guardian h2,#login .login-box.role-teacher h2,#login .login-box.role-student label,#login .login-box.role-guardian label,#login .login-box.role-teacher label,#login .login-box.role-student .email-toggle,#login .login-box.role-guardian .email-toggle,#login .login-box.role-teacher .email-toggle{color:#fff}
+#login .login-box.role-student .login-submit,#login .login-box.role-guardian .login-submit,#login .login-box.role-teacher .login-submit{background:#fff;color:#17171c;box-shadow:0 5px 0 #0004}
+#login .login-box.role-student .field input,#login .login-box.role-guardian .field input,#login .login-box.role-teacher .field input,#login .login-box.role-student .field select,#login .login-box.role-guardian .field select,#login .login-box.role-teacher .field select{background:#fff;color:#17171c}
+#login .login-box.v.role-student{background:#1d4ed8;color:#fff}#login .login-box.v.role-guardian{background:#6d28d9;color:#fff}#login .login-box.v.role-teacher{background:#15803d;color:#fff}
+#login .login-exit{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;perspective:1100px}
+#login .login-exit-sheet{position:absolute;inset:0;transform-origin:50% 100%;background:linear-gradient(#000 35%,transparent 35%),linear-gradient(90deg,#ffc928 0 25%,#2563eb 0 50%,#e5322d 0 75%,#8b5cf6 0);box-shadow:0 -12px 40px #0008;animation:lr-peel 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
+@keyframes lr-peel{0%{transform:none}65%{transform:rotateX(-80deg);filter:brightness(.75)}100%{transform:translateY(60%) rotateX(-105deg);filter:brightness(.5);opacity:0}}
+#login .login-exit-kid{position:absolute;top:0;width:60px;height:80px;z-index:2;animation:lr-jump .8s ease-in both,lr-fall 1.8s cubic-bezier(.5,0,.8,.6) .8s forwards}
+#login .login-exit-kid.e{left:12%}#login .login-exit-kid.d{right:12%}
+@keyframes lr-jump{0%{transform:translateY(-160px)}70%{transform:translateY(-30px) scale(1.15)}100%{transform:none}}
+@keyframes lr-fall{0%{transform:none}65%{transform:translateY(68vh) rotate(25deg) scale(1.25)}100%{transform:translateY(120vh) rotate(70deg) scale(1.3)}}
+@media(max-width:760px){#login .role-stage{max-width:220px;margin-bottom:4px}#login .login-exit-kid{width:48px;height:64px}}
+
 </style>
 </head>
 <body>
@@ -241,6 +263,7 @@ html,body{min-height:100%;overflow-x:hidden}
  <main class="login-panel">
   <div class="tinta" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <form id="loginForm" class="login-box login-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
+   <div id="roleStage" class="role-stage" aria-hidden="true" hidden></div>
    <h2>Entrar no portal</h2>
    <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
    <div class="field"><label for="studentUsername">Matrícula ou e-mail</label><div class="campo"><svg class="kid kid-user" viewBox="0 0 60 80" aria-hidden="true"><circle cx="12" cy="24" r="7" fill="#8a4b22"/><circle cx="48" cy="24" r="7" fill="#8a4b22"/><circle cx="30" cy="18" r="14" fill="#f2b98a"/><path d="M16 18Q17 3 30 3t14 15Q33 16 28 9q-3 7-12 9z" fill="#8a4b22"/><circle cx="25" cy="20" r="2" fill="#222"/><circle cx="35" cy="20" r="2" fill="#222"/><path d="M25 25q5 4 10 0" fill="none" stroke="#7a2e1d" stroke-width="2" stroke-linecap="round"/><path d="M20 34h20l3 22H17z" fill="#ec4899"/><path d="M21 37l-9 17M39 37l9 17" stroke="#f2b98a" stroke-width="6" stroke-linecap="round"/><g class="perna"><path d="M24 57v16" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/><ellipse cx="23" cy="75" rx="6" ry="4" fill="#e5322d"/></g><g class="perna b"><path d="M36 57v16" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/><ellipse cx="37" cy="75" rx="6" ry="4" fill="#e5322d"/></g><rect x="17" y="52" width="26" height="8" rx="4" fill="#8b5cf6"/></svg><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Digite seu usuário" required></div></div>
@@ -863,7 +886,7 @@ function renderHistory(){$('#historyList').innerHTML=state.history.length?state.
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
 // Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
-function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
+function enterApp(){window.playEstudaProLoginExit?.();document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
  const welcomeHour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
  foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'! Eu sou o Foguinho. Bem-vindo ao EstudaPro!','success');
  if(currentAccountType==='admin'){
@@ -1058,4 +1081,45 @@ $('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enu
  if(form&&!form.dataset.animationBound){form.dataset.animationBound='1';window.setTimeout(()=>{if(form.isConnected)form.classList.add('v');},7700);}
 })();
 </script>
+
+<script>
+(()=>{
+ const form=document.getElementById('loginForm'),stage=document.getElementById('roleStage');
+ if(!form||!stage||typeof setUsernameAuthMode!=='function')return;
+ let active='login',busy=false;
+ const P=(x,y,cor,cab,e=1)=>'<g transform="translate('+x+' '+y+') scale('+e+')"><circle r="15" fill="#f2b98a"/><path d="M-15-2q2-19 18-15t12 15q-15-1-30 0z" fill="'+cab+'"/><circle cx="-5" cy="2" r="2" fill="#222"/><circle cx="5" cy="2" r="2" fill="#222"/><path d="M-5 8q5 4 10 0" stroke="#7a2e1d" stroke-width="2"/><path d="M0 24v30" stroke="'+cor+'" stroke-width="24"/><path d="M-7 62v24M7 62v24" stroke="#111827" stroke-width="9"/></g>';
+ const scenes={
+ student:P(150,48,'#111827','#5b3417')+'<g class="capelo"><path d="M122 30l28-14 28 14-28 12z" fill="#111" stroke="#ffc928" stroke-width="2"/><path d="M172 32v20" stroke="#ffc928" stroke-width="3"/></g><g class="s2"><path d="M172 80l24-12" stroke="#f2b98a" stroke-width="7"/><rect x="190" y="56" width="34" height="12" rx="6" fill="#fff" transform="rotate(-25 207 62)"/></g><g font-size="28" fill="#ffc928"><text class="s1" x="80" y="45">★</text><text class="s2" x="222" y="35">💡</text><text class="s2" x="60" y="95">A+</text><text class="s1" x="225" y="110">★</text></g>',
+ teacher:'<rect x="115" y="8" width="170" height="92" rx="6" fill="#0b3d20" stroke="#a9713f" stroke-width="6"/><g fill="#fff" font-size="24" text-anchor="middle"><text class="s1" x="200" y="45">2 + 3 = 5</text><text class="s2" x="200" y="82">A B C</text></g>'+P(55,32,'#2563eb','#9ca3af')+'<g class="ap"><path d="M62 60l35-10" stroke="#f2b98a" stroke-width="7"/><path d="M97 50l40-13" stroke="#ffc928" stroke-width="4"/></g>',
+ guardian:'<circle cx="150" cy="78" r="66" fill="#fff" opacity=".14"/><g class="fam"><path d="M62 130q0-62 46-62t46 62z" fill="#f472b6"/><path d="M146 130q0-64 46-64t46 64z" fill="#38bdf8"/><path d="M80 74q-6-55 28-55t28 55q-14 8-28-4q-14 12-28 4z" fill="#5b3417"/><circle cx="108" cy="45" r="22" fill="#f6c29a"/><path d="M86 43q2-22 24-21t21 20q-21 0-29-13q-4 11-16 14z" fill="#5b3417"/><g fill="none" stroke="#3b2415" stroke-width="2.2"><path d="M98 46q4-4 7 0M111 46q4-4 7 0M102 54q6 6 12 0"/></g><g fill="#ff8a80" opacity=".6"><circle cx="96" cy="52" r="3.5"/><circle cx="120" cy="52" r="3.5"/></g><circle cx="192" cy="42" r="22" fill="#d99a6c"/><path d="M170 41q-3-25 23-24t21 25q-8-3-10-11q-17 9-34 10z" fill="#27190f"/><g fill="none" stroke="#3b2415" stroke-width="2.2"><path d="M182 43q4-4 7 0M195 43q4-4 7 0M186 51q6 6 12 0"/></g><g fill="#ff8a80" opacity=".6"><circle cx="180" cy="49" r="3.5"/><circle cx="204" cy="49" r="3.5"/></g><path d="M118 130q0-40 32-40t32 40z" fill="#fbbf24"/><circle cx="150" cy="76" r="18" fill="#eeb48a"/><path d="M132 74q0-21 19-20t18 18q-10-1-14-9q-9 10-23 11z" fill="#8a4b22"/><g fill="none" stroke="#3b2415" stroke-width="2.2"><path d="M140 77q4-4 7 0M153 77q4-4 7 0M144 85q6 6 12 0"/></g><g fill="#ff8a80" opacity=".6"><circle cx="138" cy="83" r="3.5"/><circle cx="162" cy="83" r="3.5"/></g><g fill="none" stroke-width="10"><path class="abE" d="M82 100q10 30 62 14" stroke="#f6c29a"/><path class="abD" d="M218 100q-10 30-62 14" stroke="#d99a6c"/></g></g><g fill="#ff5d73"><path class="s1" d="M150 30c-18-11-12-25-4-22q3 1 4 5q1-4 4-5c8-3 14 11-4 22z"/><path class="s2" d="M52 66c-12-7-8-17-3-15q2 1 3 4q1-3 3-4c5-2 9 8-3 15z"/><path class="s2" d="M248 60c-12-7-8-17-3-15q2 1 3 4q1-3 3-4c5-2 9 8-3 15z"/></g>'
+ };
+ const cls={student:'role-student',guardian:'role-guardian',teacher:'role-teacher'};
+ const mode={student:'register',guardian:'register_guardian',teacher:'register_teacher'};
+ const titles={student:'Conta de aluno',guardian:'Conta de responsável',teacher:'Conta de professor'};
+ async function switchRole(role){
+  if(busy)return;busy=true;
+  const next=active===role?'login':role;
+  try{await form.animate([{transform:'perspective(900px) rotateX(0)'},{transform:'perspective(900px) rotateX(90deg)'}],{duration:400,easing:'ease-in'}).finished}catch(_){}
+  form.classList.remove('role-student','role-guardian','role-teacher');
+  if(next==='login'){setUsernameAuthMode('login');active='login';stage.hidden=true;stage.innerHTML='';form.querySelector('h2').textContent='Entrar no portal';}
+  else{setUsernameAuthMode(mode[next]);active=next;form.classList.add(cls[next]);stage.innerHTML='<svg viewBox="0 0 300 130" aria-hidden="true">'+scenes[next]+'</svg>';stage.hidden=false;form.querySelector('h2').textContent=titles[next];}
+  try{await form.animate([{transform:'perspective(900px) rotateX(-90deg)'},{transform:'perspective(900px) rotateX(0)'}],{duration:400,easing:'ease-out'}).finished}catch(_){}
+  busy=false;
+  const focus=next==='guardian'?'guardianEmail':next==='login'?'studentUsername':'studentName';
+  document.getElementById(focus)?.focus({preventScroll:true});
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('#createAccountBtn,#guardianAccountBtn,#teacherAccountBtn');if(!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const role=b.id==='createAccountBtn'?'student':b.id==='guardianAccountBtn'?'guardian':'teacher';switchRole(role);
+ },true);
+ window.playEstudaProLoginExit=()=>{
+  const overlay=document.createElement('div');overlay.className='login-exit';overlay.setAttribute('aria-hidden','true');
+  const sheet=document.createElement('div');sheet.className='login-exit-sheet';overlay.appendChild(sheet);
+  form.querySelectorAll('.kid').forEach((kid,i)=>{const clone=kid.cloneNode(true);clone.className='login-exit-kid '+(i?'d':'e');clone.style.opacity='1';overlay.appendChild(clone)});
+  document.body.appendChild(overlay);setTimeout(()=>overlay.remove(),2800);
+ };
+})();
+</script>
+
 </body></html>
