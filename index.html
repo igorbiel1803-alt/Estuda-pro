@@ -79,26 +79,93 @@ html,body{min-height:100%;overflow-x:hidden}
 @keyframes streakCelebrate{from{opacity:0;transform:translate(-50%,14px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.streak-day.earned .day-flame,.streak-celebration .celebration-flame{animation:none}}
 
+
+/* Identidade visual da tela de login — estilos isolados para não alterar o restante do EstudaPro. */
+#login.login{min-height:100vh;display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1fr);background:#fff;overflow:hidden}
+#login .login-art{background:#000;color:#fff;padding:clamp(28px,6vw,76px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;min-height:100vh}
+#login .login-art:before,#login .login-art:after{display:none}
+#login .brand{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-2px;color:#fff}
+#login .brand span{color:#ffc928}
+#login .login-art h1{font-size:clamp(30px,4vw,48px);line-height:1.08;max-width:520px;margin:30px 0 14px;letter-spacing:-1.5px}
+#login .login-art p{max-width:430px;color:#e5e7eb;font-size:16px}
+#login .login-art .book-stack{font-size:0;margin-top:24px;width:min(390px,100%)}
+#login .login-art .login-classroom{width:100%;max-width:390px;height:auto;display:block;margin-top:22px;overflow:visible}
+#login .login-art .login-runner{position:absolute;left:0;bottom:20px;width:66px;height:76px;animation:login-run 5s linear infinite}
+@keyframes login-run{from{transform:translateX(-90px)}to{transform:translateX(calc(50vw + 90px))}}
+#login .login-panel{background:#fff;display:grid;place-items:center;padding:clamp(22px,5vw,54px);min-height:100vh;position:relative;isolation:isolate;overflow:hidden}
+#login .login-panel:before{content:"";position:absolute;inset:0 0 auto;height:10px;background:linear-gradient(90deg,#ffc928 0 25%,#2563eb 25% 50%,#e5322d 50% 75%,#8b5cf6 75%);z-index:-1}
+#login .login-panel:after{content:"";position:absolute;inset:10px 0 auto;height:0;pointer-events:none}
+#login .login-box{width:min(430px,100%);padding:clamp(22px,3vw,34px);background:#fff;border-radius:26px;box-shadow:0 18px 48px #00000018;position:relative}
+#login .login-box:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#ffc928 0 25%,#2563eb 25% 50%,#e5322d 50% 75%,#8b5cf6 75%)}
+#login .login-box>.brand{display:none}
+#login .school-mark{background:#eef2ff;color:#3159c9;border-radius:7px;margin:4px 0 12px}
+#login .login-box h2{font-size:clamp(25px,3vw,32px);line-height:1.15;color:#17171c;margin:0 0 8px}
+#login .login-box .sub{color:#626b7a;margin:0 0 20px;font-size:14px}
+#login .field{gap:7px;margin:13px 0}
+#login .field label{font-size:13px;color:#252a36;font-weight:700}
+#login .field input,#login .field select{width:100%;background:#f1f3fb;border:2px solid transparent;border-radius:14px;padding:14px 15px;color:#17171c;outline:none}
+#login .field input:focus,#login .field select:focus{background:#fff;border-color:#2563eb;box-shadow:none}
+#login .primary{width:100%;background:#2563eb;color:#fff;border-radius:14px;padding:15px 18px;box-shadow:0 5px 0 #1b46a8;margin:6px 0 9px;font-weight:800}
+#login .primary:hover{background:#1d4ed8}
+#login .email-toggle{background:transparent;color:#2563eb;border:0;text-decoration:none;font-size:13px;font-weight:700;padding:7px 5px}
+#login .email-toggle:hover{text-decoration:underline}
+#login .muted-note{color:#7b8492;font-size:11px;line-height:1.5}
+#login .login-notice{margin:12px 0;padding:10px 12px;border-radius:10px;background:#fff4e8;color:#854d0e;font-size:13px}
+#login .legal-links{color:#2563eb}
+@media(max-width:760px){
+ #login.login{grid-template-columns:1fr}
+ #login .login-art{min-height:210px;padding:24px 20px 18px}
+ #login .login-art .brand{font-size:30px}
+ #login .login-art h1{font-size:25px;margin:14px 0 7px}
+ #login .login-art p{font-size:13px;margin:0}
+ #login .login-art .book-stack{display:none}
+ #login .login-art .login-classroom{width:210px;margin-top:8px}
+ #login .login-art .login-runner{display:none}
+ #login .login-panel{min-height:calc(100vh - 210px);padding:20px 14px 28px}
+ #login .login-box{padding:25px 20px 18px;box-shadow:0 8px 28px #00000012}
+}
+@media(prefers-reduced-motion:reduce){#login .login-art .login-runner{animation:none}}
+
 </style>
 </head>
 <body>
 <div id="login" class="login">
- <section class="login-art"><div class="brand">Estuda<span>Pro</span></div><h1>Aprender hoje.<br>Conquistar amanhã.</h1><p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p><div class="book-stack">📘 ✏️ 📚</div></section>
- <section class="login-panel"><div class="login-box"><div class="brand">Estuda<span>Pro</span></div><div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div><h2>Bem-vindo ao EstudaPro</h2><p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
- <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
-  <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
-   <div class="field"><label for="studentUsername">Nome de usuário</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
-   <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
-   <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
-   <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
-   <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
-   <button type="button" class="email-toggle" id="forgotPasswordBtn" style="margin-top:7px">Esqueci a senha do responsável</button>
-   <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
-   <button type="button" class="email-toggle" id="guardianAccountBtn" style="margin-top:7px">Criar conta de responsável</button>
-   <button type="button" class="email-toggle" id="teacherAccountBtn" style="margin-top:7px">Criar conta de professor</button>
-   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
-  </form>
- <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p><p class="muted-note">Qualquer aluno do 1º ao 9º ano pode participar. Se ainda não tem conta, toque em “Criar conta de aluno” para se cadastrar gratuitamente. <span class="legal-links">Privacidade · Termos</span></p></div></section>
+ <header class="login-art">
+  <div class="brand">Estuda<span>Pro</span></div>
+  <h1>Aprender hoje.<br>Conquistar amanhã.</h1>
+  <p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p>
+  <div class="book-stack" aria-hidden="true">
+   <svg class="login-classroom" viewBox="0 0 340 150" fill="none" stroke-linecap="round" aria-hidden="true">
+    <rect x="85" y="8" width="170" height="82" rx="6" fill="#14532d" stroke="#a9713f" stroke-width="6"/>
+    <g fill="#fff" font-size="22" text-anchor="middle"><text x="170" y="42">2 + 3 = 5</text><text x="170" y="72">A B C</text></g>
+    <g transform="translate(42 0)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#9ca3af"/><path d="M0 56v30" stroke="#22c55e" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#cbd5e1" stroke-width="7"/><path d="M5 60l22-8 20-10" stroke="#e0a477" stroke-width="6"/></g>
+    <g transform="translate(298 0) scale(-1 1)"><circle cy="38" r="12" fill="#e0a477"/><path d="M-12 36q3-15 16-11t8 11q-12-1-24 0z" fill="#8a4b22"/><path d="M0 56v30" stroke="#ec4899" stroke-width="18"/><path d="M-5 88v24M5 88v24" stroke="#cbd5e1" stroke-width="7"/><path d="M5 60l22-8 20-10" stroke="#e0a477" stroke-width="6"/></g>
+    <g><path d="M83 150q0-28 17-28t17 28z" fill="#f59e0b"/><circle cx="100" cy="112" r="13" fill="#8a4b22"/><path d="M131 150q0-28 17-28t17 28z" fill="#2563eb"/><circle cx="148" cy="112" r="13" fill="#a16207"/><path d="M179 150q0-28 17-28t17 28z" fill="#e5322d"/><circle cx="196" cy="112" r="13" fill="#7c2d12"/><path d="M227 150q0-28 17-28t17 28z" fill="#8b5cf6"/><circle cx="244" cy="112" r="13" fill="#9a6a3a"/></g>
+   </svg>
+  </div>
+ </header>
+ <main class="login-panel">
+  <div class="login-box">
+   <div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div>
+   <h2>Entrar no portal</h2>
+   <p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
+   <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
+   <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
+    <div class="field"><label for="studentUsername">Matrícula ou e-mail</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Digite seu usuário" required></div>
+    <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
+    <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Digite sua senha" required></div>
+    <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
+    <button class="primary" id="usernameSubmit" type="submit">Entrar</button>
+    <button type="button" class="email-toggle" id="forgotPasswordBtn" style="display:block;width:100%;margin-top:4px">Esqueci a senha do responsável</button>
+    <button type="button" class="email-toggle" id="createAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de aluno</button>
+    <button type="button" class="email-toggle" id="guardianAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de responsável</button>
+    <button type="button" class="email-toggle" id="teacherAccountBtn" style="display:block;width:100%;margin-top:4px">Criar conta de professor</button>
+    <p class="muted-note">Informe o usuário e a senha da própria conta. Cada perfil mantém seu próprio progresso.</p>
+   </form>
+   <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p>
+   <p class="muted-note">EstudaPro · Aprender todos os dias. <span class="legal-links">Privacidade · Termos</span></p>
+  </div>
+ </main>
 </div>
 <div id="app" class="app hidden"><div class="shell">
 <aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><button data-view="subjects"><span class="ico">▦</span>Todas as matérias</button><div class="nav-group-label">DISCIPLINAS</div><button class="subject-nav" data-subject="Matemática"><span class="ico">➗</span>Matemática</button><button class="subject-nav" data-subject="Português"><span class="ico">📖</span>Português</button><button class="subject-nav" data-subject="Ciências"><span class="ico">🔬</span>Ciências</button><button class="subject-nav" data-subject="História"><span class="ico">🏛️</span>História</button><button class="subject-nav" data-subject="Geografia"><span class="ico">🌎</span>Geografia</button><button class="subject-nav" data-subject="Arte"><span class="ico">🎨</span>Arte</button><button class="subject-nav" data-subject="Inglês"><span class="ico">🔤</span>Inglês</button><button class="subject-nav" data-subject="Leitura"><span class="ico">📚</span>Leitura</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button><button data-view="guardian" hidden><span class="ico">⌂</span>Área do responsável</button><button data-view="admin" hidden><span class="ico">⚙</span>Administração</button><button data-view="teacher" hidden><span class="ico">👥</span>Minhas turmas e alunos</button><button data-view="teacher-subjects" hidden><span class="ico">📚</span>Matérias</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
