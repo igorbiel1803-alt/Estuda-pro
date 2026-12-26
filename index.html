@@ -511,6 +511,8 @@ body.authenticated .topbar{background:#fff;border-bottom:3px solid #f28a24}
 }
 
 /* Área de matérias: acabamento premium alternando dourado e preto. */
+.subject-topics{padding:15px 17px;margin:14px 0 18px;border-radius:13px;background:#ffffff24;border:1px solid currentColor}.subject-topics strong{display:block;font-size:13px;letter-spacing:.3px;margin-bottom:7px}.subject-topics p{margin:0!important;line-height:1.65;opacity:.95}.subject-start-panel.gold .subject-topics{background:#ffffff55}
+
 .subject-hub-head{margin:4px 0 22px;padding:25px 28px;border-radius:20px;background:linear-gradient(125deg,#171717,#34302a);color:#f8e4ad;border:1px solid #b48a38;box-shadow:0 14px 35px #17171718}
 .subject-hub-head h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,38px);letter-spacing:.2px;margin:5px 0;color:#f5d88d}
 .subject-hub-head p{margin:0;color:#e4d5b6}
@@ -1097,8 +1099,9 @@ function makeMathActivity(year){
  const pct=()=>{const p=[5,10,20,25,50][rand(0,4)],base=[40,60,80,100,120,200][rand(0,5)],v=base*p/100;return make(`Quanto é ${p}% de ${base}?`,v,`Calcule ${base} × ${p}/100 = ${v}.`,[v+5,Math.max(0,v-5),v+10])};
  const qs=[];
  if(n===1){
-  for(let i=0;i<5;i++)qs.push(add(0,50,99));
-  for(let i=0;i<5;i++)qs.push(sub(0,99));
+  // 1º ano: adição e subtração introdutórias, com resultados até 20.
+  for(let i=0;i<5;i++)qs.push(add(0,10,20));
+  for(let i=0;i<5;i++)qs.push(sub(0,20));
  }else if(n===2){
   for(let i=0;i<3;i++)qs.push(add(0,499,999));
   for(let i=0;i<3;i++)qs.push(sub(0,999));
@@ -1172,8 +1175,10 @@ function openSubject(name,taskId=null){
  const selected=order.indexOf(name);
  if(selected>=0){
   const gold=selected%2===0;panel.classList.toggle('gold',gold);
-  const intro=name==='Matemática'?'Veja a proposta de Matemática do seu ano. Ao tocar no botão, as questões só aparecerão depois.':'Confira a matéria e prepare-se para começar sua atividade.';
-  panel.innerHTML='<h2>'+escapeHTML(name)+'</h2><p>'+intro+'</p><button type="button" class="primary" id="beginSelectedSubject">'+(name==='Matemática'?'Começar as contas':'Começar')+'</button>';
+  const year=Math.max(1,Math.min(9,Number.parseInt(String(state.year),10)||1));
+  const topics=curriculum[name]?.[year-1]||'Conteúdos de aprendizagem do ano escolar.';
+  const intro=name==='Matemática'?'Conteúdos de Matemática do '+year+'º ano. As contas só aparecem depois que você apertar o botão.':'Conteúdos trabalhados em '+name+' no '+year+'º ano. Leia os temas e aperte o botão quando quiser iniciar.';
+  panel.innerHTML='<h2>'+escapeHTML(name)+'</h2><p>'+intro+'</p><div class="subject-topics"><strong>O que você vai aprender</strong><p>'+escapeHTML(topics)+'</p></div><button type="button" class="primary" id="beginSelectedSubject">'+(name==='Matemática'?'Começar as contas':'Começar')+'</button>';
   panel.classList.remove('hidden');document.getElementById('subjectLandingTitle').textContent=name;
   document.getElementById('subjectLandingDescription').textContent='Primeiro leia a apresentação. A atividade só começa quando você apertar o botão.';
   document.getElementById('beginSelectedSubject').onclick=()=>startSubjectActivity(name,null);
@@ -1183,7 +1188,7 @@ function openSubject(name,taskId=null){
  }
  showView('subjects');
 }
-async function startSubjectActivity(name,taskId=null){let qs,restored=false;const saved=state.activeAttempt;const invalidFirstGradeMath= name==='Matemática'&&Number.parseInt(String(state.year),10)===1&&saved?.subject===name&&Array.isArray(saved.questions)&&saved.questions.some(item=>{const match=String(item?.q||'').match(/(\\d+)\\s*\\+\\s*(\\d+)/);return match&&Number(match[1])+Number(match[2])>99;});if(invalidFirstGradeMath){delete state.activeAttempt;save();}if(saved&&!invalidFirstGradeMath&&saved.subject===name&&(saved.taskId||null)===(taskId||null)&&Array.isArray(saved.questions)&&saved.questions.length){restored=confirm('Há uma atividade de '+name+' em andamento. Deseja continuar de onde parou?');if(restored)qs=saved.questions;}if(!qs){if(saved&&saved.subject===name)delete state.activeAttempt;if(name==='Matemática'){qs=makeMathActivity(state.year);try{const {data,error}=await supabase.from('activities').select('id,title,content').eq('subject','Matemática').eq('school_year',Number.parseInt(String(state.year),10)||1).eq('is_active',true);if(!error&&Array.isArray(data)&&Number.parseInt(String(state.year),10)!==1){const custom=data.map(item=>({q:item.content?.question,o:item.content?.options,a:item.content?.answer,e:item.content?.explanation,teacherActivityId:item.id})).filter(item=>item.q&&Array.isArray(item.o)&&item.o.length===4&&item.a&&item.e);qs=[...qs,...custom].sort(()=>Math.random()-.5);}}catch(err){console.warn('Atividades extras de Matemática indisponíveis:',err);}}else{qs=[...((bankByYear[name]||[])[Math.max(0,Math.min(8,(Number.parseInt(String(state.year),10)||1)-1))]||bank[name]||bank['Leitura'])].sort(()=>Math.random()-.5).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));}}const answers=restored&&Array.isArray(saved.answers)?saved.answers:[];quiz={name,taskId,questions:qs,index:restored?Math.min(Number(saved.index)||0,qs.length-1):0,correct:answers.filter(a=>a&&a.correct).length,answers,locked:false};state.activeAttempt={subject:name,taskId:taskId||null,questions:qs,index:quiz.index,answers,updatedAt:new Date().toISOString()};save();$('#activityTitle').textContent=name;$('#activitySubtitle').textContent=`Atividade de ${state.year} • questões variadas`;showView('activity');showActivityQuestion()}
+async function startSubjectActivity(name,taskId=null){let qs,restored=false;const saved=state.activeAttempt;const invalidFirstGradeMath= name==='Matemática'&&Number.parseInt(String(state.year),10)===1&&saved?.subject===name&&Array.isArray(saved.questions)&&saved.questions.some(item=>{const match=String(item?.q||'').match(/(\\d+)\\s*\\+\\s*(\\d+)/);return match&&Number(match[1])+Number(match[2])>20;});if(invalidFirstGradeMath){delete state.activeAttempt;save();}if(saved&&!invalidFirstGradeMath&&saved.subject===name&&(saved.taskId||null)===(taskId||null)&&Array.isArray(saved.questions)&&saved.questions.length){restored=confirm('Há uma atividade de '+name+' em andamento. Deseja continuar de onde parou?');if(restored)qs=saved.questions;}if(!qs){if(saved&&saved.subject===name)delete state.activeAttempt;if(name==='Matemática'){qs=makeMathActivity(state.year);try{const {data,error}=await supabase.from('activities').select('id,title,content').eq('subject','Matemática').eq('school_year',Number.parseInt(String(state.year),10)||1).eq('is_active',true);if(!error&&Array.isArray(data)&&Number.parseInt(String(state.year),10)!==1){const custom=data.map(item=>({q:item.content?.question,o:item.content?.options,a:item.content?.answer,e:item.content?.explanation,teacherActivityId:item.id})).filter(item=>item.q&&Array.isArray(item.o)&&item.o.length===4&&item.a&&item.e);qs=[...qs,...custom].sort(()=>Math.random()-.5);}}catch(err){console.warn('Atividades extras de Matemática indisponíveis:',err);}}else{qs=[...((bankByYear[name]||[])[Math.max(0,Math.min(8,(Number.parseInt(String(state.year),10)||1)-1))]||bank[name]||bank['Leitura'])].sort(()=>Math.random()-.5).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));}}const answers=restored&&Array.isArray(saved.answers)?saved.answers:[];quiz={name,taskId,questions:qs,index:restored?Math.min(Number(saved.index)||0,qs.length-1):0,correct:answers.filter(a=>a&&a.correct).length,answers,locked:false};state.activeAttempt={subject:name,taskId:taskId||null,questions:qs,index:quiz.index,answers,updatedAt:new Date().toISOString()};save();$('#activityTitle').textContent=name;$('#activitySubtitle').textContent=`Atividade de ${state.year} • questões variadas`;showView('activity');showActivityQuestion()}
 function foguinhoTalk(message,kind='help'){
  const mascot=$('#teacher'),bubble=$('#teacherSpeech');
  if(!mascot||!bubble||!document.body.classList.contains('authenticated'))return;
