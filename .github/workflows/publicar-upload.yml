@@ -29,9 +29,9 @@ jobs:
       - name: Baixar o HTML enviado
         run: |
           curl --fail --location --silent --show-error \
-            "https://d2ol7oe51mr4n9.cloudfront.net/user_3MdcvwuzMuSWSxQqmme4itYkICh/fe9c4dff-86e0-4acd-a39e-be944d608467.html" \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3MdcvwuzMuSWSxQqmme4itYkICh/c440bda2-7094-4217-a2cb-cd07b4c6314b.html" \
             --output index.html
-          test "$(wc -c < index.html)" -eq 63366
+          test "$(wc -c < index.html)" -eq 200472
           grep -qi '<!doctype html' index.html
           mkdir -p _site
           cp index.html _site/index.html
