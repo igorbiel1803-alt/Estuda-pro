@@ -1,893 +1,173 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1457a6">
-<title>EstudaPro — Aprender todos os dias</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EstudaPro — teste do Foguinho</title>
+<meta name="claude:search" content="Teste do roteiro do Foguinho do EstudaPro: cumprimenta pelo horário com o nome do aluno, diz me siga, anda até o menu, vira, aponta e fala a primeira tarefa.">
 <style>
-:root{--blue:#1457a6;--blue2:#2478d4;--red:#e84b55;--ink:#172b45;--muted:#65758b;--paper:#f5f8fc;--line:#e3eaf3;--white:#fff;--shadow:0 12px 34px #183b6412}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}#app.hidden{display:none!important}#login:not(.hidden){display:grid!important}.app{min-height:100vh}.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#fff}.login-art{background:linear-gradient(145deg,#1457a6,#267bd1);padding:7vw;display:flex;flex-direction:column;justify-content:center;color:white;position:relative;overflow:hidden}.login-art:before,.login-art:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:420px;height:420px;right:-120px;top:-130px}.login-art:after{width:280px;height:280px;right:80px;top:auto;bottom:-170px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:#ffdc72}.login-art h1{font-size:clamp(34px,5vw,58px);line-height:1.05;max-width:520px;margin:55px 0 16px;letter-spacing:-2px}.login-art p{max-width:420px;color:#e1efff;font-size:17px}.book-stack{font-size:68px;margin-top:28px;letter-spacing:10px}.login-panel{display:grid;place-items:center;padding:30px}.login-box{width:min(390px,100%)}.login-box h2{font-size:29px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 28px}.field{display:grid;gap:7px;margin:17px 0}.field label{font-size:13px;font-weight:750}.field input{padding:14px 15px;border:1px solid var(--line);border-radius:12px;outline:none}.field input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2478d41c}.primary{background:var(--blue);color:white;padding:13px 18px;border-radius:12px;font-weight:750;box-shadow:0 7px 15px #1457a62a}.primary:hover{background:#0d478e}.muted-note{font-size:12px;color:#8492a4;margin-top:15px}
-.school-mark{display:inline-block;margin:0 0 12px;padding:5px 9px;border-radius:6px;background:#eaf3ff;color:#1457a6;font-size:10px;font-weight:850;letter-spacing:.8px}.school-year{margin:20px 0 16px}.school-year select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
-.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:23px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.logo{padding:3px 13px 27px;font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--blue)}.logo span{color:var(--red)}.nav-group-label{padding:13px 13px 5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}.nav .subject-nav{padding-left:20px;font-size:13px}.nav .subject-nav .ico{font-size:15px}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:12px;background:transparent;color:#596b81;text-align:left;font-weight:700}.nav button.active,.nav button:hover{background:#eaf3ff;color:var(--blue)}.nav .ico{width:22px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;background:#f1f6fc;padding:15px;border-radius:14px;font-size:12px;color:var(--muted)}.main{min-width:0}.topbar{height:76px;background:#ffffffeb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}.top-left{display:flex;align-items:center;gap:12px}.eyebrow{font-size:12px;color:var(--muted);font-weight:700}.page-title{font-size:18px;font-weight:850}.top-actions{display:flex;align-items:center;gap:12px}.streak{display:flex;align-items:center;gap:7px;background:#fff5e8;border:1px solid #ffe3bc;padding:8px 12px;border-radius:30px;font-weight:800;color:#9a5811}.bell{width:40px;height:40px;border-radius:50%;background:#f0f5fb;color:var(--blue);font-size:18px;position:relative}.bell.new:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red);right:7px;top:6px;border:2px solid white}.avatar{width:39px;height:39px;border-radius:50%;background:#e7f1ff;display:grid;place-items:center;font-size:21px;border:2px solid white;box-shadow:0 0 0 1px var(--line)}.content{padding:30px 34px 55px;max-width:1440px;margin:auto}.welcome{background:linear-gradient(110deg,#eaf4ff,#f8fbff 72%);border:1px solid #dbeafa;border-radius:22px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}.welcome h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:5px 0}.welcome p{color:#5b6e84;margin:0}.welcome-art{font-size:68px;filter:drop-shadow(0 9px 5px #245b8b20)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.4px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.progress-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.progress-row{display:flex;justify-content:space-between;align-items:center;gap:15px}.progress-track{height:10px;border-radius:20px;background:#edf1f6;margin-top:15px;overflow:hidden}.progress-fill{height:100%;width:35%;background:linear-gradient(90deg,#2478d4,#55a6ee);border-radius:20px;transition:width .3s}.small{font-size:12px;color:var(--muted)}.flames{display:flex;gap:7px;margin-top:13px}.flame{width:28px;height:34px;border-radius:12px;background:#fff0df;display:grid;place-items:center;font-size:19px;filter:grayscale(1);opacity:.5}.flame.on{filter:none;opacity:1;background:#fff1df}.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.subject{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--tint);min-height:155px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,box-shadow .18s}.subject:hover{transform:translateY(-3px);box-shadow:0 12px 25px #183b6417}.subject .symbol{font-size:35px}.subject strong{font-size:16px;color:#20344d}.subject small{color:#64758a}.subject.math{--tint:#fff0ed}.subject.port{--tint:#eaf3ff}.subject.sci{--tint:#eaf8f0}.subject.hist{--tint:#fff6df}.subject.geo{--tint:#f1edff}.subject.arts{--tint:#ffedf6}.subject.english{--tint:#e8f8fb}.subject.extra{--tint:#f1f4f8}.task-list{display:grid;gap:10px}.task{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}.task-left{display:flex;align-items:center;gap:12px}.task-ico{width:39px;height:39px;border-radius:12px;background:#edf4fc;display:grid;place-items:center;font-size:20px}.task.done{opacity:.65}.task.done strong{text-decoration:line-through}.pill{font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;background:#edf4fc;color:var(--blue)}.pill.done{background:#e8f7ee;color:#24834b}.view{display:none}.view.active{display:block}.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:17px}.profile-card{text-align:center}.profile-pic{width:86px;height:86px;border-radius:50%;background:#e8f2ff;display:grid;place-items:center;font-size:48px;margin:5px auto 12px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f5f8fc;border-radius:14px;padding:15px}.stat b{display:block;font-size:24px}.notification-panel{position:absolute;right:28px;top:65px;width:min(350px,calc(100vw - 30px));background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 18px 50px #142d4a25;padding:15px;display:none}.notification-panel.open{display:block}.notification-panel h3{margin:4px 5px 10px}.notice{padding:12px;border-radius:12px;background:#f5f8fc;margin:7px 0;font-size:13px}.notice b{display:block}.activity{max-width:850px;margin:auto}.activity-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.question{font-size:21px;font-weight:800;margin:18px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#f6f9fd;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--ink)}.answer.selected{border-color:var(--blue);background:#edf5ff}.feedback{margin-top:15px;padding:13px;border-radius:12px;background:#edf8f0;color:#236b3d}#teacher.hidden{display:none!important}
-.teacher{position:fixed;right:22px;bottom:18px;z-index:8;display:flex;align-items:end;gap:9px;cursor:grab;user-select:none;touch-action:pan-y}.teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}.count-groups{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.count-group{display:flex;gap:3px;padding:5px;border:1px solid #b7d5f2;border-radius:8px;background:#f5faff}.count-group i{width:8px;height:8px;border-radius:50%;background:#2478d4;display:block;box-shadow:inset -1px -1px 1px #1457a6}.teacher .foguinho{width:112px;height:150px;filter:drop-shadow(0 9px 7px #1b365033);transform-origin:50% 90%;animation:foguinhoFloat 2.8s ease-in-out infinite}.foguinho-svg{width:100%;height:100%;overflow:visible}.foguinho-arm{transform-box:fill-box;transform-origin:15% 15%;animation:foguinhoWave 3.4s ease-in-out infinite}.foguinho-eye{transform-box:fill-box;transform-origin:center;animation:foguinhoBlink 4.5s infinite}.teacher.helping .foguinho{animation:foguinhoHelp .65s ease-in-out 2}.teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}.foguinho-shadow{filter:blur(3px)}@keyframes foguinhoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}@keyframes foguinhoWave{0%,65%,100%{transform:rotate(0)}72%{transform:rotate(-18deg)}80%{transform:rotate(9deg)}88%{transform:rotate(-12deg)}}@keyframes foguinhoBlink{0%,46%,49%,100%{transform:scaleY(1)}47.5%{transform:scaleY(.12)}}@keyframes foguinhoHelp{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-11px) rotate(-5deg)}70%{transform:translateY(-4px) rotate(4deg)}}.mobile-menu{display:none}.empty{padding:30px;text-align:center;color:var(--muted)}
-@media(max-width:1050px){.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{grid-template-columns:210px 1fr}.progress-layout{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.login{grid-template-columns:1fr}.login-art{display:none}.login-panel{min-height:100vh}.shell{display:block}.sidebar{position:fixed;left:-260px;top:0;width:245px;transition:left .2s;box-shadow:15px 0 35px #142d4a18}.sidebar.open{left:0}.mobile-menu{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#edf4fc;color:var(--blue)}.topbar{height:66px;padding:0 15px}.content{padding:18px 15px 105px}.welcome{padding:20px}.welcome-art{font-size:47px}.progress-layout{grid-template-columns:1fr}.subjects{grid-template-columns:1fr}.subject{min-height:105px;flex-direction:row;align-items:center}.subject .symbol{font-size:31px}.subject div:last-child{text-align:right}.profile-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(3,1fr)}.teacher{right:10px;bottom:8px}.teacher .speech{max-width:165px}.streak{font-size:12px;padding:7px 9px}.page-title{font-size:15px}.topbar .eyebrow{display:none}}
-
-/* Mascote de foguinho animado do EstudaPro */
-.flame-mascot{display:inline-flex;align-items:center;justify-content:center;width:58px;height:64px;vertical-align:middle;overflow:visible}
-.flame-mascot svg{width:100%;height:100%;overflow:visible;animation:mascot-bounce 1.6s ease-in-out infinite;transform-origin:50% 100%}
-.flame-mascot .flame-layer{transform-box:fill-box;transform-origin:50% 100%;animation:mascot-dance 1s ease-in-out infinite alternate}
-.flame-mascot .flame-inner{animation-duration:.75s;animation-delay:-.2s}
-.flame-mascot .flame-eyes{transform-box:fill-box;transform-origin:center;animation:mascot-blink 3.5s infinite}
-.flame-mascot .flame-spark{animation:mascot-spark 1.8s ease-out infinite;opacity:0}
-.flame-mascot .flame-spark:nth-of-type(2){animation-delay:-.6s}
-.flame-mascot .flame-spark:nth-of-type(3){animation-delay:-1.2s}
-@keyframes mascot-bounce{0%,45%,100%{transform:none}10%{transform:scale(1.08,.92)}25%{transform:translateY(-5px) scale(.96,1.05)}38%{transform:scale(1.04,.96)}}
-@keyframes mascot-dance{from{transform:scale(1,.97) skewX(-3deg)}to{transform:scale(1.02,1.03) skewX(3deg)}}
-@keyframes mascot-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-@keyframes mascot-spark{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-20px);opacity:0}}
-.flame-cycle{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff5e9;color:#70330d}
-.flame-cycle-track{height:8px;background:#f3d6bd;border-radius:99px;overflow:hidden;flex:1}
-.flame-cycle-fill{height:100%;background:linear-gradient(90deg,#ff5a36,#ffa51f);border-radius:99px;transition:width .35s ease}
-.flame-cycle strong{white-space:nowrap}
-.flame-award-pop{animation:award-pop .7s ease}
-@keyframes award-pop{0%{transform:scale(.7);filter:brightness(1)}55%{transform:scale(1.25);filter:brightness(1.2)}100%{transform:scale(1);filter:none}}
-
-
-.teacher{position:fixed;right:22px;bottom:18px;z-index:30;display:flex;align-items:end;gap:8px;cursor:grab;user-select:none;touch-action:none}
-.teacher .speech{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 13px;border-radius:14px 14px 3px 14px;max-width:205px;font-size:12px;color:#45586e}
-.foguinho-helper{width:170px;height:190px;flex:0 0 170px;cursor:grab;touch-action:none;user-select:none}
-.foguinho-helper iframe{display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
-.teacher.helping .speech{border-color:#f2b5bc;box-shadow:0 8px 26px #e84b5530}
-@media(max-width:760px){.teacher{right:8px;bottom:8px}.teacher .speech{max-width:145px;font-size:11px}.foguinho-helper{width:118px;height:145px;flex-basis:118px}}
-/* Garante que a tela de entrada nunca permaneça no fluxo depois do login. */
-#login.hidden,body.authenticated #login{display:none!important}
-body.authenticated #app{display:block!important;min-height:100vh}
-html,body{min-height:100%;overflow-x:hidden}
-
-
-
-.daily-completion{margin-top:14px;padding:15px 17px;border:1px solid #bfe5cc;background:#effaf2;color:#216b3b;border-radius:14px;font-weight:750}
-.daily-completion[hidden]{display:none!important}
-.view.active{animation:estudaViewIn .18s ease-out}
-@keyframes estudaViewIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.subject-progress{height:5px;background:#ffffffa8;border-radius:9px;overflow:hidden;margin-top:8px;min-width:90px}.subject-progress i{display:block;height:100%;background:var(--blue2);border-radius:9px}.subject-search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:#fff;color:var(--ink)}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.overview-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.overview-card h3{margin:0 0 10px;font-size:16px}.grade-steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.grade-step{border-radius:8px;background:#eef3f8;padding:7px 2px;text-align:center;font-size:10px;color:#64758a}.grade-step.done{background:#e5f5eb;color:#216b3b;font-weight:800}.study-days{display:flex;gap:6px;flex-wrap:wrap}.study-day{width:28px;height:30px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:11px;color:#8793a2}.study-day.done{background:#fff0d8;color:#a35b12}.overview-note{font-size:12px;color:var(--muted);margin-top:8px}.loading-cover{position:fixed;inset:0;z-index:10001;background:#10243c65;display:grid;place-items:center}.loading-card{background:#fff;padding:22px 26px;border-radius:16px;box-shadow:0 15px 45px #10243c35;font-weight:800}.loading-card:before{content:'';display:inline-block;width:15px;height:15px;border:3px solid #dbeafa;border-top-color:var(--blue);border-radius:50%;margin-right:10px;vertical-align:-3px;animation:loadspin .7s linear infinite}@keyframes loadspin{to{transform:rotate(360deg)}}@media(max-width:760px){.overview-grid{grid-template-columns:1fr}.grade-steps{gap:3px}.grade-step{font-size:9px;padding:6px 1px}}.curriculum-intro{margin-top:24px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}.curriculum-intro h2{margin:0}.curriculum-intro p,.curriculum-footnote{color:var(--muted);font-size:13px;line-height:1.55}.curriculum-years{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.curriculum-year{border:1px solid var(--line);background:#f4f7fb;color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}.curriculum-year.active{background:var(--blue);color:#fff;border-color:var(--blue)}.curriculum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.curriculum-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.curriculum-card h3{font-size:15px;margin:0 0 8px;color:var(--blue)}.curriculum-card p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}.curriculum-footnote{margin:12px 2px}@media(max-width:760px){.curriculum-grid{grid-template-columns:1fr}}.answer.wrong{border-color:#dc5960;background:#fff0f0;color:#9c2630}.answer.correct{border-color:#36a36a;background:#eaf8ef;color:#216b3b;font-weight:800}
-/* Jornada visual da sequência de foguinhos */
-.streak-journey{margin-top:16px;padding:14px 12px;border:1px solid #f0d9c5;border-radius:16px;background:linear-gradient(135deg,#fffaf4,#fff)}
-.streak-journey-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:850}
-.streak-journey-head small{font-size:11px;color:#788596;font-weight:650}
-.streak-days{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
-.streak-day{flex:0 0 58px;min-height:74px;border:1px solid #eadfd5;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8b929c}
-.streak-day .day-flame{font-size:23px;line-height:1;filter:grayscale(1);opacity:.28}
-.streak-day strong{font-size:11px}
-.streak-day.earned{border-color:var(--stage-border);background:var(--stage-bg);color:#533b2d;box-shadow:0 3px 10px #6b422015}
-.streak-day.earned .day-flame{filter:none;opacity:1;animation:dayFlamePulse 1.8s ease-in-out infinite}
-.streak-day.today{outline:2px solid var(--stage-color);outline-offset:1px}
-.streak-day.milestone{border-width:2px}
-.flame-mascot[data-stage="1"]{--stage-outer:#ff5a36;--stage-mid:#ffa51f;--stage-core:#ffe45c}
-.flame-mascot[data-stage="3"]{--stage-outer:#ff3e55;--stage-mid:#ff8b32;--stage-core:#fff06a}
-.flame-mascot[data-stage="7"]{--stage-outer:#9a55e8;--stage-mid:#ff6b87;--stage-core:#ffe27a}
-.flame-mascot[data-stage="30"]{--stage-outer:#2878e8;--stage-mid:#54c8ff;--stage-core:#e5fbff}
-.flame-mascot[data-stage="100"]{--stage-outer:#b77916;--stage-mid:#ffd34f;--stage-core:#fff8c9}
-.flame-mascot[data-stage] .flame-layer:first-child{fill:var(--stage-outer)!important}
-.flame-mascot[data-stage] .flame-inner:nth-of-type(2){fill:var(--stage-mid)!important}
-.flame-mascot[data-stage] .flame-inner:nth-of-type(3){fill:var(--stage-core)!important}
-.flame-mascot[data-stage="3"] svg,.flame-mascot[data-stage="7"] svg,.flame-mascot[data-stage="30"] svg,.flame-mascot[data-stage="100"] svg{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--stage-outer) 48%,transparent))}
-.streak-celebration{position:fixed;z-index:10050;left:50%;top:18%;transform:translateX(-50%);width:min(340px,calc(100vw - 32px));padding:20px 18px;text-align:center;border-radius:20px;background:#fff;box-shadow:0 18px 60px #172b4660;border:2px solid var(--stage-color);animation:streakCelebrate .55s cubic-bezier(.2,.9,.2,1) both;pointer-events:none}
-.streak-celebration .celebration-flame{font-size:48px;display:block;animation:dayFlamePulse .8s ease-in-out infinite}
-.streak-celebration strong{display:block;font-size:21px;margin:5px 0;color:#26364a}
-.streak-celebration span:last-child{font-size:13px;color:#627184}
-@keyframes dayFlamePulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.12)}}
-@keyframes streakCelebrate{from{opacity:0;transform:translate(-50%,14px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.streak-day.earned .day-flame,.streak-celebration .celebration-flame{animation:none}}
-
+:root{box-sizing:border-box;--blue:#1457a6;--orange:#f28a24;--ink:#172b45;--line:#e3eaf3;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;background:#f5f8fc;color:var(--ink);min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+aside.menu{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:22px;font-weight:900;color:var(--blue);padding:0 10px 18px}.logo b{color:var(--orange)}
+.menu button{text-align:left;font:inherit;font-weight:700;color:#596b81;background:none;border:0;border-radius:12px;padding:12px 14px;cursor:pointer}
+.menu button.alvo{background:#eaf3ff;color:var(--blue)}
+.menu button.pisca{animation:pisca 1s ease-in-out 3}
+@keyframes pisca{50%{box-shadow:0 0 0 6px #f28a2438;background:#fff3e4}}
+main{padding:34px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.cards div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-height:100px}
+#tools{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+#tools input{font:inherit;border:1px solid var(--line);border-radius:30px;padding:10px 16px;width:160px}
+#tools button{font:inherit;border:0;border-radius:30px;padding:10px 20px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+#fog{position:fixed;z-index:20;left:0;top:0;width:150px;height:180px;pointer-events:none;will-change:transform}
+#fog canvas{display:block}
+#bal{position:fixed;z-index:21;left:0;top:0;max-width:210px;background:#fff;border:1px solid var(--orange);box-shadow:0 8px 26px #f28a2430;border-radius:14px 14px 14px 3px;padding:10px 14px;font-size:13px;opacity:0;transition:opacity .35s;pointer-events:none}
+#bal.on{opacity:1}
+@media(max-width:760px){body{grid-template-columns:1fr;padding-bottom:70px}aside.menu{position:fixed;z-index:10;bottom:0;left:0;right:0;flex-direction:row;overflow-x:auto;border-right:0;border-top:1px solid var(--line);padding:8px}.logo{display:none}.menu button{white-space:nowrap;padding:10px 14px}#fog{width:120px;height:150px}main{padding:22px}}
 </style>
 </head>
 <body>
-<div id="login" class="login">
- <section class="login-art"><div class="brand">Estuda<span>Pro</span></div><h1>Aprender hoje.<br>Conquistar amanhã.</h1><p>Um espaço feito para aprender no seu ritmo, praticar e descobrir coisas novas todos os dias.</p><div class="book-stack">📘 ✏️ 📚</div></section>
- <section class="login-panel"><div class="login-box"><div class="brand">Estuda<span>Pro</span></div><div class="school-mark">ÁREA DO ALUNO · 1º AO 9º ANO</div><h2>Bem-vindo ao EstudaPro</h2><p class="sub">Entre para acessar suas matérias, atividades e seu progresso escolar.</p>
- <div class="field school-year"><label for="studentYear">Seu ano escolar</label><select id="studentYear"><option value="1º ano">1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select></div>
-  <form id="loginForm" class="email-form" method="post" autocomplete="on" onsubmit="event.preventDefault();if(typeof window.authenticateUsername==='function'){window.authenticateUsername(event)}else{const n=document.getElementById('loginNotice');n.textContent='O sistema de acesso não carregou corretamente. Atualize a página e tente novamente.';n.hidden=false;}return false;">
-   <div class="field"><label for="studentUsername">Nome de usuário</label><input id="studentUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" placeholder="Ex.: aluno123" required></div>
-   <div class="field hidden" id="studentNameField"><label for="studentName">Nome completo do aluno</label><input id="studentName" name="name" autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
-   <div class="field" id="studentPasswordField"><label for="studentPassword">Senha</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required></div>
-   <div class="field hidden" id="guardianEmailField"><label for="guardianEmail">E-mail do responsável</label><input id="guardianEmail" type="email" autocomplete="email" maxlength="254" placeholder="responsavel@exemplo.com"></div>
-   <button class="primary" id="usernameSubmit" type="submit" style="width:100%">Entrar no EstudaPro</button>
-   <button type="button" class="email-toggle" id="forgotPasswordBtn" style="margin-top:7px">Esqueci a senha do responsável</button>
-   <button type="button" class="email-toggle" id="createAccountBtn" style="margin-top:9px">Criar conta de aluno</button>
-   <button type="button" class="email-toggle" id="guardianAccountBtn" style="margin-top:7px">Criar conta de responsável</button>
-   <button type="button" class="email-toggle" id="teacherAccountBtn" style="margin-top:7px">Criar conta de professor</button>
-   <p class="muted-note">Qualquer aluno do 1º ao 9º ano pode criar sua conta. Para entrar, informe o nome de usuário e a senha da própria conta. Para outra pessoa usar este aparelho, toque em “Trocar de conta / sair” e depois entre com os dados dela. Cada conta mantém seu próprio perfil e progresso.</p>
-  </form>
- <p id="loginNotice" class="login-notice" role="status" aria-live="polite" hidden></p><p class="muted-note">Qualquer aluno do 1º ao 9º ano pode participar. Se ainda não tem conta, toque em “Criar conta de aluno” para se cadastrar gratuitamente. <span class="legal-links">Privacidade · Termos</span></p></div></section>
-</div>
-<div id="app" class="app hidden"><div class="shell">
-<aside class="sidebar" id="sidebar"><div class="logo">Estuda<span>Pro</span></div><nav class="nav"><button class="active" data-view="home"><span class="ico">⌂</span>Início</button><button data-view="subjects"><span class="ico">▦</span>Todas as matérias</button><div class="nav-group-label">DISCIPLINAS</div><button class="subject-nav" data-subject="Matemática"><span class="ico">➗</span>Matemática</button><button class="subject-nav" data-subject="Português"><span class="ico">📖</span>Português</button><button class="subject-nav" data-subject="Ciências"><span class="ico">🔬</span>Ciências</button><button class="subject-nav" data-subject="História"><span class="ico">🏛️</span>História</button><button class="subject-nav" data-subject="Geografia"><span class="ico">🌎</span>Geografia</button><button class="subject-nav" data-subject="Arte"><span class="ico">🎨</span>Arte</button><button class="subject-nav" data-subject="Inglês"><span class="ico">🔤</span>Inglês</button><button class="subject-nav" data-subject="Leitura"><span class="ico">📚</span>Leitura</button><button data-view="tabuada"><span class="ico">×</span>Treino de tabuada</button><button data-view="profile"><span class="ico">◎</span>Meu perfil</button><button data-view="history"><span class="ico">◷</span>Meu histórico</button><button data-view="help"><span class="ico">?</span>Ajuda</button><button data-view="guardian" hidden><span class="ico">⌂</span>Área do responsável</button><button data-view="admin" hidden><span class="ico">⚙</span>Administração</button><button data-view="teacher" hidden><span class="ico">👥</span>Minhas turmas e alunos</button><button data-view="teacher-subjects" hidden><span class="ico">📚</span>Matérias</button></nav><div class="side-bottom">Seu espaço de aprendizagem<br><b>Um passo de cada vez.</b><button type="button" id="logoutBtn" class="email-toggle" style="margin-top:12px;width:100%">Trocar de conta / sair</button></div></aside>
-<main class="main"><header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div><div class="eyebrow">ÁREA DO ALUNO</div><div class="page-title" id="pageTitle">Início</div></div></div><div class="top-actions"><span id="saveStatus" class="small" role="status" aria-live="polite">Progresso sincronizado</span><div class="streak">🔥 <span id="streakCount">0</span> foguinhos</div><button class="bell new" id="bell" aria-label="Notificações">♧</button><div class="avatar" id="topAvatar">🧑‍🎓</div></div><div class="notification-panel" id="notices"><h3>Notificações</h3><div class="notice"><b>Seu espaço está pronto!</b>Comece pelas atividades liberadas para hoje.</div><div class="notice"><b>Uma dica do Foguinho</b>Pratique um pouco todos os dias. A constância faz diferença.</div></div></header>
-<div class="content"><div id="connectionStatus" class="daily-completion" hidden role="alert">Você está sem conexão. Suas respostas ficam guardadas neste aparelho e serão sincronizadas quando a internet voltar.</div>
-<section class="view active" id="view-home"><div class="welcome"><div><div class="eyebrow">BEM-VINDO AO ESTUDAPRO</div><h1>Olá, <span id="welcomeName">estudante</span>!</h1><p>Vamos aprender algo novo hoje?</p></div></div>
-<div class="section-head"><div><h2>Seu progresso de hoje</h2><p>Conclua as atividades previstas para avançar.</p></div></div>
-<div class="progress-layout"><div class="panel"><div class="progress-row"><div><b>Atividades do dia</b><div class="small" id="taskProgressText">0 de 1 concluídas</div></div><b id="taskPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div><div class="flames" id="flames"><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span></div><div class="small" style="margin-top:8px">Últimos sete dias. O primeiro foguinho vem ao concluir uma matéria; os próximos são liberados após 24 horas completas.</div></div><div class="panel"><div class="progress-row"><b>Sequência de estudos</b><span class="flame-mascot" aria-label="Mascote foguinho animado" role="img"><svg viewBox="0 0 200 240"><path class="flame-layer" fill="#ff5a36" d="M100 230C45 230 25 190 35 150C42 122 62 112 58 75C85 88 92 110 94 118C112 90 108 50 90 15C145 45 150 95 143 125C156 118 162 105 163 92C192 135 185 230 100 230Z"/><path class="flame-layer flame-inner" fill="#ffa51f" d="M100 225C62 225 48 195 58 168C66 148 85 140 88 110C108 128 112 145 110 158C122 150 128 140 128 128C158 162 155 225 100 225Z"/><path class="flame-layer flame-inner" fill="#ffe45c" d="M100 220C78 220 70 202 78 186C85 173 98 166 100 148C122 168 134 220 100 220Z"/><circle class="flame-spark" cx="50" cy="80" r="5" fill="#ffa51f"/><circle class="flame-spark" cx="155" cy="70" r="4" fill="#ff5a36"/><circle class="flame-spark" cx="110" cy="40" r="3" fill="#ffa51f"/><g class="flame-eyes" fill="#3b1c12"><ellipse cx="82" cy="182" rx="8" ry="11"/><ellipse cx="118" cy="182" rx="8" ry="11"/></g><g fill="#fff"><circle cx="85" cy="178" r="3"/><circle cx="121" cy="178" r="3"/></g><path d="M86 201Q100 222 114 201Z" fill="#3b1c12"/><g fill="#ff5a36" opacity=".55"><ellipse cx="66" cy="199" rx="9" ry="5"/><ellipse cx="134" cy="199" rx="9" ry="5"/></g></svg></span></div><div style="font-size:30px;font-weight:900;margin-top:9px"><span id="streakBig">0</span> foguinhos</div><div class="flame-cycle"><span id="cycleLabel">0/7</span><div class="flame-cycle-track"><div class="flame-cycle-fill" id="cycleFill" style="width:0%"></div></div><strong id="cycleNext">Próximo marco: 7</strong></div><div class="streak-journey" aria-label="Histórico da sequência"><div class="streak-journey-head"><span>Sua sequência</span><small id="streakJourneyCaption">Dia a dia</small></div><div class="streak-days" id="streakDays" role="list" aria-label="Dias da sequência"></div></div><div class="small">Recorde: <b id="recordCount">0 foguinhos</b></div><div class="small" style="margin-top:10px">Cada novo foguinho fica disponível após 24 horas completas, contadas do horário da última conquista. Conquistas aos 3 dias e a cada novo ciclo de 7 dias: 7, 14, 21, 28 e assim por diante.</div><div class="small" id="nextFlameInfo" style="margin-top:8px" aria-live="polite">O primeiro foguinho será liberado ao concluir uma matéria.</div></div></div>
-<div class="section-head"><div><h2>Suas matérias</h2><p>Escolha uma matéria para abrir as atividades disponíveis.</p></div></div><input class="subject-search" id="homeSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="homeSubjects"></div>
-<div class="section-head"><div><h2>Atividades de hoje</h2><p>Somente tarefas liberadas para o seu ano escolar.</p></div></div><div class="task-list" id="dailyTasks"></div><div id="dailyCompletionMessage" class="daily-completion" hidden role="status" aria-live="polite"></div><div id="learningOverview"></div>
-</section>
-<section class="view" id="view-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Explore as matérias e consulte o que se aprende em cada ano.</p></div></div><input class="subject-search" id="allSubjectSearch" type="search" placeholder="Buscar matéria..." aria-label="Buscar matéria"><div class="subjects" id="allSubjects"></div><div id="curriculumContent"></div></section>
-<section class="view" id="view-activity"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2 id="activityTitle">Atividade</h2><p id="activitySubtitle">Prática de conhecimentos • nível introdutório.</p></div></div><div class="panel"><div class="activity-top"><b id="activityCounter">Questão 1 de 3</b><span class="pill" id="activityScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="activityProgress" style="width:0%"></div></div><div class="question" id="activityQuestion"></div><div class="answers" id="activityAnswers"></div><div id="activityFeedback" aria-live="polite"></div><button class="primary hidden" id="nextActivity" style="margin-top:15px">Próxima questão</button><button class="primary hidden" id="finishActivity" style="margin-top:15px">Concluir atividade</button></div></div></section>
-<section class="view" id="view-tabuada"><div class="activity"><div class="section-head" style="margin-top:0"><div><h2>Treino de tabuada</h2><p>Dez questões por treino. Escolha uma tabuada para praticar.</p></div></div><div class="panel" id="mathSetup"><div class="field"><label for="tableChoice">Escolha a tabuada</label><select id="tableChoice" style="padding:13px;border:1px solid var(--line);border-radius:12px"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><button class="primary" id="startMath">Começar treino</button><p class="small">A meta diária é de 10 acertos. Seus resultados ficam salvos neste navegador.</p></div><div class="panel hidden" id="mathRun"><div class="activity-top"><b id="mathCounter">Questão 1 de 10</b><span class="pill" id="mathScore">0 acertos</span></div><div class="progress-track"><div class="progress-fill" id="mathProgress" style="width:10%"></div></div><div class="question" id="mathQuestion"></div><div class="answers" id="mathAnswers"></div><div id="mathFeedback"></div><button class="primary hidden" id="nextMath" style="margin-top:15px">Próxima questão</button></div><div class="panel hidden" id="mathResult"></div></div></section>
-<section class="view" id="view-profile"><div class="section-head" style="margin-top:0"><div><h2>Meu perfil</h2><p>Veja suas informações e seu progresso.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div class="profile-pic" id="profilePic">🧑‍🎓</div><h2 id="profileName">Estudante</h2><p class="small" id="profileYear">Ano escolar</p><label class="small" style="display:inline-block;margin-top:12px">Escolher personagem <select id="avatarChoice" style="display:block;margin-top:7px;padding:9px;border:1px solid var(--line);border-radius:10px"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option></select></label></div><div class="panel"><h3>Seu caminho de aprendizagem</h3><div class="stat-grid"><div class="stat"><span class="small">Atividades concluídas</span><b id="profileDone">0</b></div><div class="stat"><span class="small">Sequência atual</span><b id="profileStreak">0</b></div><div class="stat"><span class="small">Recorde</span><b id="profileRecord">0</b></div></div><p class="small" style="margin-top:20px">Primeiro acesso: <b id="firstAccess">Hoje</b></p></div></div><div class="panel" style="margin-top:16px"><h3>Vincular responsável</h3><p class="small">Se o responsável enviou um código de convite, insira-o aqui para compartilhar seu progresso com segurança.</p><div class="field"><label for="guardianInviteCode">Código de convite</label><input id="guardianInviteCode" maxlength="60" autocomplete="off" placeholder="Cole o código recebido"></div><button class="primary" type="button" id="acceptGuardianInviteBtn">Vincular responsável</button><p id="guardianLinkNotice" class="small" role="status" aria-live="polite"></p></div><div class="panel" style="margin-top:16px"><h3>Entrar em uma turma</h3><p class="small">Digite o código fornecido pelo professor. Ele só funciona para o seu ano escolar.</p><div class="field"><label for="studentClassCode">Código da turma</label><input id="studentClassCode" maxlength="8" autocomplete="off" placeholder="Ex.: A1B2C3D4"></div><button class="primary" type="button" id="joinTeacherClassBtn">Entrar na turma</button><p id="studentClassNotice" class="small" role="status" aria-live="polite"></p></div></section>
-<section class="view" id="view-history"><div class="section-head" style="margin-top:0"><div><h2>Meu histórico</h2><p>Treinos e atividades registrados com data e horário de Brasília.</p></div></div><div class="panel" id="historyList"><div class="empty">Você ainda não concluiu atividades.</div></div></section><section class="view" id="view-guardian"><div class="section-head" style="margin-top:0"><div><h2>Área do responsável</h2><p>Acompanhe somente os alunos vinculados à sua conta.</p></div></div><div class="panel"><h3>Vincular um aluno</h3><p>Gere um código temporário e peça ao aluno para inseri-lo no próprio perfil. O código expira em 30 minutos e só pode ser usado uma vez.</p><button class="primary" type="button" id="createGuardianInviteBtn">Gerar código de vínculo</button><div id="guardianInviteResult" class="small" role="status" aria-live="polite" style="margin-top:12px"></div></div><div class="section-head"><div><h2>Alunos vinculados</h2><p>Os dados são carregados da conta e protegidos por vínculo individual.</p></div></div><div id="guardianChildren" class="panel"><div class="empty">Carregando...</div></div></section><section class="view" id="view-admin"><div class="section-head" style="margin-top:0"><div><h2>Administração do EstudaPro</h2><p>Gerencie contas de alunos e consulte o registro de ações administrativas.</p></div></div><div class="panel"><div class="stat-grid"><div class="stat"><span class="small">Alunos cadastrados</span><b id="adminStudentCount">0</b></div><div class="stat"><span class="small">Contas bloqueadas</span><b id="adminBlockedCount">0</b></div></div></div><div class="section-head"><div><h2>Contas de alunos</h2><p>Bloquear impede novos acessos. Excluir remove permanentemente a conta e os dados vinculados.</p></div></div><div id="adminStudents" class="panel"><div class="empty">Carregando...</div></div><div class="section-head"><div><h2>Auditoria</h2><p>Últimas ações administrativas registradas.</p></div></div><div id="adminAudit" class="panel"><div class="empty">Carregando...</div></div></section><section class="view" id="view-teacher">
-<div class="section-head" style="margin-top:0"><div><h2>Minhas turmas e alunos</h2><p>Organize suas turmas e acompanhe a participação dos alunos.</p></div></div>
-<div class="panel">
-<h3>Criar turma</h3><div class="form-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
-<div class="field"><label for="teacherClassName">Nome da turma</label><input id="teacherClassName" maxlength="80" placeholder="Ex.: 5º ano A"></div>
-<div class="field"><label for="teacherClassYear">Ano escolar</label><select id="teacherClassYear"><option value="1">1º ano</option><option value="2">2º ano</option><option value="3">3º ano</option><option value="4">4º ano</option><option value="5">5º ano</option><option value="6">6º ano</option><option value="7">7º ano</option><option value="8">8º ano</option><option value="9">9º ano</option></select></div></div>
-<button class="primary" id="createTeacherClassBtn" type="button">Criar turma e gerar código</button><p class="small" id="teacherClassNotice" role="status" aria-live="polite"></p>
-</div>
-<div class="section-head"><div><h2>Minhas turmas</h2><p>Compartilhe o código somente com os alunos da turma correspondente.</p></div><button class="email-toggle" id="refreshTeacherClassesBtn" type="button">Atualizar</button></div>
-<div id="teacherClasses" class="panel"><div class="empty">Carregando turmas…</div></div>
-</section><section class="view" id="view-teacher-subjects"><div class="section-head" style="margin-top:0"><div><h2>Matérias</h2><p>Área reservada para os professores prepararem e implementarem os conteúdos das disciplinas.</p></div></div><div class="panel"><div class="empty">As ferramentas de criação e implementação das matérias serão disponibilizadas nesta área.</div><div class="task-list"><div class="task"><strong>Matemática</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Português</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Ciências</strong><span class="pill">Em implementação</span></div><div class="task"><strong>História</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Geografia</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Arte</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Inglês</strong><span class="pill">Em implementação</span></div><div class="task"><strong>Leitura</strong><span class="pill">Em implementação</span></div></div></div></section><section class="view" id="view-help"><div class="section-head" style="margin-top:0"><div><h2>Ajuda e perguntas frequentes</h2><p>Orientações para usar o EstudaPro.</p></div></div><div class="panel"><h3>Como acompanhar meu progresso?</h3><p>Conclua as atividades disponíveis. O histórico, os dias de estudo e o desempenho por matéria são atualizados após cada conclusão.</p><h3>Como funcionam os foguinhos?</h3><p>O primeiro é concedido após uma atividade concluída. Os próximos dependem de 24 horas completas desde a última conquista. A sequência considera os dias em que houve atividade concluída.</p><h3>O que acontece quando erro uma questão?</h3><p>O EstudaPro mostra a resposta correta e uma explicação para ajudar na aprendizagem.</p><h3>Meu progresso fica salvo?</h3><p>O progresso é sincronizado com sua conta quando a conexão está disponível. Evite sair antes de aparecer a confirmação de conclusão.</p><h3>Como proteger minha conta?</h3><p>Não compartilhe sua senha. Cada aluno deve usar sua própria conta.</p></div></section>
-</div></main></div></div>
-<!-- Supabase é carregado de forma assíncrona por requireSupabase(); não bloquear o script principal. -->
-
-<aside id="teacher" class="teacher hidden" aria-label="Foguinho 3D, assistente de estudos">
- <div class="speech" id="teacherSpeech" role="status" aria-live="polite">Olá! Vamos estudar?</div>
- <div class="foguinho-helper" role="img" aria-label="Foguinho 3D com óculos, uniforme EstudaPro e régua">
-  <iframe src="./foguinho-3d.html?v=3" title="Foguinho 3D do EstudaPro" tabindex="-1" aria-hidden="true" data-foguinho-embedded="true"></iframe>
- </div>
-</aside>
+<aside class="menu" id="menu"><p class="logo">Estuda<b>Pro</b></p><button data-v="1">Início</button><button data-v="2" id="alvo">Todas as matérias</button><button data-v="3">Treino de tabuada</button><button data-v="4">Meu perfil</button></aside>
+<main><h1 id="ola">Olá, estudante!</h1><p>Vamos aprender algo novo hoje?</p>
+<div class="cards"><div>Atividades do dia<br><b>0 de 1</b></div><div>Sequência<br><b>0 foguinhos</b></div><div>Próximo marco<br><b>7</b></div></div>
+<div id="tools"><input id="campo" value="Igor" maxlength="24" aria-label="Nome do aluno"><button id="nome">Usar este nome</button><button id="rep">Repetir a apresentação</button></div></main>
+<div id="fog"></div>
+<div id="bal" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// Foguinho 3D incorporado: elimina dependência de uma segunda página do GitHub Pages.
-(()=>{const frame=document.querySelector('#teacher iframe[data-foguinho-embedded]');if(frame){frame.srcdoc=decodeURIComponent("%3C!doctype%20html%3E%0A%3Chtml%20lang%3D%22pt-BR%22%3E%0A%3Chead%3E%0A%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2C%20initial-scale%3D1%2C%20viewport-fit%3Dcover%22%3E%0A%3Ctitle%3EFoguinho%203D%20%E2%80%94%20EstudaPro%3C%2Ftitle%3E%0A%3Cstyle%3E%0Ahtml%2Cbody%7Bwidth%3A100%25%3Bheight%3A100%25%3Bmargin%3A0%3Boverflow%3Ahidden%3Bbackground%3Atransparent%7D%0Acanvas%7Bdisplay%3Ablock%3Bwidth%3A100%25%3Bheight%3A100%25%3Bpointer-events%3Anone%7D%0A%3C%2Fstyle%3E%0A%3C%2Fhead%3E%0A%3Cbody%3E%0A%3Cscript%3E%0Afunction%20loadThree()%7B%0A%20if(window.THREE)return%20Promise.resolve()%3B%0A%20const%20urls%3D%5B%0A%20%20'https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2Fthree%400.128.0%2Fbuild%2Fthree.min.js'%2C%0A%20%20'https%3A%2F%2Fcdnjs.cloudflare.com%2Fajax%2Flibs%2Fthree.js%2Fr128%2Fthree.min.js'%2C%0A%20%20'https%3A%2F%2Funpkg.com%2Fthree%400.128.0%2Fbuild%2Fthree.min.js'%0A%20%5D%3B%0A%20return%20new%20Promise((resolve%2Creject)%3D%3E%7B%0A%20%20let%20i%3D0%3B%0A%20%20const%20next%3D()%3D%3E%7B%0A%20%20%20if(window.THREE)%7Bresolve()%3Breturn%3B%7D%0A%20%20%20if(i%3E%3Durls.length)%7Breject(new%20Error('N%C3%A3o%20foi%20poss%C3%ADvel%20carregar%20a%20biblioteca%203D.%20Verifique%20a%20conex%C3%A3o%20com%20a%20internet.'))%3Breturn%3B%7D%0A%20%20%20const%20script%3Ddocument.createElement('script')%3B%0A%20%20%20script.src%3Durls%5Bi%2B%2B%5D%3Bscript.async%3Dtrue%3B%0A%20%20%20script.onload%3D()%3D%3Ewindow.THREE%3Fresolve()%3Anext()%3B%0A%20%20%20script.onerror%3Dnext%3B%0A%20%20%20document.head.appendChild(script)%3B%0A%20%20%7D%3B%0A%20%20next()%3B%0A%20%7D)%3B%0A%7D%0Aasync%20function%20boot()%7B%0A%20await%20loadThree()%3B%0A%20try%7B%0Aconst%20R%3Dnew%20THREE.WebGLRenderer(%7Bantialias%3Atrue%2Calpha%3Atrue%7D)%3BR.setPixelRatio(Math.min(devicePixelRatio%2C2))%3BR.setClearColor(0x000000%2C0)%3BR.shadowMap.enabled%3Dtrue%3Bdocument.body.appendChild(R.domElement)%3B%0Aconst%20S%3Dnew%20THREE.Scene()%2CC%3Dnew%20THREE.PerspectiveCamera(35%2C1%2C.1%2C100)%2CV%3DTHREE.Vector3%3B%0AS.add(new%20THREE.HemisphereLight(0xffffff%2C0x443366%2C.75))%3B%0Aconst%20sun%3Dnew%20THREE.DirectionalLight(0xffffff%2C.65)%3Bsun.position.set(3%2C8%2C6)%3Bsun.castShadow%3Dtrue%3BS.add(sun)%3B%0Aconst%20glow%3Dnew%20THREE.PointLight(0xff7a00%2C1%2C9)%3BS.add(glow)%3B%0Aconst%20mat%3D(c%2Co)%3D%3Enew%20THREE.MeshStandardMaterial(Object.assign(%7Bcolor%3Ac%2Croughness%3A.55%7D%2Co))%3B%0Aconst%20blue%3Dmat(0x1f3a9e)%2Cwhite%3Dmat(0xffffff)%2Cdark%3Dmat(0x221a22)%2Cyellow%3Dmat(0xffc21a)%2Cbrown%3Dmat(0x4a2008)%3B%0Afunction%20add(p%2Cg%2Cm%2Cx%3D0%2Cy%3D0%2Cz%3D0)%7Bconst%20o%3Dnew%20THREE.Mesh(g%2Cm)%3Bo.position.set(x%2Cy%2Cz)%3Bo.castShadow%3Dtrue%3Bp.add(o)%3Breturn%20o%7D%0Afunction%20ball(p%2Cr%2Cm%2Cx%2Cy%2Cz%2Csx%3D1%2Csy%3D1%2Csz%3D1)%7Bconst%20o%3Dadd(p%2Cnew%20THREE.SphereGeometry(r%2C32%2C24)%2Cm%2Cx%2Cy%2Cz)%3Bo.scale.set(sx%2Csy%2Csz)%3Breturn%20o%7D%0Afunction%20bone(p%2Cr%2Cm)%7Breturn%20add(p%2Cnew%20THREE.CylinderGeometry(r%2Cr%2C1%2C16)%2Cm)%7D%0Aconst%20up%3Dnew%20V(0%2C1%2C0)%3B%0Afunction%20link(o%2Ca%2Cb)%7Bconst%20d%3Db.clone().sub(a)%3Bo.position.copy(a).add(b).multiplyScalar(.5)%3Bo.scale.y%3Dd.length()%3Bo.quaternion.setFromUnitVectors(up%2Cd.normalize())%7D%0Aconst%20toy%3Dnew%20THREE.Group()%3BS.add(toy)%3B%0Aconst%20body%3Dnew%20THREE.Group()%3Btoy.add(body)%3B%0Aconst%20flame%3Dnew%20THREE.SphereGeometry(1%2C64%2C48)%2Cbase%3Dflame.attributes.position.array.slice()%3B%0Aconst%20cols%3D%5B%5D%2Cc%3Dnew%20THREE.Color()%3B%0Afor(let%20i%3D0%3Bi%3Cbase.length%3Bi%2B%3D3)%7Bc.set(0xff5a00).lerp(new%20THREE.Color(0xffd21a)%2CMath.max(0%2C1-Math.hypot(base%5Bi%5D%2Cbase%5Bi%2B1%5D%2B.3)*.9))%3Bcols.push(c.r%2Cc.g%2Cc.b)%7D%0Aflame.setAttribute('color'%2Cnew%20THREE.Float32BufferAttribute(cols%2C3))%3B%0Aadd(body%2Cflame%2Cnew%20THREE.MeshStandardMaterial(%7BvertexColors%3Atrue%2Cemissive%3A0xff6a00%2CemissiveIntensity%3A.35%2Croughness%3A.7%7D)%2C0%2C1.65%2C0)%3B%0Afunction%20burn(t)%7Bconst%20a%3Dflame.attributes.position.array%3Bfor(let%20i%3D0%3Bi%3Ca.length%3Bi%2B%3D3)%7Bconst%20x%3Dbase%5Bi%5D%2Cy%3Dbase%5Bi%2B1%5D%2Cz%3Dbase%5Bi%2B2%5D%2Ch%3DMath.max(0%2Cy)%2Cfront%3Dz%3E.4%3F.15%3A1%3Bconst%20w%3DMath.sin(x*7%2Bt*6)*Math.sin(z*6-t*4)*h*h*.35*front%2Ctall%3Dh*h*h*(.75%2B.35*Math.sin(x*9%2Bz*5%2Bt*7))*front%3Ba%5Bi%5D%3Dx*.86*(1-h*h*.25)%2Bw%3Ba%5Bi%2B1%5D%3Dy*.86%2Btall%3Ba%5Bi%2B2%5D%3Dz*.74*(1-h*h*.25)%7Dflame.attributes.position.needsUpdate%3Dtrue%3Bflame.computeVertexNormals()%7D%0Aconst%20eyes%3D%5B%5D%3B%0Afor(const%20x%20of%5B-.3%2C.3%5D)%7Bconst%20e%3Dnew%20THREE.Group()%3Be.position.set(x%2C1.75%2C.68)%3Bbody.add(e)%3Beyes.push(e)%3Bball(e%2C.2%2Cwhite%2C0%2C0%2C0%2C1%2C1.15%2C.55)%3Bball(e%2C.12%2Cbrown%2C0%2C-.02%2C.1%2C1%2C1%2C.5)%3Bball(e%2C.04%2Cwhite%2C.05%2C.04%2C.17)%3Badd(body%2Cnew%20THREE.TorusGeometry(.27%2C.035%2C12%2C4)%2Cdark%2Cx%2C1.76%2C.86).rotation.z%3DMath.PI%2F4%3Badd(body%2Cnew%20THREE.TorusGeometry(.2%2C.035%2C10%2C20%2CMath.PI*.6)%2Cdark%2Cx%2C2.0%2C.75).rotation.z%3DMath.PI*.2%7D%0Aadd(body%2Cnew%20THREE.BoxGeometry(.22%2C.05%2C.05)%2Cdark%2C0%2C1.8%2C.86)%3B%0Aadd(body%2Cnew%20THREE.CircleGeometry(.24%2C32%2CMath.PI%2CMath.PI)%2Cmat(0x7a1408)%2C0%2C1.45%2C.77)%3B%0Aadd(body%2Cnew%20THREE.BoxGeometry(.38%2C.07%2C.04)%2Cwhite%2C0%2C1.43%2C.78)%3Bball(body%2C.11%2Cmat(0xff5a5a)%2C0%2C1.27%2C.76%2C1.2%2C.6%2C.25)%3B%0Aadd(body%2Cnew%20THREE.CylinderGeometry(.45%2C.6%2C.75%2C32)%2Cblue%2C0%2C.82%2C0)%3B%0Aadd(body%2Cnew%20THREE.TorusGeometry(.45%2C.13%2C16%2C32)%2Cblue%2C0%2C1.18%2C0).rotation.x%3DMath.PI%2F2%3B%0Afor(const%20x%20of%5B-.14%2C.14%5D)%7Badd(body%2Cnew%20THREE.CylinderGeometry(.022%2C.022%2C.34%2C8)%2Cwhite%2Cx%2C.98%2C.62)%3Bball(body%2C.04%2Cwhite%2Cx%2C.8%2C.62)%7D%0Aconst%20tc%3Ddocument.createElement('canvas')%3Btc.width%3D512%3Btc.height%3D128%3Bconst%20g%3Dtc.getContext('2d')%3Bg.font%3D'bold%2092px%20Arial'%3Bg.fillStyle%3D'%23fff'%3Bg.fillText('Estuda'%2C20%2C95)%3Bg.fillStyle%3D'%23ffc21a'%3Bg.fillText('Pro'%2C20%2Bg.measureText('Estuda').width%2C95)%3B%0Aadd(body%2Cnew%20THREE.PlaneGeometry(.82%2C.205)%2Cnew%20THREE.MeshBasicMaterial(%7Bmap%3Anew%20THREE.CanvasTexture(tc)%2Ctransparent%3Atrue%7D)%2C0%2C.64%2C.62)%3B%0Aadd(body%2Cnew%20THREE.BoxGeometry(.75%2C.75%2C.35)%2Cdark%2C0%2C.85%2C-.6)%3B%0Afunction%20glove(p)%7Bconst%20h%3Dnew%20THREE.Group()%3Bp.add(h)%3Bball(h%2C.2%2Cwhite%2C0%2C0%2C0%2C1%2C1%2C.85)%3Bfor(let%20i%3D0%3Bi%3C3%3Bi%2B%2B)ball(h%2C.07%2Cwhite%2C.08%2C.1-i*.1%2C.15%2C1.3%2C.8%2C1)%3Breturn%20h%7D%0Aconst%20arms%3D%5B-1%2C1%5D.map(s%3D%3E(%7Bs%2Ca%3Abone(body%2C.15%2Cblue)%2Cb%3Abone(body%2C.13%2Cblue)%2Ch%3Aglove(body)%7D))%3B%0Aball(arms%5B0%5D.h%2C.085%2Cwhite%2C0%2C.22%2C.02%2C1%2C1.7%2C1)%3B%0Aconst%20rc%3Ddocument.createElement('canvas')%3Brc.width%3D96%3Brc.height%3D512%3Bconst%20k%3Drc.getContext('2d')%3Bk.fillStyle%3D'%23ffc21a'%3Bk.fillRect(0%2C0%2C96%2C512)%3Bk.fillStyle%3D'%234a2008'%3Bfor(let%20y%3D20%2Ci%3D0%3By%3C500%3By%2B%3D24%2Ci%2B%2B)k.fillRect(0%2Cy%2Ci%254%3F28%3A50%2C7)%3B%0Aconst%20rm%3Dnew%20THREE.MeshStandardMaterial(%7Bmap%3Anew%20THREE.CanvasTexture(rc)%7D)%3B%0Aadd(arms%5B1%5D.h%2Cnew%20THREE.BoxGeometry(.24%2C1.35%2C.08)%2Crm%2C-.02%2C.2%2C.1).rotation.z%3D-.15%3B%0Aconst%20legs%3D%5B-1%2C1%5D.map(s%3D%3E%7Bconst%20shoe%3Dnew%20THREE.Group()%3Btoy.add(shoe)%3Bball(shoe%2C.27%2Cblue%2C0%2C.02%2C.1%2C1%2C.7%2C1.4)%3Badd(shoe%2Cnew%20THREE.CylinderGeometry(.28%2C.28%2C.09%2C24)%2Cwhite%2C0%2C-.12%2C.1).scale.z%3D1.4%3Bball(shoe%2C.16%2Cwhite%2C0%2C-.04%2C.36%2C1.2%2C.7%2C.9)%3Badd(shoe%2Cnew%20THREE.BoxGeometry(.24%2C.05%2C.2)%2Cwhite%2C0%2C.2%2C.18)%3Bball(shoe%2C.1%2Cyellow%2Cs*.22%2C.02%2C-.05%2C.4%2C.8%2C1.6)%3Breturn%7Bs%2Cshoe%2Ca%3Abone(toy%2C.14%2Cdark)%2Cb%3Abone(toy%2C.13%2Cdark)%2Cj%3Aball(toy%2C.14%2Cdark%2C0%2C0%2C0)%7D%7D)%3B%0Aconst%20sparks%3D%5B%5D%3Bfor(let%20i%3D0%3Bi%3C40%3Bi%2B%2B)%7Bconst%20p%3Dball(toy%2C.025%2Cnew%20THREE.MeshBasicMaterial(%7Bcolor%3Ai%252%3F0xffb627%3A0xff6a00%7D)%2C0%2C0%2C0)%3Bp.castShadow%3Dfalse%3Bsparks.push(p)%7D%0Aconst%20T%3D%5B0%2C.2%2C.35%2C.55%2C.75%2C.9%2C1%5D%2CB%3D%5B0%2C-.35%2C.35%2C1.15%2C-.3%2C.05%2C0%5D%2CF%3D%5B0%2C0%2C.12%2C1%2C0%2C0%2C0%5D%2CA%3D%5B0%2C-.2%2C.5%2C1%2C-.15%2C.05%2C0%5D%3B%0Afunction%20key(v%2Cp)%7Blet%20i%3D0%3Bwhile(p%3ET%5Bi%2B1%5D)i%2B%2B%3Blet%20u%3D(p-T%5Bi%5D)%2F(T%5Bi%2B1%5D-T%5Bi%5D)%3Bu%3Du*u*(3-2*u)%3Breturn%20v%5Bi%5D%2B(v%5Bi%2B1%5D-v%5Bi%5D)*u%7D%0Alet%20spin%3D0%3B%0Afunction%20size()%7Bconst%20w%3DMath.max(1%2Cdocument.documentElement.clientWidth)%2Ch%3DMath.max(1%2Cdocument.documentElement.clientHeight)%3BR.setSize(w%2Ch)%3BC.aspect%3Dw%2Fh%3Bconst%20d%3DMath.max(9%2C5.6%2FC.aspect)%3BC.position.set(0%2C2.6%2Cd)%3BC.lookAt(0%2C2%2C0)%3BC.updateProjectionMatrix()%7D%0AaddEventListener('resize'%2Csize)%3Bsize()%3B%0AR.setAnimationLoop(ms%3D%3E%7Bconst%20t%3Dms%2F1000%2Cp%3D(t%2F1.8)%251%2Cdy%3Dkey(B%2Cp)%2Cfy%3Dkey(F%2Cp)%2Ca%3Dkey(A%2Cp)%3Bbody.position.y%3Ddy%3Bconst%20q%3DMath.max(0%2C-dy)%3Bbody.scale.set(1%2Bq*.12%2C1-q*.1%2C1%2Bq*.12)%3Bbody.position.y%2B%3Dq*.08%3Btoy.rotation.y%3Dspin%2BMath.sin(t*.8)*.25%3Bburn(t)%3Bglow.position.set(0%2C2%2Bdy%2C1.4)%3Beyes.forEach(e%3D%3Ee.scale.y%3Dt%253%3C.12%3F.1%3A1)%3Bfor(const%20L%20of%20legs)%7Bconst%20hip%3Dnew%20V(L.s*.25%2C.82%2Bdy%2C0)%2Cfoot%3Dnew%20V(L.s*.36%2C.2%2Bfy%2C0)%2Cd%3Dhip.distanceTo(foot)%2Cknee%3Dhip.clone().add(foot).multiplyScalar(.5)%3Bknee.z%2B%3DMath.sqrt(Math.max(0%2C.16-d*d%2F4))%3Blink(L.a%2Chip%2Cknee)%3Blink(L.b%2Cknee%2Cfoot)%3BL.j.position.copy(knee)%3BL.shoe.position.copy(foot)%7Dfor(const%20m%20of%20arms)%7Bconst%20sh%3Dnew%20V(m.s*.45%2C1.08%2C0)%2Cel2%3Dnew%20V(m.s*.85%2C.82%2Ba*.25%2C.2)%2Chand%3Dnew%20V(m.s*1.02%2C1.0%2Ba*.75%2C.55)%3Blink(m.a%2Csh%2Cel2)%3Blink(m.b%2Cel2%2Chand)%3Bm.h.position.copy(hand)%7Dsparks.forEach((p%2Ci)%3D%3E%7Bconst%20u%3D(t*.45%2Bi*.137)%251%2Can%3Di*2.4%3Bp.position.set(Math.cos(an)*(.8%2Bu*.4)%2C1%2Bdy%2Bu*2.2%2CMath.sin(an)*.8)%3Bp.scale.setScalar(1-u)%7D)%3BR.render(S%2CC)%7D)%3B%0A%7Dcatch(e)%7B%0A%20%20console.error('Falha%20ao%20iniciar%20o%20Foguinho%203D%3A'%2Ce)%3B%0A%20%20document.body.innerHTML%3D'%3Cdiv%20style%3D%22height%3A100%25%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bcolor%3A%238b1e1e%3Bfont%3A12px%20Arial%3Btext-align%3Acenter%3Bpadding%3A12px%22%3EN%C3%A3o%20foi%20poss%C3%ADvel%20iniciar%20o%20Foguinho%203D%20neste%20navegador.%3C%2Fdiv%3E'%3B%0A%20%7D%0A%7D%0Aboot().catch(e%3D%3E%7B%0A%20console.error('Falha%20ao%20carregar%20o%20Foguinho%203D%3A'%2Ce)%3B%0A%20document.body.innerHTML%3D'%3Cdiv%20style%3D%22height%3A100%25%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bcolor%3A%238b1e1e%3Bfont%3A12px%20Arial%3Btext-align%3Acenter%3Bpadding%3A12px%22%3EFalha%20ao%20carregar%20o%20personagem%203D.%20Verifique%20a%20conex%C3%A3o.%3C%2Fdiv%3E'%3B%0A%7D)%3B%0A%3C%2Fscript%3E%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E");}})();
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;const box=document.getElementById('fog');box.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100),V=THREE.Vector3;
+S.add(new THREE.HemisphereLight(0xffffff,0x443366,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(3,8,6);sun.castShadow=true;S.add(sun);
+const glow=new THREE.PointLight(0xff7a00,1,9);S.add(glow);
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o));
+const blue=mat(0x1f3a9e),white=mat(0xffffff),dark=mat(0x221a22),yellow=mat(0xffc21a),brown=mat(0x4a2008);
+function add(p,g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}
+function ball(p,r,m,x,y,z,sx=1,sy=1,sz=1){const o=add(p,new THREE.SphereGeometry(r,32,24),m,x,y,z);o.scale.set(sx,sy,sz);return o}
+function bone(p,r,m){return add(p,new THREE.CylinderGeometry(r,r,1,16),m)}
+const up=new V(0,1,0);
+function link(o,a,b){const d=b.clone().sub(a);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=d.length();o.quaternion.setFromUnitVectors(up,d.normalize())}
+
+const floor=add(S,new THREE.CircleGeometry(1.4,48),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.castShadow=false;
+const toy=new THREE.Group();S.add(toy);
+const body=new THREE.Group();toy.add(body);
+
+const flame=new THREE.SphereGeometry(1,64,48),base=flame.attributes.position.array.slice();
+const cols=[],c=new THREE.Color();
+for(let i=0;i<base.length;i+=3){c.set(0xff5a00).lerp(new THREE.Color(0xffd21a),Math.max(0,1-Math.hypot(base[i],base[i+1]+.3)*.9));cols.push(c.r,c.g,c.b)}
+flame.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+add(body,flame,new THREE.MeshStandardMaterial({vertexColors:true,emissive:0xff6a00,emissiveIntensity:.35,roughness:.7}),0,1.65,0);
+function burn(t){const a=flame.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=base[i],y=base[i+1],z=base[i+2],h=Math.max(0,y),front=z>.4?.15:1;
+const w=Math.sin(x*7+t*6)*Math.sin(z*6-t*4)*h*h*.35*front,tall=h*h*h*(.75+.35*Math.sin(x*9+z*5+t*7))*front;
+a[i]=x*.86*(1-h*h*.25)+w;a[i+1]=y*.86+tall;a[i+2]=z*.74*(1-h*h*.25)}flame.attributes.position.needsUpdate=true;flame.computeVertexNormals()}
+
+const eyes=[];
+for(const x of[-.3,.3]){const e=new THREE.Group();e.position.set(x,1.75,.68);body.add(e);eyes.push(e);
+ball(e,.2,white,0,0,0,1,1.15,.55);ball(e,.12,brown,0,-.02,.1,1,1,.5);ball(e,.04,white,.05,.04,.17);
+add(body,new THREE.TorusGeometry(.27,.035,12,4),dark,x,1.76,.86).rotation.z=Math.PI/4;
+add(body,new THREE.TorusGeometry(.2,.035,10,20,Math.PI*.6),dark,x,2.0,.75).rotation.z=Math.PI*.2}
+add(body,new THREE.BoxGeometry(.22,.05,.05),dark,0,1.8,.86);
+const mouth=add(body,new THREE.CircleGeometry(.24,32,Math.PI,Math.PI),mat(0x7a1408),0,1.45,.77);
+add(body,new THREE.BoxGeometry(.38,.07,.04),white,0,1.43,.78);
+ball(body,.11,mat(0xff5a5a),0,1.27,.76,1.2,.6,.25);
+
+add(body,new THREE.CylinderGeometry(.45,.6,.75,32),blue,0,.82,0);
+add(body,new THREE.TorusGeometry(.45,.13,16,32),blue,0,1.18,0).rotation.x=Math.PI/2;
+for(const x of[-.14,.14]){add(body,new THREE.CylinderGeometry(.022,.022,.34,8),white,x,.98,.62);ball(body,.04,white,x,.8,.62)}
+const tc=document.createElement('canvas');tc.width=512;tc.height=128;const g=tc.getContext('2d');g.font='bold 92px Arial';g.fillStyle='#fff';g.fillText('Estuda',20,95);g.fillStyle='#ffc21a';g.fillText('Pro',20+g.measureText('Estuda').width,95);
+add(body,new THREE.PlaneGeometry(.82,.205),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(tc),transparent:true}),0,.64,.62);
+add(body,new THREE.BoxGeometry(.75,.75,.35),dark,0,.85,-.6);
+
+function glove(p){const h=new THREE.Group();p.add(h);ball(h,.2,white,0,0,0,1,1,.85);for(let i=0;i<3;i++)ball(h,.07,white,.08,.1-i*.1,.15,1.3,.8,1);return h}
+const arms=[-1,1].map(s=>({s,a:bone(body,.15,blue),b:bone(body,.13,blue),h:glove(body)}));
+ball(arms[0].h,.085,white,0,.22,.02,1,1.7,1);
+const rc=document.createElement('canvas');rc.width=96;rc.height=512;const k=rc.getContext('2d');k.fillStyle='#ffc21a';k.fillRect(0,0,96,512);k.fillStyle='#4a2008';for(let y=20,i=0;y<500;y+=24,i++)k.fillRect(0,y,i%4?28:50,7);
+const rm=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(rc)});
+add(arms[1].h,new THREE.BoxGeometry(.24,1.35,.08),rm,-.02,.2,.1).rotation.z=-.15;
+
+const legs=[-1,1].map(s=>{const shoe=new THREE.Group();toy.add(shoe);ball(shoe,.27,blue,0,.02,.1,1,.7,1.4);add(shoe,new THREE.CylinderGeometry(.28,.28,.09,24),white,0,-.12,.1).scale.z=1.4;ball(shoe,.16,white,0,-.04,.36,1.2,.7,.9);add(shoe,new THREE.BoxGeometry(.24,.05,.2),white,0,.2,.18);ball(shoe,.1,yellow,s*.22,.02,-.05,.4,.8,1.6);
+return{s,shoe,a:bone(toy,.14,dark),b:bone(toy,.13,dark),j:ball(toy,.14,dark,0,0,0)}});
+
+const sparks=[];for(let i=0;i<40;i++){const p=ball(toy,.025,new THREE.MeshBasicMaterial({color:i%2?0xffb627:0xff6a00}),0,0,0);p.castShadow=false;sparks.push(p)}
+
+const T=[0,.2,.35,.55,.75,.9,1],B=[0,-.35,.35,1.15,-.3,.05,0],F=[0,0,.12,1,0,0,0],A=[0,-.2,.5,1,-.15,.05,0];
+function key(v,p){let i=0;while(p>T[i+1])i++;let u=(p-T[i])/(T[i+1]-T[i]);u=u*u*(3-2*u);return v[i]+(v[i+1]-v[i])*u}
+
+let spin=0,last=null;
+// ---- Roteiro controlado pela página ----
+const M={mode:'idle',walk:0,yaw:0,yawT:0,point:0,pointT:0,speed:0};
+addEventListener('message',e=>{const d=e.data||{};if(d.foguinho)Object.assign(M,{mode:d.foguinho});if(typeof d.yaw==='number')M.yawT=d.yaw;if(typeof d.point==='number')M.pointT=d.point});
+window.foguinhoSet=(o)=>Object.assign(M,o);
+const el=R.domElement;
+el.onpointerdown=e=>{last=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>last=null;
+el.onpointermove=e=>{if(last!==null){spin+=(e.clientX-last)*.012;last=e.clientX}};
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);C.aspect=w/h;const d=Math.max(9,5.6/C.aspect);C.position.set(0,2.6,d);C.lookAt(0,2,0);C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+let tPrev=0;
+R.setAnimationLoop(ms=>{const t=ms/1000,dt=Math.min(.05,t-tPrev);tPrev=t;
+M.yaw+=(M.yawT-M.yaw)*Math.min(1,dt*5);M.point+=(M.pointT-M.point)*Math.min(1,dt*6);
+const walking=M.mode==='walk';M.speed+=((walking?1:0)-M.speed)*Math.min(1,dt*8);if(walking)M.walk+=dt*6.2;
+const p=(t/1.8)%1;let dy=key(B,p),fy=key(F,p),a=key(A,p);
+if(M.mode!=='idle'){ // fora do idle, nada de pulo: passo com leve balanço
+ dy=Math.abs(Math.sin(M.walk))*.09*M.speed;fy=0;a=0}
+
+body.position.y=dy;const q=Math.max(0,-dy);body.scale.set(1+q*.12,1-q*.1,1+q*.12);body.position.y+=q*.08;
+toy.rotation.y=spin+M.yaw+(M.mode==='idle'?Math.sin(t*.8)*.25:0);burn(t);glow.position.set(0,2+dy,1.4);
+eyes.forEach(e=>e.scale.y=t%3<.12?.1:1);
+for(const L of legs){const sw=Math.sin(M.walk+(L.s>0?0:Math.PI))*M.speed,hip=new V(L.s*.25,.82+dy,0),foot=new V(L.s*.3,.2+fy+Math.max(0,sw)*.28*(M.mode==='idle'?0:1),sw*.55*(M.mode==='idle'?0:1)),d=hip.distanceTo(foot),knee=hip.clone().add(foot).multiplyScalar(.5);knee.z+=Math.sqrt(Math.max(0,.16-d*d/4));
+link(L.a,hip,knee);link(L.b,knee,foot);L.j.position.copy(knee);L.shoe.position.copy(foot)}
+for(const m of arms){const sw=Math.sin(M.walk+(m.s>0?Math.PI:0))*M.speed*.5,pt=m.s>0?M.point:0,sh=new V(m.s*.45,1.08,0),el2=new V(m.s*.85+pt*.15,.82+a*.25+pt*.35,.2+sw*.3+pt*.35),hand=new V(m.s*1.02+pt*.55,1.0+a*.75+pt*.9,.55+sw*.7+pt*.9);link(m.a,sh,el2);link(m.b,el2,hand);m.h.position.copy(hand)}
+sparks.forEach((s,i)=>{const u=(t*.45+i*.137)%1,an=i*2.4;s.position.set(Math.cos(an)*(.8+u*.4),1+dy+u*2.2,Math.sin(an)*.8);s.scale.setScalar(1-u)});
+R.render(S,C)});
+}catch(e){document.getElementById('fog').textContent='🔥'}
 </script>
 <script>
-'use strict';
-// Disponibiliza o manipulador antes de qualquer inicialização que possa falhar.
-window.authenticateUsername=authenticateUsername;
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const TZ='America/Sao_Paulo', STORE='estudapro_accounts_v2', ACTIVE='estudapro_active_v2';
-// Liga os botões de cadastro logo no início, antes das rotinas de inicialização.
-const subjects=[['Matemática','➗','math'],['Português','📖','port'],['Ciências','🔬','sci'],['História','🏛️','hist'],['Geografia','🌎','geo'],['Arte','🎨','arts'],['Inglês','🔤','english'],['Leitura','📚','extra']];
-const bank={
-'Matemática':[
-{q:'Quanto é 7 + 5?',o:['10','11','12','13'],a:'12',e:'Some 7 unidades com mais 5: o total é 12.'},
-{q:'Qual número é maior?',o:['18','21','19','20'],a:'21',e:'21 é maior que 20, 19 e 18.'},
-{q:'Quanto é 4 × 3?',o:['7','10','12','14'],a:'12',e:'4 grupos de 3 formam 12.'}],
-'Português':[
-{q:'Qual palavra é um substantivo?',o:['correr','bonito','escola','rapidamente'],a:'escola',e:'Escola nomeia um lugar, por isso é substantivo.'},
-{q:'Qual é o plural de “animal”?',o:['animals','animais','animalis','animales'],a:'animais',e:'O plural de animal é animais.'},
-{q:'Qual frase termina com ponto de interrogação?',o:['Que dia bonito.','Venha aqui!','Onde está o livro?','Hoje estudei.'],a:'Onde está o livro?',e:'Perguntas terminam com ponto de interrogação.'}],
-'Ciências':[
-{q:'Qual órgão usamos principalmente para respirar?',o:['Coração','Pulmões','Estômago','Rins'],a:'Pulmões',e:'Os pulmões participam das trocas gasosas da respiração.'},
-{q:'Qual destes é um estado físico da água?',o:['Madeira','Vapor','Areia','Ferro'],a:'Vapor',e:'A água pode estar nos estados sólido, líquido e gasoso.'},
-{q:'As plantas precisam de luz para realizar principalmente:',o:['Fotossíntese','Digestão','Audição','Locomoção'],a:'Fotossíntese',e:'Na fotossíntese, a planta usa luz para produzir seu alimento.'}],
-'História':[
-{q:'O que é uma fonte histórica?',o:['Somente um livro novo','Vestígio que ajuda a conhecer o passado','Uma previsão do tempo','Uma conta matemática'],a:'Vestígio que ajuda a conhecer o passado',e:'Objetos, imagens, relatos e documentos podem ser fontes históricas.'},
-{q:'Qual destes é um exemplo de patrimônio cultural?',o:['Uma tradição popular','Uma nuvem','Uma fórmula','Uma previsão'],a:'Uma tradição popular',e:'Tradições, festas e saberes podem fazer parte do patrimônio cultural.'},
-{q:'A linha do tempo organiza acontecimentos em ordem:',o:['Alfabética','De tamanho','Cronológica','Aleatória'],a:'Cronológica',e:'Ordem cronológica organiza os acontecimentos pelo tempo.'}],
-'Geografia':[
-{q:'Qual instrumento representa a superfície terrestre?',o:['Mapa','Termômetro','Relógio','Balança'],a:'Mapa',e:'Mapas representam lugares e informações do espaço geográfico.'},
-{q:'O Sol nasce aproximadamente em qual direção?',o:['Norte','Sul','Leste','Oeste'],a:'Leste',e:'O movimento aparente do Sol indica o nascente a leste.'},
-{q:'Qual elemento é natural na paisagem?',o:['Ponte','Prédio','Montanha','Rodovia'],a:'Montanha',e:'Montanhas são elementos naturais da paisagem.'}],
-'Arte':[
-{q:'Quais são as três cores primárias tradicionais na pintura?',o:['Verde, roxo e laranja','Azul, vermelho e amarelo','Preto, branco e cinza','Rosa, marrom e verde'],a:'Azul, vermelho e amarelo',e:'No modelo tradicional de pintura, essas são as cores primárias.'},
-{q:'Qual destas é uma linguagem artística?',o:['Música','Multiplicação','Cartografia','Ortografia'],a:'Música',e:'A música é uma forma de expressão artística.'},
-{q:'Uma escultura é uma obra principalmente:',o:['Tridimensional','Somente sonora','Sempre escrita','Feita apenas de papel'],a:'Tridimensional',e:'A escultura ocupa três dimensões: altura, largura e profundidade.'}],
-'Inglês':[
-{q:'O que significa “book” em português?',o:['Mesa','Livro','Janela','Caneta'],a:'Livro',e:'Book significa livro.'},
-{q:'Como se diz “bom dia” em inglês?',o:['Good night','Good morning','Goodbye','Good evening'],a:'Good morning',e:'Good morning é usado para cumprimentar pela manhã.'},
-{q:'Qual palavra significa “maçã”?',o:['Apple','House','Water','School'],a:'Apple',e:'Apple significa maçã.'}],
-'Leitura':[
-{q:'Leia: “Lia regou a planta todos os dias. Depois de algum tempo, surgiram flores.” O que Lia fez?',o:['Esqueceu a planta','Regou a planta','Colheu frutos','Mudou de casa'],a:'Regou a planta',e:'A informação aparece diretamente no início do texto.'},
-{q:'No texto, o que surgiu depois de algum tempo?',o:['Flores','Pedras','Brinquedos','Nuvens'],a:'Flores',e:'O texto informa que surgiram flores.'},
-{q:'A atitude de Lia demonstra:',o:['Cuidado','Pressa','Desatenção','Medo'],a:'Cuidado',e:'Regar a planta todos os dias demonstra cuidado.'}]
-};
-
-
-// Banco de atividades por ano: cada série recebe questões próprias nas sete matérias.
-const Q=(q,o,a,e)=>({q,o,a,e});
-const bankByYear={
-'Português':[
-[Q('Qual palavra começa com a letra M?',['Mala','Bola','Casa','Pato'],'Mala','Mala começa com M.'),Q('Qual palavra rima com “pato”?',['Gato','Mesa','Flor','Livro'],'Gato','Pato e gato terminam com sons parecidos.')],
-[Q('Qual palavra está separada corretamente em sílabas?',['ca-sa','c-as-a','cas-a','c-asa'],'ca-sa','A palavra casa tem duas sílabas: ca-sa.'),Q('Qual é o plural de “flor”?',['Flores','Flors','Florões','Floris'],'Flores','O plural de flor é flores.')],
-[Q('Em uma história, quem conta os acontecimentos é o:',['Narrador','Leitor','Ilustrador','Editor'],'Narrador','O narrador apresenta os acontecimentos da história.'),Q('Qual frase está pontuada corretamente?',['Hoje fui à escola.','Hoje fui à escola?','Hoje, fui à escola!','Hoje fui à escola,'],'Hoje fui à escola.','Uma afirmação pode terminar com ponto final.')],
-[Q('Na frase “A menina alegre cantou”, qual palavra indica uma ação?',['Cantou','Menina','Alegre','A'],'Cantou','Cantou é o verbo, pois indica uma ação.'),Q('Qual palavra caracteriza o substantivo em “casa antiga”?',['Antiga','Casa','Em','A'],'Antiga','Antiga é um adjetivo que caracteriza a casa.')],
-[Q('Qual frase apresenta uma opinião?',['A biblioteca é o melhor lugar da escola.','A escola abre às sete.','O livro tem 80 páginas.','A aula começa na segunda-feira.'],'A biblioteca é o melhor lugar da escola.','“Melhor” expressa uma avaliação pessoal.'),Q('Em um texto, a ideia principal é:',['O assunto central','Uma palavra difícil','A última letra','O nome do autor'],'O assunto central','A ideia principal resume o foco do texto.')],
-[Q('Uma notícia tem como finalidade principal:',['Informar sobre um acontecimento','Ensinar uma receita','Criar regras de um jogo','Contar sempre uma fantasia'],'Informar sobre um acontecimento','A notícia relata fatos de interesse público.'),Q('Qual expressão indica uma relação de causa?',['Porque','Entretanto','Depois','Talvez'],'Porque','“Porque” pode introduzir a explicação de uma causa.')],
-[Q('Em “Embora estivesse cansado, terminou a tarefa”, a palavra “embora” indica:',['Concessão','Lugar','Tempo exato','Comparação'],'Concessão','A oração apresenta um fato que não impediu a ação principal.'),Q('Qual recurso fortalece um texto argumentativo?',['Apresentar evidências','Repetir a mesma frase','Omitir o tema','Usar apenas apelidos'],'Apresentar evidências','Dados e exemplos sustentam os argumentos.')],
-[Q('A tese de um artigo de opinião é:',['A posição defendida pelo autor','A lista de personagens','A data de publicação','A descrição da capa'],'A posição defendida pelo autor','A tese apresenta o ponto de vista central.'),Q('Em “O projeto foi aprovado; portanto, será iniciado”, “portanto” expressa:',['Conclusão','Oposição','Dúvida','Lugar'],'Conclusão','“Portanto” introduz uma consequência ou conclusão.')],
-[Q('Em “É necessário que todos participem”, a oração iniciada por “que” funciona como:',['Oração subordinada substantiva','Oração coordenada alternativa','Vocativo','Aposto explicativo'],'Oração subordinada substantiva','A oração completa o sentido de “é necessário”.'),Q('Qual alternativa apresenta uma estratégia de persuasão baseada em evidência?',['Citar dados verificáveis','Atacar quem discorda','Repetir uma ordem','Inventar uma fonte'],'Citar dados verificáveis','Evidências verificáveis tornam a argumentação mais consistente.')]
-],
-'Ciências':[
-[Q('Qual parte do corpo usamos principalmente para enxergar?',['Olhos','Ouvidos','Pés','Mãos'],'Olhos','Os olhos captam a luz e permitem a visão.'),Q('Qual hábito ajuda a cuidar da saúde?',['Lavar as mãos','Nunca beber água','Pular todas as refeições','Não dormir'],'Lavar as mãos','A higiene das mãos ajuda a prevenir doenças.')],
-[Q('Qual destes seres vivos geralmente nasce de uma semente?',['Feijoeiro','Pedra','Copo','Areia'],'Feijoeiro','O feijoeiro é uma planta que pode crescer a partir de uma semente.'),Q('A água congelada transforma-se em:',['Gelo','Vapor','Areia','Óleo'],'Gelo','Ao congelar, a água passa ao estado sólido.')],
-[Q('Qual animal é um mamífero?',['Cachorro','Borboleta','Sardinha','Minhoca'],'Cachorro','Cachorros são mamíferos e alimentam os filhotes com leite.'),Q('Qual parte da planta absorve água do solo?',['Raiz','Flor','Fruto','Semente'],'Raiz','As raízes absorvem água e sais minerais do solo.')],
-[Q('Em uma cadeia alimentar, as plantas geralmente são:',['Produtoras','Decompositoras','Consumidoras secundárias','Predadoras'],'Produtoras','As plantas produzem matéria orgânica usando energia luminosa.'),Q('Qual mudança costuma ser reversível?',['Gelo derretendo','Papel queimando','Ferro enferrujando','Bolo assando'],'Gelo derretendo','A água pode congelar novamente; a mudança é física e reversível.')],
-[Q('Qual nutriente é importante para a construção e reparação dos tecidos?',['Proteínas','Apenas açúcar','Corantes','Sal em excesso'],'Proteínas','Proteínas participam da formação e manutenção dos tecidos.'),Q('Qual é uma etapa do ciclo da água?',['Evaporação','Ferrugem','Combustão','Digestão'],'Evaporação','Na evaporação, a água líquida passa para o estado gasoso.')],
-[Q('Qual estrutura é considerada a unidade básica dos seres vivos?',['Célula','Rocha','Órgão isolado','Molécula de areia'],'Célula','A célula é a unidade estrutural e funcional dos seres vivos.'),Q('Qual método pode separar areia misturada à água?',['Filtração','Imantação','Fusão','Evaporação do metal'],'Filtração','O filtro retém a areia e permite a passagem da água.')],
-[Q('A vacinação contribui principalmente para:',['Prevenir doenças','Substituir todo alimento','Eliminar a necessidade de higiene','Aumentar a poluição'],'Prevenir doenças','Vacinas treinam o sistema imunológico para reconhecer agentes infecciosos.'),Q('O aumento de gases de efeito estufa intensifica:',['O aquecimento global','A formação de rochas','A rotação da Terra','As fases da Lua'],'O aquecimento global','Mais gases de efeito estufa retêm mais energia na atmosfera.')],
-[Q('Em um circuito elétrico simples, qual material costuma ser condutor?',['Cobre','Borracha','Plástico','Madeira seca'],'Cobre','O cobre permite a passagem de corrente elétrica com facilidade.'),Q('A transmissão de características hereditárias ocorre principalmente por meio de:',['Genes','Hábitos de leitura','Alimentação do adulto','Clima do dia'],'Genes','Os genes contêm informações hereditárias transmitidas entre gerações.')],
-[Q('A seleção natural está relacionada à:',['Diferença no sucesso reprodutivo de organismos com características herdáveis','Mudança intencional dos indivíduos','Escolha consciente de mutações','Transformação imediata de uma espécie'],'Diferença no sucesso reprodutivo de organismos com características herdáveis','Características herdáveis que favorecem a reprodução podem tornar-se mais comuns ao longo das gerações.'),Q('Qual fonte é renovável em escala humana?',['Energia solar','Carvão mineral','Petróleo','Gás natural'],'Energia solar','A energia solar é continuamente reposta pela radiação do Sol.')]
-],
-'História':[
-[Q('Qual objeto pode ajudar a conhecer a história de uma família?',['Fotografia antiga','Controle remoto novo','Panela sem uso','Brinquedo sem registro'],'Fotografia antiga','Fotografias são registros que ajudam a conhecer o passado.'),Q('A expressão “antes de ontem” indica um tempo:',['Passado','Futuro distante','Presente','Sem relação temporal'],'Passado','“Antes de ontem” refere-se a um momento que já aconteceu.')],
-[Q('Uma festa tradicional da comunidade pode ser considerada:',['Patrimônio cultural imaterial','Recurso mineral','Instrumento de medida','Fenômeno climático'],'Patrimônio cultural imaterial','Festas e tradições são manifestações culturais transmitidas entre gerações.'),Q('Para organizar acontecimentos em sequência, usamos uma:',['Linha do tempo','Rosa dos ventos','Receita','Tabela de multiplicação'],'Linha do tempo','A linha do tempo organiza fatos em ordem cronológica.')],
-[Q('Quem estuda a história de um município pode pesquisar:',['Relatos, fotos e documentos','Somente previsões do tempo','Apenas mapas de outros planetas','Somente contas atuais'],'Relatos, fotos e documentos','Diferentes fontes ajudam a compreender a história local.'),Q('Povos indígenas no Brasil:',['Possuem diferentes línguas e culturas','Formam um único povo sem diferenças','Vivem todos da mesma maneira','Existem apenas no passado'],'Possuem diferentes línguas e culturas','Há grande diversidade entre os povos indígenas, suas línguas e modos de vida.')],
-[Q('A migração acontece quando pessoas:',['Se deslocam para viver em outro lugar','Mudam a cor de um objeto','Organizam uma linha do tempo','Criam uma moeda'],'Se deslocam para viver em outro lugar','Migração é o deslocamento de pessoas entre lugares para estabelecer residência.'),Q('Uma fonte histórica escrita pode ser:',['Uma carta antiga','Uma montanha','Uma chuva','Uma sombra'],'Uma carta antiga','Cartas e documentos escritos podem registrar acontecimentos e experiências.')],
-[Q('A democracia ateniense antiga era limitada porque:',['Nem todos os habitantes podiam participar','Todas as pessoas tinham os mesmos direitos','Não havia assembleias','Era governada por eleições universais'],'Nem todos os habitantes podiam participar','Mulheres, pessoas escravizadas e estrangeiros não tinham cidadania política em Atenas.'),Q('O Egito Antigo desenvolveu-se às margens do rio:',['Nilo','Amazonas','Tigre','Danúbio'],'Nilo','As cheias do Nilo favoreceram a agricultura egípcia.')],
-[Q('Na sociedade feudal europeia, a economia era predominantemente:',['Agrária','Industrial automatizada','Digital','Baseada em petróleo'],'Agrária','A produção agrícola e a vida nos feudos tinham grande importância.'),Q('O Império Romano do Ocidente terminou tradicionalmente em:',['476 d.C.','1492','1822','1914'],'476 d.C.','O ano de 476 é usado como marco convencional do fim do Império Romano do Ocidente.')],
-[Q('O Renascimento valorizou, entre outros aspectos:',['Estudo da cultura clássica e investigação artística','Rejeição de toda produção científica','Fim das cidades europeias','Proibição da arte'],'Estudo da cultura clássica e investigação artística','O Renascimento retomou referências greco-romanas e estimulou novas experiências artísticas e intelectuais.'),Q('A expansão marítima europeia dos séculos XV e XVI esteve ligada à busca por:',['Rotas comerciais e riquezas','Exploração espacial','Energia nuclear','Internet'],'Rotas comerciais e riquezas','Estados europeus buscaram novas rotas e acesso a produtos e mercados.')],
-[Q('O Iluminismo defendia a valorização:',['Da razão e do debate crítico','Do poder absoluto sem questionamento','Da censura como regra','Da ausência de conhecimento'],'Da razão e do debate crítico','Pensadores iluministas criticaram privilégios e defenderam o uso da razão.'),Q('A Revolução Industrial começou na:',['Inglaterra','Argentina','China contemporânea','Austrália'],'Inglaterra','A industrialização mecanizada começou na Inglaterra no século XVIII.')],
-[Q('A Constituição de um país estabelece:',['Princípios e regras fundamentais do Estado','A previsão diária do tempo','O preço de todos os produtos','A lista de rios do território'],'Princípios e regras fundamentais do Estado','A Constituição organiza o Estado e reconhece direitos e deveres.'),Q('A ditadura civil-militar brasileira começou em 1964 e terminou em:',['1985','1930','1889','2002'],'1985','A transição para o governo civil ocorreu em 1985, após o período ditatorial.')]
-],
-'Geografia':[
-[Q('Qual destes elementos é natural na paisagem?',['Rio','Prédio','Ponte','Avenida'],'Rio','Rios são elementos naturais da paisagem.'),Q('Um desenho simples do caminho de casa até a escola é uma forma de:',['Representar um trajeto','Medir a temperatura','Contar a população','Prever chuvas'],'Representar um trajeto','Desenhos e croquis representam caminhos e lugares.')],
-[Q('Qual atividade é mais comum no espaço rural?',['Agricultura','Montagem de semáforos','Atendimento em shopping','Trânsito de metrô'],'Agricultura','A agricultura é uma atividade importante do espaço rural.'),Q('O meio de transporte usado sobre trilhos é:',['Trem','Bicicleta','Barco','Avião'],'Trem','Trens circulam sobre trilhos.')],
-[Q('A legenda de um mapa serve para:',['Explicar símbolos e cores','Indicar apenas o título','Mostrar a hora','Substituir a escala'],'Explicar símbolos e cores','A legenda informa o significado dos símbolos usados no mapa.'),Q('Qual recurso natural é essencial para a vida e precisa ser preservado?',['Água','Plástico','Concreto','Gasolina'],'Água','A água é indispensável aos seres vivos e aos ecossistemas.')],
-[Q('Os pontos cardeais principais são:',['Norte, Sul, Leste e Oeste','Alto, baixo, frente e trás','Verão, outono, inverno e primavera','Manhã, tarde, noite e madrugada'],'Norte, Sul, Leste e Oeste','Essas quatro direções são os pontos cardeais.'),Q('A escala de um mapa relaciona:',['Distância no mapa e distância real','Temperatura e altitude','População e idade','Chuva e vegetação'],'Distância no mapa e distância real','A escala mostra a proporção entre representação e realidade.')],
-[Q('O Brasil está dividido oficialmente em quantas grandes regiões?',['Cinco','Três','Quatro','Sete'],'Cinco','As regiões são Norte, Nordeste, Centro-Oeste, Sudeste e Sul.'),Q('O deslocamento de pessoas do campo para a cidade é chamado de:',['Êxodo rural','Imigração interplanetária','Transumância marinha','Deriva continental'],'Êxodo rural','Êxodo rural é a migração do campo para áreas urbanas.')],
-[Q('A latitude mede a distância angular em relação:',['À Linha do Equador','Ao Meridiano de Greenwich','Ao nível do mar','Ao centro da Lua'],'À Linha do Equador','A latitude é medida ao norte ou ao sul do Equador.'),Q('Qual camada da Terra é formada por placas tectônicas rígidas?',['Litosfera','Núcleo externo','Atmosfera','Hidrosfera'],'Litosfera','A litosfera inclui a crosta e a parte superior rígida do manto.')],
-[Q('A urbanização corresponde ao:',['Crescimento da população que vive em cidades','Aumento exclusivo das florestas','Desaparecimento de todas as estradas','Resfriamento dos oceanos'],'Crescimento da população que vive em cidades','Urbanização é o crescimento da população urbana e das cidades.'),Q('A matriz energética é:',['Conjunto de fontes de energia utilizadas','Lista de países por população','Mapa de tipos de solo','Conjunto de regras de trânsito'],'Conjunto de fontes de energia utilizadas','A matriz energética reúne as fontes que abastecem uma sociedade.')],
-[Q('Globalização envolve a intensificação de:',['Fluxos de mercadorias, informações e capitais','Isolamento total entre países','Fim das comunicações','Desaparecimento das cidades'],'Fluxos de mercadorias, informações e capitais','A globalização amplia conexões econômicas, culturais e informacionais.'),Q('Um indicador usado para analisar a distribuição de renda é o:',['Índice de Gini','Índice pluviométrico','Fuso horário','Número de fusos'],'Índice de Gini','O índice de Gini mede a desigualdade na distribuição de renda.')],
-[Q('A ordem mundial multipolar caracteriza-se pela:',['Existência de vários centros de poder','Concentração absoluta em uma única cidade','Ausência de relações internacionais','Eliminação dos Estados'],'Existência de vários centros de poder','Em uma ordem multipolar, diferentes países ou blocos exercem influência.'),Q('O desenvolvimento sustentável busca conciliar:',['Ambiente, sociedade e economia','Consumo ilimitado e desperdício','Crescimento sem planejamento','Uso de recursos sem reposição'],'Ambiente, sociedade e economia','A sustentabilidade considera as dimensões ambiental, social e econômica.')]
-],
-'Arte':[
-[Q('Qual material pode ser usado para fazer uma colagem?',['Papéis coloridos','Somente água','Ar invisível','Luz do Sol'],'Papéis coloridos','A colagem combina materiais colados em uma composição.'),Q('Uma música é percebida principalmente por meio da:',['Audição','Visão','Olfato','Gustação'],'Audição','A música é uma linguagem artística sonora.')],
-[Q('Misturar azul e amarelo na pintura tradicional produz:',['Verde','Roxo','Laranja','Preto'],'Verde','No modelo tradicional de mistura de pigmentos, azul e amarelo formam verde.'),Q('No teatro, a pessoa que interpreta uma personagem é o:',['Ator ou atriz','Cenógrafo apenas','Espectador','Bilheteiro'],'Ator ou atriz','A pessoa intérprete representa uma personagem na cena.')],
-[Q('O timbre permite distinguir:',['Fontes sonoras diferentes','Apenas sons altos e baixos','Somente a duração','Cores de uma pintura'],'Fontes sonoras diferentes','O timbre caracteriza a qualidade de um som e sua fonte.'),Q('Uma sequência de movimentos organizada pode formar uma:',['Coreografia','Legenda','Escala cartográfica','Receita'],'Coreografia','Coreografia é a organização de movimentos na dança.')],
-[Q('Em uma composição visual, a textura está relacionada:',['À aparência ou sensação de uma superfície','Ao volume do som','À velocidade da dança','À ordem das falas'],'À aparência ou sensação de uma superfície','A textura pode ser visual ou percebida pelo tato.'),Q('O patrimônio cultural inclui:',['Obras, festas e saberes de uma comunidade','Somente edifícios novos','Apenas produtos industriais','Somente objetos digitais'],'Obras, festas e saberes de uma comunidade','O patrimônio pode ser material ou imaterial.')],
-[Q('A perspectiva em um desenho pode criar a sensação de:',['Profundidade','Som','Cheiro','Temperatura'],'Profundidade','A perspectiva representa relações espaciais em uma superfície plana.'),Q('Uma paisagem sonora é formada por:',['Sons de um ambiente','Somente imagens','Cores de um quadro','Movimentos de uma escultura'],'Sons de um ambiente','A paisagem sonora reúne os sons percebidos em determinado lugar.')],
-[Q('Uma obra contemporânea pode utilizar:',['Vídeo, instalação e meios digitais','Somente mármore antigo','Apenas pintura rupestre','Exclusivamente mosaicos romanos'],'Vídeo, instalação e meios digitais','A arte contemporânea explora linguagens e materiais variados.'),Q('A curadoria de uma exposição envolve:',['Selecionar e organizar obras','Construir todos os instrumentos musicais','Escrever apenas críticas negativas','Vender ingressos de cinema'],'Selecionar e organizar obras','A curadoria define recortes, relações e apresentação das obras.')],
-[Q('A fotografia documental busca frequentemente:',['Registrar aspectos da realidade','Apagar toda informação visual','Substituir todas as pinturas','Criar sons sem imagens'],'Registrar aspectos da realidade','A fotografia documental registra situações e contextos sociais.'),Q('A improvisação teatral exige:',['Escuta, criatividade e reação ao contexto','Decorar sempre um texto fixo','Evitar interação','Repetir movimentos sem atenção'],'Escuta, criatividade e reação ao contexto','Na improvisação, os participantes constroem a cena em interação.')],
-[Q('A arte pode funcionar como forma de crítica social ao:',['Questionar relações e problemas da sociedade','Impedir qualquer interpretação','Eliminar a diversidade cultural','Evitar temas contemporâneos'],'Questionar relações e problemas da sociedade','Artistas podem abordar conflitos, identidades e questões sociais.'),Q('Uma releitura artística consiste em:',['Criar uma nova interpretação a partir de uma referência','Copiar sem nenhuma transformação','Destruir a obra original','Trocar apenas o título'],'Criar uma nova interpretação a partir de uma referência','A releitura transforma uma referência por meio de escolhas autorais.')],
-[Q('Na análise de uma obra, contexto histórico ajuda a compreender:',['Condições e ideias do período em que foi criada','Somente o preço atual','A altura física do artista','A previsão do tempo'],'Condições e ideias do período em que foi criada','O contexto relaciona a obra às circunstâncias culturais e sociais.'),Q('Uma produção multimídia integra:',['Diferentes linguagens e meios','Somente texto impresso','Apenas uma cor','Exclusivamente escultura'],'Diferentes linguagens e meios','Produções multimídia combinam recursos como imagem, som, texto e vídeo.')]
-],
-'Inglês':[
-[Q('Qual palavra em inglês significa “gato”?',['Cat','Dog','Book','Sun'],'Cat','Cat significa gato.'),Q('Como se diz “vermelho” em inglês?',['Red','Blue','Green','Yellow'],'Red','Red significa vermelho.')],
-[Q('Qual expressão significa “bom dia”?',['Good morning','Good night','Goodbye','See you'],'Good morning','Good morning é uma saudação usada pela manhã.'),Q('Qual palavra significa “escola”?',['School','House','Water','Apple'],'School','School significa escola.')],
-[Q('Complete: “I ___ a student.”',['am','are','is','be'],'am','Com o pronome I, usamos am.'),Q('Qual palavra significa “maçãs” em inglês?',['Apples','Apple','Pencil','Window'],'Apples','Apples é o plural de apple.')],
-[Q('Qual pergunta significa “Onde você mora?”?',['Where do you live?','How old are you?','What is your name?','What time is it?'],'Where do you live?','Where do you live? pergunta onde alguém mora.'),Q('Complete: “She ___ soccer on Saturdays.”',['plays','play','playing','are play'],'plays','Na terceira pessoa do singular, o presente simples recebe -s no verbo.')],
-[Q('Qual frase expressa uma preferência?',['I prefer science.','I am twelve.','There is a desk.','It is Monday.'],'I prefer science.','I prefer expressa preferência.'),Q('Qual palavra indica frequência?',['Usually','Blue','Window','Yesterday'],'Usually','Usually significa geralmente e indica frequência.')],
-[Q('Complete: “They ___ studying now.”',['are','is','am','be'],'are','Com they, usamos are; o presente contínuo é are studying.'),Q('Qual é o objetivo de um “school timetable”?',['Mostrar os horários das aulas','Listar animais selvagens','Descrever o clima','Contar uma história antiga'],'Mostrar os horários das aulas','School timetable é o quadro de horários escolares.')],
-[Q('Qual frase está no passado simples?',['We visited the museum.','We visit the museum.','We are visiting the museum.','We will visit the museum.'],'We visited the museum.','Visited é a forma passada regular de visit.'),Q('Em “You should study”, “should” expressa:',['Conselho','Possessão','Lugar','Passado'],'Conselho','Should é usado para dar conselhos ou recomendações.')],
-[Q('Qual expressão apresenta uma hipótese?',['If it rains, we will stay home.','It is raining now.','It rained yesterday.','It rains every day.'],'If it rains, we will stay home.','A estrutura com if apresenta uma condição e seu possível resultado.'),Q('Em um texto, “however” indica:',['Contraste','Adição simples','Tempo futuro','Lugar'],'Contraste','However significa entretanto ou contudo.')],
-[Q('Qual frase usa corretamente a voz passiva?',['The book was written by Ana.','Ana was write the book.','The book wrote Ana.','The book is write by Ana.'],'The book was written by Ana.','A voz passiva usa be + particípio; was written está correto.'),Q('Ao avaliar uma fonte em inglês na internet, é importante verificar:',['Autor, data e evidências','Somente a cor do site','A quantidade de emojis','Se o título é muito longo'],'Autor, data e evidências','A avaliação crítica considera autoria, atualidade e confiabilidade das evidências.')]
-],
-'Leitura':[
-[Q('Leia: “Bia colocou água no vaso. A flor ficou viçosa.” O que Bia colocou no vaso?',['Água','Areia','Leite','Tinta'],'Água','O texto informa diretamente que Bia colocou água.'),Q('Leia: “O cachorro latiu quando ouviu a campainha.” O que fez o cachorro latir?',['Ouvir a campainha','Ver uma flor','Comer a ração','Sair para passear'],'Ouvir a campainha','A causa indicada no texto é o som da campainha.')],
-[Q('Leia: “Rui guardou o casaco porque o dia ficou quente.” Por que ele guardou o casaco?',['Porque o dia ficou quente','Porque começou a nevar','Porque perdeu a mochila','Porque era hora de dormir'],'Porque o dia ficou quente','A palavra porque apresenta a razão da ação.'),Q('Leia: “Lia chegou cedo e organizou os livros.” Qual ação aconteceu primeiro?',['Lia chegou cedo','Lia organizou os livros','Lia foi embora','Lia comprou livros'],'Lia chegou cedo','A sequência do texto mostra que ela chegou antes de organizar os livros.')],
-[Q('Leia: “O vento espalhou as folhas pelo quintal. Pedro juntou tudo em um monte.” O que Pedro juntou?',['As folhas','As pedras','Os brinquedos','Os livros'],'As folhas','“Tudo” retoma as folhas mencionadas anteriormente.'),Q('Leia: “Nina treinou bastante para a apresentação e ficou mais segura.” O que ajudou Nina?',['Treinar bastante','Chegar atrasada','Faltar aos ensaios','Esquecer o texto'],'Treinar bastante','O texto relaciona o treino ao aumento da segurança.')],
-[Q('Leia: “A praça ganhou árvores novas. Agora há mais sombra nos bancos.” Qual benefício é mencionado?',['Mais sombra','Mais trânsito','Menos bancos','Mais barulho'],'Mais sombra','As árvores oferecem sombra aos bancos da praça.'),Q('Leia: “O carteiro entregou a carta, mas ninguém estava em casa.” Qual problema ocorreu?',['Não havia ninguém para receber a carta','A carta estava sem endereço','O carteiro perdeu a bicicleta','A casa não tinha porta'],'Não havia ninguém para receber a carta','O texto informa que a casa estava vazia no momento da entrega.')],
-[Q('Leia: “A água é essencial, mas seu desperdício ameaça o abastecimento.” Qual é a ideia principal?',['É importante evitar o desperdício de água','A água não tem utilidade','O abastecimento nunca muda','Toda água é salgada'],'É importante evitar o desperdício de água','O trecho destaca a importância da água e o risco do desperdício.'),Q('Leia: “Marina consultou três livros antes de escrever o trabalho.” O que podemos inferir?',['Ela pesquisou em diferentes fontes','Ela não fez pesquisa','Ela escreveu sem ler','Ela usou apenas a memória'],'Ela pesquisou em diferentes fontes','Consultar três livros indica pesquisa com mais de uma fonte.')],
-[Q('Leia: “A cidade ampliou as ciclovias. A medida busca incentivar deslocamentos menos poluentes.” Qual é a finalidade da medida?',['Incentivar o uso da bicicleta','Aumentar o uso de carros','Reduzir as calçadas','Impedir caminhadas'],'Incentivar o uso da bicicleta','O texto explicita que as ciclovias favorecem deslocamentos menos poluentes.'),Q('Leia: “O relatório apresenta números, mas não informa de onde vieram.” Qual cuidado o leitor deve ter?',['Verificar a origem dos dados','Aceitar tudo sem questionar','Ignorar o tema','Compartilhar imediatamente'],'Verificar a origem dos dados','A procedência dos dados é necessária para avaliar a confiabilidade.')],
-[Q('Leia: “A campanha usa imagens de rios limpos para defender a recuperação das nascentes.” Qual recurso persuasivo aparece?',['Imagens associadas à defesa ambiental','Uma tabela de horários','Uma instrução de montagem','Uma descrição de personagem'],'Imagens associadas à defesa ambiental','As imagens ajudam a construir uma mensagem favorável à recuperação ambiental.'),Q('Leia: “O pesquisador reconhece limites no estudo e propõe novas análises.” Essa atitude demonstra:',['Cautela científica','Certeza absoluta','Rejeição de evidências','Falta de método'],'Cautela científica','Reconhecer limites e propor novas análises é parte da prática científica.')],
-[Q('Leia: “Embora o aplicativo facilite o acesso à informação, seu uso exige atenção à privacidade.” Qual relação a palavra “embora” estabelece?',['Concessão','Finalidade','Explicação','Adição'],'Concessão','O trecho reconhece uma vantagem e apresenta uma ressalva.'),Q('Leia: “O texto cita uma pesquisa, mas não identifica instituição nem método.” Qual avaliação é mais adequada?',['A evidência precisa ser verificada antes de ser aceita','A citação garante credibilidade','O método é sempre irrelevante','A ausência de autoria prova que tudo é falso'],'A evidência precisa ser verificada antes de ser aceita','Sem instituição e método, não é possível avaliar adequadamente a qualidade da evidência.')],
-[Q('Leia: “A tecnologia amplia possibilidades, desde que seja acompanhada de educação midiática.” Qual condição o trecho destaca?',['A educação midiática acompanhar o uso da tecnologia','A tecnologia ser abandonada','A informação deixar de circular','A escola evitar debates'],'A educação midiática acompanhar o uso da tecnologia','“Desde que” introduz a condição apresentada pelo autor.'),Q('Ao comparar dois artigos sobre o mesmo tema, qual procedimento melhora a análise?',['Conferir fontes, argumentos e evidências de ambos','Escolher o título mais chamativo','Ler apenas os comentários','Considerar que os dois têm a mesma qualidade'],'Conferir fontes, argumentos e evidências de ambos','A comparação crítica considera a qualidade das fontes e da sustentação dos argumentos.')]
-]
-};
-
-// Guia curricular do EstudaPro: síntese pedagógica alinhada à progressão da BNCC.
-// Inglês nos anos 1º–5º aparece como enriquecimento; na BNCC é componente dos anos finais.
-const curriculum={
-'Matemática':[
-'Contagem e comparação de quantidades; leitura, escrita e ordenação de números até duas ordens; composição e decomposição; adição e subtração com números de até dois algarismos; sequências, posição, formas, medidas e calendário.',
-'Sistema de numeração decimal até centenas; adição e subtração; introdução à multiplicação e divisão; sequências; figuras geométricas; medidas e dinheiro.',
-'Números até unidade de milhar; multiplicação e divisão; frações simples; localização e formas; medidas; tabelas e gráficos.',
-'Valor posicional até dezenas de milhar; operações e problemas; frações e números decimais; simetria; perímetro e área; gráficos.',
-'Números naturais e decimais; múltiplos e divisores; frações e porcentagens iniciais; operações; medidas, área e volume; probabilidade e estatística.',
-'Operações com naturais, frações e decimais; múltiplos e divisores; números racionais; razão e porcentagem; geometria, área e volume; estatística.',
-'Números inteiros e racionais; porcentagem e proporcionalidade; expressões algébricas e equações; ângulos e polígonos; área e volume; média e probabilidade.',
-'Potências e raízes; números racionais e irracionais; porcentagens e juros simples em contextos; sistemas de equações; função; circunferência, área e estatística.',
-'Notação científica e números reais; porcentagens e matemática financeira; produtos notáveis e fatoração; equações e funções; semelhança e relações métricas; estatística e probabilidade.'
-],
-'Português':[
-' alfabeto e relação entre sons e letras; leitura e compreensão de textos curtos; escrita de palavras e frases; segmentação; oralidade e gêneros do cotidiano.',
-'Fluência leitora; ortografia e pontuação; produção de narrativas e bilhetes; compreensão de informações explícitas; substantivos, verbos e concordância inicial.',
-'Leitura de contos, poemas e notícias; parágrafos e organização textual; ortografia; pontuação; classes de palavras; planejamento e revisão de textos.',
-'Compreensão de textos literários e informativos; gêneros e finalidade comunicativa; discurso direto; pontuação; coesão; verbos, adjetivos e produção textual.',
-'Interpretação e comparação de gêneros; inferência e ideia central; coesão e paragrafação; ortografia e acentuação; verbos e pronomes; revisão e apresentação oral.',
-'Gêneros narrativos, jornalísticos e digitais; fato e opinião; elementos da narrativa; classes de palavras; pontuação; coesão e produção de resumos e relatos.',
-'Crônica, reportagem, entrevista e textos argumentativos; efeitos de sentido; figuras de linguagem; período simples; concordância; produção de opinião com argumentos.',
-'Artigo de opinião, notícia, divulgação científica e literatura; tese e evidências; vozes do discurso; período composto; regência e colocação pronominal; revisão crítica.',
-'Textos argumentativos e literários; análise crítica de mídias; estratégias de persuasão; orações coordenadas e subordinadas; concordância e regência; projeto autoral e seminário.'
-],
-'Ciências':[
-'Características dos materiais e dos seres vivos; corpo humano e hábitos de cuidado; respeito às diferenças; Sol, luz e sombra; Terra e ambiente.',
-'Materiais e suas propriedades; prevenção de acidentes; seres vivos e plantas; partes do corpo e saúde; Sol e movimento aparente; água e ambiente.',
-'Características e desenvolvimento dos animais; alimentação e saúde; som e luz; características da Terra; observação do céu; solo e usos.',
-'Transformações reversíveis e não reversíveis; cadeias alimentares; microrganismos e prevenção; pontos cardeais; calendários, ciclos e orientação.',
-'Propriedades dos materiais e ciclo da água; consumo consciente; nutrição e sistemas do corpo; integração dos sistemas; fases da Lua e instrumentos ópticos.',
-'Misturas e separação de materiais; transformações químicas; células e níveis de organização; sistemas nervoso e locomotor; visão; forma e movimentos da Terra.',
-'Máquinas simples; calor e temperatura; combustíveis e impactos; ecossistemas brasileiros; vacinação e saúde; atmosfera e efeito estufa.',
-'Fontes e transformação de energia; circuitos elétricos; reprodução e puberdade; hereditariedade; evolução; clima e dinâmica da Terra.',
-'Modelos de estrutura da matéria; radiações e aplicações; genética e hereditariedade; seleção natural e evolução; biodiversidade; ações humanas e sustentabilidade.'
-],
-'História':[
-'História pessoal e familiar; noções de antes e depois; documentos e registros; grupos de convivência; comunidade e memória.',
-'Fontes históricas e memória; formas de registrar o tempo; trabalho e vida em diferentes comunidades; mudanças e permanências; patrimônios locais.',
-'Grupos que formam a cidade e o município; povos indígenas e comunidades tradicionais; patrimônios históricos e culturais; espaços públicos e privados.',
-'Ação humana no tempo; circulação de pessoas e produtos; migrações; formação das cidades; caminhos e ocupação do território; registros históricos.',
-'Formação dos povos e culturas; circulação de pessoas e conhecimentos; sociedades antigas; organização política e social; cidadania e patrimônio.',
-'História e fontes; origens da humanidade; povos da Antiguidade; sociedades grega e romana; África antiga; formas de governo e cidadania.',
-'Passagem do mundo antigo ao medieval; Islã e sociedades africanas; Europa medieval; feudalismo; expansão marítima; contatos entre povos.',
-'Renascimento e reformas religiosas; expansão europeia; conquista e colonização da América; povos indígenas; escravidão e resistências; Brasil colonial.',
-'Iluminismo e revoluções; independências na América; Brasil Império e República; industrialização; imperialismo; guerras mundiais, democracia e direitos humanos.'
-],
-'Geografia':[
-'Lugar de vivência; casa, escola e comunidade; paisagens naturais e modificadas; trajetos e localização; representação por desenhos e mapas simples.',
-'Paisagens e seus elementos; campo e cidade; meios de transporte e comunicação; localização e representação; trabalho e usos dos recursos naturais.',
-'Cidade e campo; atividades econômicas; mapas e legendas; paisagens e transformações; água e recursos naturais; modos de vida de diferentes grupos.',
-'Orientação e pontos cardeais; mapas e escalas simples; unidades político-administrativas; população e migrações; relevo, rios, clima e vegetação.',
-'Território brasileiro; regiões e diversidade cultural; população e migrações; redes urbanas; trabalho e produção; conservação ambiental.',
-'Paisagem, espaço geográfico e lugar; orientação e escala cartográfica; território brasileiro; formação do povo; água, relevo, clima e vegetação.',
-'Ideias de região e território; formação territorial do Brasil; população e diversidade; produção e circulação; redes de transporte; biodiversidade e conservação.',
-'População e dinâmica demográfica; urbanização; trabalho e tecnologia; América e África; globalização; recursos naturais e desigualdades socioespaciais.',
-'Europa, Ásia e Oceania; geopolítica e organismos internacionais; globalização e divisão do trabalho; industrialização; conflitos e migrações; ambiente e sustentabilidade.'
-],
-'Arte':[
-'Exploração de linhas, formas, cores, sons e movimentos; desenho, pintura, colagem e modelagem; brincadeiras cantadas; apreciação de manifestações culturais.',
-'Elementos visuais; criação com diferentes materiais; ritmo e sons; jogos teatrais; danças e brincadeiras; arte e cultura da comunidade.',
-'Artes visuais e formas; música, timbre e ritmo; dança e expressão corporal; teatro e personagens; matrizes culturais brasileiras.',
-'Composição visual; desenho, pintura e escultura; notação e criação musical; danças brasileiras; improvisação teatral; patrimônio cultural.',
-'Arte indígena, africana e de diferentes culturas; elementos da linguagem visual; paisagem sonora; dança e teatro; processos de criação e exposição.',
-'Artes visuais tradicionais e contemporâneas; patrimônio cultural; elementos da música; dança e contextos culturais; teatro e composição cênica.',
-'Contextos históricos e sociais das artes; fotografia, desenho e audiovisual; música e tecnologia; danças urbanas e populares; dramaturgia e improvisação.',
-'Movimentos artísticos e patrimônio; arte e identidade; produção audiovisual; música de diferentes culturas; dança contemporânea; encenação e crítica.',
-'Arte moderna e contemporânea; relações entre arte, política e sociedade; curadoria e exposições; experimentação multimídia; projetos autorais e análise crítica.'
-],
-'Inglês':[
-'Enriquecimento: cumprimentos, cores, números, objetos da sala, comandos simples e vocabulário cotidiano por meio de jogos e canções.',
-'Enriquecimento: família, animais, alimentos, dias da semana, cores e expressões simples; compreensão oral com apoio visual.',
-'Enriquecimento: rotina, gostos, lugares e descrição simples; vocabulário temático; leitura de palavras e frases curtas.',
-'Enriquecimento: apresentações, horários, escola e comunidade; perguntas e respostas simples; pequenos diálogos e textos ilustrados.',
-'Enriquecimento: descrição de pessoas e lugares, rotina e preferências; compreensão de textos curtos; vocabulário e expressões frequentes.',
-'Interação e apresentação pessoal; repertório lexical; estratégias de leitura; presente simples e contínuo; textos sobre família, escola e rotina.',
-'Interação em situações cotidianas; passado simples e contínuo; planos futuros; leitura de biografias e notícias curtas; escrita de relatos.',
-'Opiniões e preferências; comparativos e superlativos; present perfect em contextos; leitura crítica de textos multimodais; produção de mensagens e narrativas.',
-'Argumentação e debate; condição e hipótese; discursos diretos e indiretos em contextos; leitura crítica de mídias; produção de textos para públicos e objetivos distintos.'
-],
-'Leitura':[
-'Consciência fonológica; reconhecimento de letras e palavras; leitura compartilhada; compreensão de personagens, cenário e sequência de fatos.',
-'Fluência e entonação; localizar informações explícitas; recontar histórias; identificar assunto, personagens e sequência; ampliar vocabulário.',
-'Inferir sentidos pelo contexto; identificar ideia principal; reconhecer narrador e personagens; comparar versões; ler poemas, contos e textos informativos.',
-'Identificar finalidade e público; distinguir fato e opinião em textos simples; inferir informações; reconhecer humor e recursos expressivos.',
-'Comparar informações de fontes; reconhecer ponto de vista; interpretar gráficos e imagens associados a textos; apreciar narrativas e poemas.',
-'Inferência, tema e intenção; elementos narrativos; informações explícitas e implícitas; leitura de textos multissemióticos e estratégias de estudo.',
-'Análise de narrador, conflito e linguagem figurada; confiabilidade de fontes; relações entre textos; leitura de crônicas, reportagens e poemas.',
-'Leitura crítica de argumentos e evidências; ironia e ambiguidade; intertextualidade; análise de notícias, divulgação científica e literatura.',
-'Análise crítica de discursos e mídias; tese, evidências e vieses; interpretação de obras literárias; leitura autônoma e repertório cultural.'
-]
-};
-function renderCurriculum(){
- const root=$('#curriculumContent');if(!root)return;
- const year=Number.parseInt(state?.year||'1',10)||1;
- const order=['Matemática','Português','Ciências','História','Geografia','Arte','Inglês','Leitura'];
- root.innerHTML='<div class="curriculum-intro"><b>Guia de aprendizagem — 1º ao 9º ano</b><p>Conteúdos organizados em progressão escolar, com base na BNCC. Selecione um ano para consultar as oito matérias.</p><div class="curriculum-years">'+Array.from({length:9},(_,i)=>'<button type="button" class="curriculum-year '+(year===i+1?'active':'')+'" data-curriculum-year="'+(i+1)+'">'+(i+1)+'º ano</button>').join('')+'</div></div><div class="curriculum-grid">'+order.map(name=>'<article class="curriculum-card"><h3>'+name+'</h3><p>'+escapeHTML(curriculum[name][year-1].replace(/^ /,''))+'</p></article>').join('')+'</div><p class="curriculum-footnote">Este guia é uma síntese de conteúdos essenciais. A BNCC também organiza habilidades por blocos de anos em alguns componentes; redes e escolas podem complementar a sequência curricular.</p>';
- root.querySelectorAll('[data-curriculum-year]').forEach(button=>button.addEventListener('click',()=>{const n=Number(button.dataset.curriculumYear);state.curriculumYear=n+'º ano';const previous=state.year;state.year=n+'º ano';renderCurriculum();state.year=previous;}));
+const $=i=>document.getElementById(i),fog=$("fog"),bal=$("bal"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let nome="Igor",rodando=0,pos={x:0,y:0};
+const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const send=o=>{const s={};if(o.foguinho)s.mode=o.foguinho;if("yaw" in o)s.yawT=o.yaw;if("point" in o)s.pointT=o.point;window.foguinhoSet&&window.foguinhoSet(s)};
+const colocar=(x,y)=>{pos={x,y};fog.style.transform=`translate(${x}px,${y}px)`};
+const falar=txt=>{bal.textContent=txt;const w=fog.offsetWidth,esq=pos.x+w+4+210>innerWidth;bal.style.transform=`translate(${esq?Math.max(8,pos.x-214):pos.x+w-14}px,${pos.y+20}px)`;bal.classList.add("on")};
+const calar=()=>bal.classList.remove("on");
+// move o boneco em linha reta enquanto o corpo anda de verdade
+function ir(x,y,ms){return new Promise(res=>{const x0=pos.x,y0=pos.y,t0=performance.now();(function f(t){const u=Math.min(1,(t-t0)/ms),e=u<.1?u*u*50/ (1) *0.2+0:u;const k=u;colocar(x0+(x-x0)*k,y0+(y-y0)*k);if(u<1&&rodando)requestAnimationFrame(f);else res()})(t0)})}
+function saudacao(){const h=+new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",hour12:false}).format(new Date());return(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+", "+nome+"!"}
+async function roteiro(){
+ const id=++rodando;const vivo=()=>id===rodando;
+ $("ola").textContent="Olá, "+nome+"!";
+ $("alvo").classList.remove("pisca");
+ const bx=innerWidth<760?innerWidth-150:innerWidth-190,by=innerHeight-210;
+ colocar(bx,by);send({foguinho:"idle",yaw:0,point:0});
+ await sleep(700);if(!vivo())return;
+ falar(saudacao());await sleep(2800);if(!vivo())return;
+ calar();await sleep(500);if(!vivo())return;
+ falar("Me siga!");await sleep(1500);if(!vivo())return;
+ calar();
+ // alvo: ao lado do botão do menu (no celular, acima da barra)
+ const r=$("alvo").getBoundingClientRect(),mobile=innerWidth<760;
+ const alx=mobile?Math.max(4,r.left+r.width/2-60):r.right+8,aly=mobile?r.top-165:r.top+r.height/2-120;
+ // vira para o lado do caminho e anda
+ const dirX=alx<pos.x?-1:1;send({yaw:dirX*1.45});await sleep(550);if(!vivo())return;
+ send({foguinho:"walk"});
+ const dx=Math.abs(alx-pos.x),dy=Math.abs(aly-pos.y),ms=Math.max(1800,(dx+dy)*(calmo?1:5.2));
+ await ir(alx,aly,ms);if(!vivo())return;
+ send({foguinho:"stop"});await sleep(0);
+ send({foguinho:"idle"});
+ // vira de frente para o menu (lado do menu fica à esquerda no PC, embaixo no celular)
+ send({yaw:mobile?0:-1.2});await sleep(750);if(!vivo())return;
+ send({point:1});$("alvo").classList.add("pisca");await sleep(650);if(!vivo())return;
+ falar("Vamos fazer sua primeira tarefa. Clique no menu e escolha o que você quer fazer.");
 }
-
-let state=null,accountKey='',quiz=null,math={index:0,table:2,correct:0,questions:[],answered:false};
-const brNow=()=>new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
-function dateKey(d= new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
-function brDateTime(d=new Date()){return new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,dateStyle:'short',timeStyle:'medium',hour12:false}).format(d)+' (Brasília)'}
-function dateFromKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12))}
-function shiftKey(k,delta){const d=dateFromKey(k);d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10)}
-const SUPABASE_URL='https://ylrsammepgzyopdmlspu.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iyZolJm0sTqz2j_Xu_Yq9w_Gl1PFk4i';
-let supabase=null, supabaseLoadPromise=null;
-function initSupabaseClient(){if(supabase)return supabase;if(window.supabase&&typeof window.supabase.createClient==='function'){try{localStorage.removeItem('sb-ylrsammepgzyopdmlspu-auth-token')}catch(e){}supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});return supabase;}return null;}
-async function requireSupabase(){
- if(initSupabaseClient())return supabase;
- if(!supabaseLoadPromise){
-  supabaseLoadPromise=(async()=>{
-   const waitForGlobal=(ms)=>new Promise(resolve=>{const began=Date.now();const timer=setInterval(()=>{try{if(initSupabaseClient()){clearInterval(timer);resolve(supabase)}else if(Date.now()-began>=ms){clearInterval(timer);resolve(null)}}catch(e){clearInterval(timer);resolve(null)}},100)});
-   const loadScript=(src)=>new Promise((resolve,reject)=>{const script=document.createElement('script');let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);err?reject(err):resolve()};const timer=setTimeout(()=>finish(new Error('Tempo esgotado ao carregar '+src)),9000);script.src=src;script.async=true;script.onload=()=>finish();script.onerror=()=>finish(new Error('Falha de rede ao carregar '+src));document.head.appendChild(script)});
-   const errors=[];
-   try{await loadScript('https://unpkg.com/@supabase/supabase-js@2');if(initSupabaseClient())return supabase}catch(e){errors.push(e.message)}
-   try{const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');window.supabase=mod;if(initSupabaseClient())return supabase}catch(e){errors.push('jsDelivr ESM: '+e.message)}
-   try{const mod=await import('https://esm.sh/@supabase/supabase-js@2');window.supabase=mod;if(initSupabaseClient())return supabase}catch(e){errors.push('esm.sh: '+e.message)}
-   throw new Error('Não foi possível carregar a autenticação. Verifique a conexão e tente novamente. '+errors.join(' | '));
-  })();
- }
- return await supabaseLoadPromise;
-}
-let authUser=null,saveTimer=null,recoveryMode=false,currentAccountType='student';
-function readAccounts(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return {}}}
-function keyFor(name,year){return String(name||'').trim().toLocaleLowerCase('pt-BR')+'|'+year}
-function save(){if(!state||!authUser)return;const status=$('#saveStatus');try{localStorage.setItem('estudapro_backup_'+authUser.id,JSON.stringify({updatedAt:Date.now(),data:state}));if(status)status.textContent='Salvando...'}catch(e){console.warn('Backup local indisponível:',e)}clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{const {error}=await supabase.from('profiles').update({display_name:state.name,school_year:parseInt(state.year,10),student_data:state,updated_at:new Date().toISOString()}).eq('id',authUser.id);if(error){if(status)status.textContent='Salvo neste aparelho; sincronização pendente';console.error('Falha ao sincronizar progresso:',error.message)}else if(status)status.textContent='Progresso salvo'}catch(err){if(status)status.textContent='Salvo neste aparelho; sincronização pendente';console.error('Falha ao sincronizar progresso:',err)}},500)}
-async function ensureProfile(user,nameHint='',yearHint='1º ano'){await requireSupabase();
- const {data:profile,error}=await supabase.from('profiles').select('id,display_name,school_year,student_data,updated_at,account_type').eq('id',user.id).maybeSingle();
- if(error)throw new Error('Sua conta foi autenticada, mas não foi possível carregar o perfil: '+error.message);
- currentAccountType=profile?.account_type||'student';
- const {data:adminRole,error:adminRoleError}=await supabase.from('estudapro_admins').select('user_id,active').eq('user_id',user.id).maybeSingle();
- if(adminRoleError)throw new Error('Não foi possível verificar as permissões administrativas: '+adminRoleError.message);
- if(adminRole?.active){
-  currentAccountType='admin';state=freshState(profile?.display_name||nameHint||'Administrador','1º ano');
-  authUser=user;accountKey=user.id;enterApp();return;
- }
- if(currentAccountType==='teacher'){
-  state=freshState(profile?.display_name||nameHint||'Professor','1º ano');
-  authUser=user;accountKey=user.id;enterApp();return;
- }
- if(currentAccountType==='guardian'){
-  state=freshState(profile?.display_name||nameHint||'Responsável','1º ano');
-  authUser=user;accountKey=user.id;enterApp();return;
- }
- if(profile&&profile.student_data&&Object.keys(profile.student_data).length){
-  state=profile.student_data;
-  state.name=profile.display_name||state.name;
-  state.year=String(profile.school_year||parseInt(state.year,10)||1)+'º ano';
- }else{
-  const metadata=user.user_metadata||{};
-  const name=profile?.display_name||nameHint||metadata.display_name||metadata.full_name||metadata.name||'Estudante';
-  const yearNumber=parseInt(String(profile?.school_year||yearHint||metadata.school_year||1),10)||1;
-  const year=yearNumber+'º ano';
-  const legacy=readAccounts()[keyFor(name,year)];
-  state=legacy&&legacy.data?JSON.parse(JSON.stringify(legacy.data)):freshState(name,year);
-  state.name=name;state.year=year;
-  const profileData={display_name:name,school_year:yearNumber,student_data:state};
-  const saved=profile
-   ?await supabase.from('profiles').update(profileData).eq('id',user.id)
-   :await supabase.from('profiles').insert({id:user.id,...profileData});
-  if(saved.error)throw new Error('Sua conta foi autenticada, mas não foi possível preparar seu perfil: '+saved.error.message);
- }
- try{const cached=JSON.parse(localStorage.getItem('estudapro_backup_'+user.id)||'null');const remoteTime=Date.parse(profile?.updated_at||'')||0;if(cached?.data&&Number(cached.updatedAt)>remoteTime)state=cached.data}catch(e){console.warn('Não foi possível recuperar o backup local:',e)}
- if(!state.doneByDate)state.doneByDate={};if(!state.completedDays)state.completedDays=[];if(!state.history)state.history=[];if(!state.notifications)state.notifications=[];if(!state.flameAwards)state.flameAwards=[];migrateFlames();
- authUser=user;accountKey=user.id;save();enterApp();
-}
-let usernameAuthMode='login';
-function setUsernameAuthMode(mode){
- usernameAuthMode=mode;
- const registeringStudent=mode==='register',registeringGuardian=mode==='register_guardian',registeringTeacher=mode==='register_teacher';
- const registering=registeringStudent||registeringGuardian||registeringTeacher;
- $('#studentNameField').classList.toggle('hidden',!registering);
- $('#studentName').required=registering;
- $('#guardianEmailField').classList.toggle('hidden',!registeringGuardian);
- $('#guardianEmail').required=registeringGuardian;
- $('#studentYear').parentElement.classList.toggle('hidden',registeringGuardian||registeringTeacher);
- $('#studentPasswordField').classList.toggle('hidden',registeringGuardian);
- $('#studentPassword').required=!registeringGuardian;
- $('#studentPassword').autocomplete=registering?'new-password':'current-password';
- $('#usernameSubmit').textContent=registeringStudent?'Criar minha conta':registeringTeacher?'Criar conta de professor':registeringGuardian?'Enviar convite por e-mail':'Entrar no EstudaPro';
- $('#createAccountBtn').textContent=registeringStudent?'Já tenho uma conta':'Criar conta de aluno';
- $('#guardianAccountBtn').textContent=registeringGuardian?'Voltar ao login':'Criar conta de responsável';$('#teacherAccountBtn').textContent=registeringTeacher?'Voltar ao login':'Criar conta de professor';
- $('#loginNotice').hidden=true;
-}
-async function authenticateUsername(e){
- e.preventDefault();
- const username=$('#studentUsername').value.trim().toLowerCase(),password=$('#studentPassword').value,name=$('#studentName').value.trim(),year=$('#studentYear').value,email=$('#guardianEmail').value.trim().toLowerCase();
- const guardianRegistration=usernameAuthMode==='register_guardian',teacherRegistration=usernameAuthMode==='register_teacher',registering=usernameAuthMode==='register'||teacherRegistration;
- if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('O nome de usuário deve ter de 3 a 24 caracteres: letras, números, ponto, hífen ou underline.');return;}
- if(!guardianRegistration&&(password.length<8||password.length>72)){showLoginNotice('A senha precisa ter entre 8 e 72 caracteres.');return;}
- if((registering||guardianRegistration)&&name.length<2){showLoginNotice('Informe o nome completo.');return;}
- if(guardianRegistration&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showLoginNotice('Informe um e-mail válido do responsável.');return;}
- const submit=$('#usernameSubmit');
- submit.disabled=true;submit.textContent=guardianRegistration?'Enviando convite…':registering?'Criando conta…':'Entrando…';
- try{
-  await requireSupabase();
-  const action=guardianRegistration?'register_guardian':teacherRegistration?'register_teacher':registering?'register':'login';
-  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action,username,password,displayName:name,year,email}});
-  if(error){
-   let detail='';
-   if(error.context&&typeof error.context.json==='function'){try{const payload=await error.context.json();detail=payload?.error||payload?.message||'';}catch(_){}}
-   throw new Error(detail||error.message||'Falha ao comunicar com o servidor de autenticação.');
-  }
-  if(data?.error)throw new Error(data.error);
-  if(guardianRegistration&&data?.invitationSent){
-   showLoginNotice(data.message||'Convite enviado. Confira o e-mail para confirmar a conta e definir sua senha.');
-   setUsernameAuthMode('login');return;
-  }
-  if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('O servidor não retornou uma sessão válida. Tente novamente.');
-  const {data:sessionData,error:setError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
-  if(setError)throw setError;
-  if(!sessionData?.user)throw new Error('A sessão foi criada, mas o usuário não foi carregado. Entre novamente.');
-  await ensureProfile(sessionData.user,registering?name:'',year);
- }catch(err){
-  showLoginNotice(err?.message||'Não foi possível concluir o acesso. Confira os dados.');
- }finally{
-  submit.disabled=false;
-  if(usernameAuthMode==='register')submit.textContent='Criar minha conta';
-  else if(usernameAuthMode==='register_teacher')submit.textContent='Criar conta de professor';
-  else if(usernameAuthMode==='register_guardian')submit.textContent='Enviar convite por e-mail';
-  else submit.textContent='Entrar no EstudaPro';
- }
-}
-async function signOut(){await requireSupabase();const {error}=await supabase.auth.signOut();if(error)throw error;authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
-async function initializeAuth(){
- authUser=null;accountKey='';state=null;currentAccountType='student';
- document.body.classList.remove('authenticated');$('#app').classList.add('hidden');$('#login').classList.remove('hidden');
- await requireSupabase();
- const hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
- const queryParams=new URLSearchParams(location.search);
- const flowType=hashParams.get('type')||queryParams.get('type');
- const accessToken=hashParams.get('access_token'),refreshToken=hashParams.get('refresh_token'),tokenHash=queryParams.get('token_hash');
- if(flowType==='invite'||flowType==='recovery'){
-  let flowError=null,flowSession=null;
-  if(accessToken&&refreshToken){
-   const result=await supabase.auth.setSession({access_token:accessToken,refresh_token:refreshToken});flowError=result.error;flowSession=result.data?.session;
-  }else if(tokenHash){
-   const result=await supabase.auth.verifyOtp({token_hash:tokenHash,type:flowType});flowError=result.error;flowSession=result.data?.session;
-  }
-  if(!flowError&&flowSession){
-   history.replaceState(null,document.title,location.pathname+location.search.split('?')[0]);
-   const newPassword=prompt(flowType==='invite'?'Defina a senha da sua conta de responsável (mínimo de 8 caracteres):':'Digite sua nova senha (mínimo de 8 caracteres):');
-   if(newPassword&&newPassword.length>=8){
-    const updated=await supabase.auth.updateUser({password:newPassword});
-    if(updated.error)showLoginNotice('Não foi possível salvar a senha: '+updated.error.message);
-    else showLoginNotice('Senha definida com sucesso. Entre com seu nome de usuário e a nova senha.');
-   }else showLoginNotice('A senha não foi alterada. Você pode abrir novamente o link do e-mail.');
-   await supabase.auth.signOut({scope:'local'});
-   return;
-  }else if(flowError)showLoginNotice('O link de confirmação expirou ou já foi utilizado. Solicite um novo convite.');
- }
- const {error}=await supabase.auth.signOut({scope:'local'});
- if(error)console.warn('Não foi possível limpar a sessão local:',error.message);
- authUser=null;accountKey='';state=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');
- supabase.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'){authUser=null;accountKey='';state=null;currentAccountType='student';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');document.body.classList.remove('authenticated');}
-  else if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(async()=>{const newPassword=prompt('Digite sua nova senha (mínimo de 8 caracteres):');if(!newPassword||newPassword.length<8){alert('A senha não foi alterada. Ela precisa ter pelo menos 8 caracteres.');return;}const {error}=await supabase.auth.updateUser({password:newPassword});if(error)alert('Não foi possível atualizar a senha: '+error.message);else alert('Senha atualizada.');},0);}
- });
-}
-function freshState(name,year){const now=new Date();return {name,year,avatar:'🧑‍🎓',firstAccess:brDateTime(now),createdAt:now.toISOString(),doneByDate:{},completedDays:[],flameAwards:[],lastFlameAt:null,streakMilestones:[],streak:0,record:0,history:[],notifications:[{title:'Bem-vindo ao EstudaPro',body:'Seu espaço de aprendizagem está pronto.',at:brDateTime(now),read:false}]}}
-// Regra diária: 1º–3º ano = 1 tarefa; 4º–6º = 2; 7º–9º = 3.
-function tasksForYear(){const n=parseInt(state.year,10);const count=n<=3?1:n<=6?2:3;const templates=[['Matemática','➗','Matemática'],['Português','📖','Português'],['Ciências','🔬','Ciências']];return templates.slice(0,count).map(([title,icon,subject],i)=>({id:`${state.year}-${i+1}`,title,icon,subject}))}
-function currentDone(){return state.doneByDate[dateKey()]||[]}
-function calcStreak(){const days=[...new Set((state.completedDays||[]).filter(Boolean))].sort();if(!days.length)return 0;const today=dateKey(),yesterday=shiftKey(today,-1);let cursor=days.includes(today)?today:days.includes(yesterday)?yesterday:null;if(!cursor)return 0;let streak=0;const set=new Set(days);while(set.has(cursor)){streak++;cursor=shiftKey(cursor,-1)}return streak}
-function updateStreak(){state.streak=calcStreak();state.record=Math.max(Number(state.record)||0,state.streak);}
-function migrateFlames(){if(!Array.isArray(state.flameAwards))state.flameAwards=[];if(!Array.isArray(state.streakMilestones))state.streakMilestones=[];if(!Array.isArray(state.completedDays))state.completedDays=[];if(!state.lastFlameAt&&state.completedDays.length){const latest=[...state.completedDays].sort().at(-1);if(latest){state.lastFlameAt=new Date(latest+'T12:00:00-03:00').toISOString();state.flameAwards=state.completedDays.slice().sort().map(day=>({at:new Date(day+'T12:00:00-03:00').toISOString(),date:day,legacy:true}));}}updateStreak();}
-function remainingText(ms){const total=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(total/3600),m=Math.floor((total%3600)/60),sec=total%60;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`}
-function renderFlameStatus(){const el=$('#nextFlameInfo');if(!el||!state)return;if(!state.lastFlameAt){el.textContent='Primeiro foguinho: disponível ao concluir uma matéria.';return}const due=new Date(state.lastFlameAt).getTime()+86400000,remaining=due-Date.now();el.textContent=remaining>0?`Próximo foguinho disponível em ${remainingText(remaining)}.`:'Próximo foguinho liberado! Conclua uma matéria para recebê-lo.'}
-function renderCalendar(){const today=dateKey();const earned=new Set((state.flameAwards||[]).map(a=>a.date||dateKey(new Date(a.at))));$('#flames').innerHTML=Array.from({length:7},(_,i)=>{const k=shiftKey(today,i-6),done=earned.has(k),d=dateFromKey(k);const label=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,weekday:'short'}).format(d).replace('.','');return `<span class="flame ${done?'on':''}" title="${k}: ${done?'foguinho conquistado':'sem conquista'}" aria-label="${label}: ${done?'foguinho conquistado':'sem foguinho'}">${done?'<span class="flame-mascot" style="width:22px;height:24px"><svg viewBox="0 0 200 240" aria-hidden="true"><path class="flame-layer" fill="#ff5a36" d="M100 230C45 230 25 190 35 150C42 122 62 112 58 75C85 88 92 110 94 118C112 90 108 50 90 15C145 45 150 95 143 125C156 118 162 105 163 92C192 135 185 230 100 230Z"/><path fill="#ffa51f" d="M100 225C62 225 48 195 58 168C66 148 85 140 88 110C108 128 112 145 110 158C122 150 128 140 128 128C158 162 155 225 100 225Z"/><path fill="#ffe45c" d="M100 220C78 220 70 202 78 186C85 173 98 166 100 148C122 168 134 220 100 220Z"/></svg></span>':'·'}<small style="font-size:9px">${d.getUTCDate()}</small></span>`}).join('');renderFlameStatus();}
-
-function addNotice(title,body){state.notifications=state.notifications||[];state.notifications.unshift({title,body,at:brDateTime(),read:false});state.notifications=state.notifications.slice(0,40);$('#bell').classList.add('new')}
-function renderSubjects(target){const yearKey=String(parseInt(state.year,10)||1),counts=(state.subjectCompletions||{})[yearKey]||{};$(target).innerHTML=subjects.map(([name,icon,cls])=>{const done=counts[name]||0,pct=Math.min(100,done*100);return `<button class="subject ${cls}" data-subject="${name}"><span class="symbol">${icon}</span><div><strong>${name}</strong><br><small>${done?'Atividades concluídas: '+done:'Estudar agora'}</small><div class="subject-progress"><i style="width:${pct}%"></i></div></div></button>`}).join('')}
-
-function renderLearningOverview(){const root=$('#learningOverview');if(!root||!state)return;const grades=Array.from({length:9},(_,i)=>i+1),history=state.history||[],countByYear=grades.map(y=>history.filter(h=>Number(h.year)===y).length),days=Array.from({length:7},(_,i)=>shiftKey(dateKey(),i-6)),doneDays=new Set(state.completedDays||[]),perf=state.performance||{},weakest=Object.entries(perf).filter(([,v])=>v.total>0).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0],notices=(state.notifications||[]).slice(0,3),yearKey=String(parseInt(state.year,10)||1),counts=(state.subjectCompletions||{})[yearKey]||{},summary=subjects.map(([name,icon])=>({name,icon,count:counts[name]||0})).filter(x=>x.count);let html='<div class="section-head"><div><h2>Seu percurso escolar</h2><p>Atividades registradas do 1º ao 9º ano.</p></div></div><div class="overview-grid">';html+='<section class="overview-card"><h3>Progresso por ano</h3><div class="grade-steps">'+grades.map((y,i)=>'<div class="grade-step '+(countByYear[i]?'done':'')+'" title="'+countByYear[i]+' atividades registradas"><b>'+y+'º</b><br>'+countByYear[i]+'</div>').join('')+'</div><div class="overview-note">Total histórico: '+history.length+' atividades concluídas.</div></section>';html+='<section class="overview-card"><h3>Dias de estudo recentes</h3><div class="study-days">'+days.map(d=>'<div class="study-day '+(doneDays.has(d)?'done':'')+'" title="'+d+'">'+new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,weekday:'short'}).format(dateFromKey(d)).replace('.','').slice(0,2)+'</div>').join('')+'</div><div class="overview-note">Dias registrados quando uma atividade é concluída.</div></section>';html+='<section class="overview-card"><h3>Desempenho por matéria</h3>'+(weakest?'<p>Vale revisar <b>'+escapeHTML(weakest[0])+'</b>: '+Math.round(weakest[1].correct/weakest[1].total*100)+'% de acertos.</p><div class="overview-note">Leia as explicações e pratique novamente os conceitos.</div>':'<p>Ainda não há dados suficientes para recomendar uma revisão.</p>')+'</section>';html+='<section class="overview-card"><h3>Matérias concluídas</h3>'+(summary.length?summary.map(x=>'<div class="progress-row"><span>'+x.icon+' '+escapeHTML(x.name)+'</span><b>'+x.count+'</b></div>').join(''):'<p>As conclusões aparecerão aqui.</p>')+'</section>';html+='<section class="overview-card"><h3>Novidades e avisos</h3>'+(notices.length?notices.map(n=>'<div class="notice"><b>'+escapeHTML(n.title)+'</b>'+escapeHTML(n.body)+'</div>').join(''):'<p>Não há novidades no momento.</p>')+'</section></div>';root.innerHTML=html;}
-
-function flameStageForDay(day){return day>=100?100:day>=30?30:day>=7?7:day>=3?3:1}
-function renderStreakJourney(){
- const streak=Math.max(0,Number(state.streak)||0),stage=flameStageForDay(streak||1);
- const mascot=document.querySelector('.progress-layout .flame-mascot');
- if(mascot)mascot.dataset.stage=String(stage);
- const root=$('#streakDays'),caption=$('#streakJourneyCaption');
- if(!root)return;
- if(caption)caption.textContent=streak?streak+' '+(streak===1?'dia seguido':'dias seguidos'):'Comece sua sequência';
- root.innerHTML=Array.from({length:Math.max(5,streak)},(_,i)=>{
-  const day=i+1,earned=day<=streak,milestone=[3,7,30,100].includes(day),dayStage=flameStageForDay(day);
-  return '<div class="streak-day '+(earned?'earned ':'')+(day===streak?'today ':'')+(milestone?'milestone':'')+'" role="listitem" style="--stage-color:'+({1:'#ff6b35',3:'#ff3e55',7:'#9a55e8',30:'#2878e8',100:'#d49a25'}[dayStage])+';--stage-border:'+({1:'#ffd0ad',3:'#ffb8c1',7:'#d9b9ff',30:'#b5d9ff',100:'#f1d78d'}[dayStage])+';--stage-bg:'+({1:'#fff5eb',3:'#fff0f2',7:'#f8f0ff',30:'#eff8ff',100:'#fff9e6'}[dayStage])+'" aria-label="Dia '+day+(earned?', conquistado':', ainda não conquistado')+'"><span class="day-flame" aria-hidden="true">🔥</span><strong>Dia '+day+'</strong></div>';
- }).join('');
-}
-function showStreakCelebration(mark){
- const colors={3:'#ff3e55',7:'#9a55e8',30:'#2878e8',100:'#d49a25'},labels={3:'Primeiro marco alcançado!',7:'Uma semana de constância!',30:'Um mês de dedicação!',100:'100 dias de conquista!'};
- const old=document.querySelector('.streak-celebration');if(old)old.remove();
- const toast=document.createElement('div');toast.className='streak-celebration';toast.style.setProperty('--stage-color',colors[mark]||'#ff8b32');
- toast.innerHTML='<span class="celebration-flame" aria-hidden="true">🔥</span><strong>'+labels[mark]+'</strong><span>Você chegou ao dia '+mark+' da sua sequência no EstudaPro.</span>';
- document.body.appendChild(toast);setTimeout(()=>toast.remove(),4200);
-}
-
-function renderHome(){
- const tasks=tasksForYear(),done=currentDone();
- const count=tasks.filter(t=>done.includes(t.id)).length;
- const pct=tasks.length?Math.round(count/tasks.length*100):0;
- $('#taskProgress').style.width=pct+'%';
- $('#taskPercent').textContent=pct+'%';
- $('#taskProgressText').textContent=`${count} de ${tasks.length} concluídas`;
- $('#dailyTasks').innerHTML=tasks.map(t=>{
-  const yes=done.includes(t.id);
-  return `<div class="task ${yes?'done':''}"><div class="task-left"><div class="task-ico">${t.icon}</div><div><strong>${t.title}</strong><div class="small">${yes?'Concluída hoje':'Disponível para hoje'}</div></div></div><button class="pill ${yes?'done':''}" data-task="${t.id}" ${yes?'disabled':''}>${yes?'Concluída':'Começar'}</button></div>`;
- }).join('');
- const dailyMessage=$('#dailyCompletionMessage');
- if(dailyMessage){const finished=tasks.length>0&&count===tasks.length;dailyMessage.hidden=!finished;dailyMessage.textContent=finished?'Você concluiu todas as atividades previstas para hoje. Excelente trabalho!':' ';}
- updateStreak();
- $('#streakCount').textContent=state.streak;
- $('#streakBig').textContent=state.streak;
- $('#recordCount').textContent=state.record+' foguinhos';
- const cycle=state.streak%7;
- $('#cycleLabel').textContent=`${cycle}/7`;
- $('#cycleFill').style.width=(cycle/7*100)+'%';
- $('#cycleNext').textContent=`Próximo marco: ${state.streak<7?7:state.streak+(7-cycle||7)}`;
- renderCalendar();
- renderStreakJourney();
- renderLearningOverview();renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderCurriculum();
-}
-function completeTask(id,title){
- const today=dateKey(),stamp=new Date(),previousStreak=calcStreak();
- if(id){state.doneByDate[today]=state.doneByDate[today]||[];if(state.doneByDate[today].includes(id))return;state.doneByDate[today].push(id);}
- const subject=String(title||'Atividade concluída').split(':')[0].trim();delete state.activeAttempt;addNotice('Matéria concluída','Você concluiu a atividade disponível de '+subject+'. Confira seu progresso e continue praticando.');
- state.history.unshift({title:title||'Matéria concluída',date:brDateTime(stamp),type:'Atividade',year:state.year,subject});
- state.completedDays=state.completedDays||[];if(!state.completedDays.includes(today)){state.completedDays.push(today);state.completedDays.sort();}
- updateStreak();
- state.subjectCompletions=state.subjectCompletions||{};const yearKey=String(parseInt(state.year,10)||1);state.subjectCompletions[yearKey]=state.subjectCompletions[yearKey]||{};state.subjectCompletions[yearKey][subject]=(state.subjectCompletions[yearKey][subject]||0)+1;
- const scoreMatch=String(title||'').match(/(\d+)\/(\d+)/);if(scoreMatch){state.performance=state.performance||{};state.performance[subject]=state.performance[subject]||{correct:0,total:0,attempts:0};state.performance[subject].correct+=Number(scoreMatch[1]);state.performance[subject].total+=Number(scoreMatch[2]);state.performance[subject].attempts++;}
- const last=state.lastFlameAt?new Date(state.lastFlameAt).getTime():0,elapsed=stamp.getTime()-last;
- let speech='Atividade concluída!'; 
- if(!last||elapsed>=86400000){state.lastFlameAt=stamp.toISOString();state.flameAwards=state.flameAwards||[];state.flameAwards.push({at:state.lastFlameAt,date:today});updateStreak();addNotice('Foguinho conquistado!','Você concluiu uma atividade e conquistou um foguinho. O próximo ficará disponível após 24 horas completas.');speech='Muito bem! Você concluiu uma atividade e conquistou um foguinho!';}
- else{speech='Atividade concluída! O próximo foguinho ficará disponível em '+remainingText(86400000-elapsed)+'.';}
- state.streakMilestones=state.streakMilestones||[];
- const reached=[3,7,30,100].filter(mark=>previousStreak<mark&&state.streak>=mark&&!state.streakMilestones.includes(mark));
- reached.forEach(mark=>{state.streakMilestones.push(mark);const msg=mark===3?'Três dias seguidos de estudo! Você alcançou o primeiro marco!':'Você completou '+mark+' dias consecutivos de estudo!';addNotice('Conquista de '+mark+' dias',msg);speech=msg;const mascot=document.querySelector('.flame-mascot');if(mascot){mascot.classList.remove('flame-award-pop');void mascot.offsetWidth;mascot.classList.add('flame-award-pop')}showStreakCelebration(mark)});
- foguinhoTalk(speech,'success');
- save();renderHome();renderProfile();renderHistory();renderNotices();renderLearningOverview();
-}
-function makeMathActivity(year){
- const n=Math.max(1,Math.min(9,Number.parseInt(String(year),10)||1));
- const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
- const fmt=v=>{if(typeof v==='string'&&!/^-?\\d+(?:[.,]\\d+)?$/.test(v))return v;const num=typeof v==='string'?Number(v.replace(',','.')):Number(v);return Number.isFinite(num)?(Number.isInteger(num)?String(num):String(Number(num.toFixed(2))).replace('.',',')):String(v)};
- const make=(q,answer,explanation,wrong)=>{
-  const a=fmt(answer),opts=[...new Set([a,...wrong.map(fmt)])].slice(0,4);
-  while(opts.length<4){const delta=rand(1,Math.max(4,Math.ceil(Math.abs(answer)*.2)));const v=answer+(Math.random()<.5?-delta:delta),f=fmt(v);if(!opts.includes(f))opts.push(f)}
-  return {q,o:opts.sort(()=>Math.random()-.5),a,e:explanation};
- };
- const add=(lo,hi,maxSum=Infinity)=>{let a,b;do{a=rand(lo,hi);b=rand(lo,hi)}while(a+b>maxSum);return make(`Quanto é ${a} + ${b}?`,a+b,`Some ${a} com ${b}. O resultado é ${a+b}.`,[a+b-1,a+b+1,Math.max(0,a+b-10)])};
- const sub=(lo,hi)=>{const a=rand(lo,hi),b=rand(0,a);return make(`Quanto é ${a} − ${b}?`,a-b,`Retire ${b} de ${a}. O resultado é ${a-b}.`,[a-b+1,Math.max(0,a-b-1),a-b+10])};
- const mul=(lo,hi)=>{const a=rand(lo,hi),b=rand(lo,hi);return make(`Quanto é ${a} × ${b}?`,a*b,`${a} grupos de ${b} formam ${a*b}.`,[a*b+a,a*b-b,a*b+2])};
- const div=(lo,hi)=>{const b=rand(lo,hi),ans=rand(lo,hi),a=b*ans;return make(`Quanto é ${a} ÷ ${b}?`,ans,`Como ${b} × ${ans} = ${a}, então ${a} ÷ ${b} = ${ans}.`,[ans+1,Math.max(0,ans-1),ans+2])};
- const pct=()=>{const p=[5,10,20,25,50][rand(0,4)],base=[40,60,80,100,120,200][rand(0,5)],v=base*p/100;return make(`Quanto é ${p}% de ${base}?`,v,`Calcule ${base} × ${p}/100 = ${v}.`,[v+5,Math.max(0,v-5),v+10])};
- const qs=[];
- if(n===1){
-  for(let i=0;i<5;i++)qs.push(add(0,50,99));
-  for(let i=0;i<5;i++)qs.push(sub(0,99));
- }else if(n===2){
-  for(let i=0;i<3;i++)qs.push(add(0,499,999));
-  for(let i=0;i<3;i++)qs.push(sub(0,999));
-  for(let i=0;i<2;i++)qs.push(mul(2,5));
-  for(let i=0;i<2;i++){const v=rand(2,20)*2;qs.push(make(`Qual é a metade de ${v}?`,v/2,`Metade significa dividir por 2: ${v} ÷ 2 = ${v/2}.`,[v/2+1,v/2+2,v/2-1]))}
- }else if(n===3){
-  for(let i=0;i<2;i++)qs.push(add(0,999,1999));
-  for(let i=0;i<2;i++)qs.push(sub(0,1999));
-  for(let i=0;i<3;i++)qs.push(mul(2,10));
-  for(let i=0;i<2;i++)qs.push(div(2,10));
-  qs.push(make('Qual fração representa uma de quatro partes iguais?','1/4','Uma de quatro partes iguais é representada por 1/4.',['1/2','1/3','1/5']));
- }else if(n===4){
-  for(let i=0;i<2;i++)qs.push(add(100,9999,19999));
-  for(let i=0;i<2;i++)qs.push(sub(100,19999));
-  for(let i=0;i<2;i++)qs.push(mul(2,20));
-  for(let i=0;i<2;i++)qs.push(div(2,20));
-  qs.push(make('Quanto é 1/2 + 1/4?','3/4','Metade equivale a 2/4; 2/4 + 1/4 = 3/4.',['1/4','2/4','1/2']));
-  qs.push(make('Quanto é 2,5 + 1,2?',3.7,'Some décimos e unidades: 2,5 + 1,2 = 3,7.',['3,5','3,6','4,7']));
- }else if(n===5){
-  for(let i=0;i<2;i++)qs.push(mul(3,30));
-  for(let i=0;i<2;i++)qs.push(div(2,30));
-  qs.push(make('Quanto é 3/4 de 20?',15,'Divida 20 em 4 partes (5 cada) e considere 3 partes: 15.',['5','10','16']));
-  qs.push(make('Quanto é 25% de 80?',20,'25% é um quarto; 80 ÷ 4 = 20.',['10','15','25']));
-  qs.push(make('Quanto é 2,4 + 1,35?',3.75,'Alinhe as casas decimais: 2,40 + 1,35 = 3,75.',['3,65','3,85','4,75']));
-  qs.push(make('Qual é o próximo múltiplo de 6 depois de 24?',30,'Os múltiplos de 6 avançam de 6 em 6: 24 + 6 = 30.',['28','32','36']));
-  qs.push(pct());qs.push(add(100,9999,19999));
- }else if(n===6){
-  qs.push(make('Qual é o menor número primo?',2,'O número 2 tem exatamente dois divisores positivos: 1 e 2.',['1','3','4']));
-  qs.push(make('Qual é o MMC de 4 e 6?',12,'O menor múltiplo comum positivo de 4 e 6 é 12.',['8','10','24']));
-  qs.push(make('Quanto é 3/5 + 1/5?','4/5','Com denominadores iguais, somamos os numeradores: 3/5 + 1/5 = 4/5.',['2/5','3/10','1/5']));
-  qs.push(make('Quanto é 1,5 × 2?',3,'Uma vez e meia, duas vezes, resulta em 3.',['2,5','3,5','4']));
-  qs.push(pct());qs.push(pct());
-  for(let i=0;i<2;i++)qs.push(add(100,99999,199999));
-  for(let i=0;i<2;i++)qs.push(div(2,30));
- }else if(n===7){
-  qs.push(make('Qual é o resultado de −8 + 13?',5,'Partindo de −8 e avançando 13 unidades, chegamos a 5.',['−5','−21','21']));
-  qs.push(make('Quanto é 3/4 de 20?',15,'20 ÷ 4 = 5; 5 × 3 = 15.',['10','12','16']));
-  qs.push(make('Resolva: x + 7 = 19.','12','Subtraia 7 dos dois lados: x = 19 − 7 = 12.',['11','13','26']));
-  qs.push(make('Quanto é 15% de 200?',30,'10% de 200 é 20 e 5% é 10; juntos, 30.',['15','20','35']));
-  qs.push(make('Se 3 cadernos custam R$ 24, quanto custa 1?',8,'Divida 24 por 3: cada caderno custa R$ 8.',['6','7','9']));
-  for(let i=0;i<3;i++)qs.push(mul(12,35));
-  qs.push(pct());qs.push(sub(0,500));
- }else if(n===8){
-  qs.push(make('Quanto é 2⁵?',32,'2 × 2 × 2 × 2 × 2 = 32.',['16','25','64']));
-  qs.push(make('Qual é a raiz quadrada de 81?',9,'9 × 9 = 81; portanto, √81 = 9.',['8','7','18']));
-  qs.push(make('Resolva: 3x + 5 = 20.','5','Subtraia 5: 3x = 15. Divida por 3: x = 5.',['4','6','15']));
-  qs.push(make('Quanto é 12,5% de 80?',10,'12,5% corresponde a 1/8; 80 ÷ 8 = 10.',['8','12','15']));
-  qs.push(make('Se y = 2x e x = 7, quanto vale y?',14,'Substitua x por 7: y = 2 × 7 = 14.',['9','12','16']));
-  qs.push(pct());qs.push(make('Qual é a fração geratriz de 0,5?','1/2','0,5 equivale a cinco décimos, que simplificam para 1/2.',['1/5','5/100','2/5']));
-  for(let i=0;i<3;i++)qs.push(mul(10,30));
- }else{
-  qs.push(make('Qual destes números é irracional?','√2','√2 não pode ser representado como fração de dois inteiros.',['0,5','3/4','−2']));
-  qs.push(make('Quanto é 3² + 4²?',25,'3² = 9 e 4² = 16; 9 + 16 = 25.',['12','24','49']));
-  qs.push(make('Resolva: x² = 49. Qual é a solução positiva?',7,'A solução positiva é 7, pois 7² = 49.',['6','8','14']));
-  qs.push(make('Um triângulo retângulo tem catetos 3 e 4. Qual é a hipotenusa?',5,'Pelo teorema de Pitágoras: 3² + 4² = 9 + 16 = 25; √25 = 5.',['6','7','8']));
-  qs.push(make('Quanto é 10% de 250?',25,'10% é a décima parte: 250 ÷ 10 = 25.',['20','15','30']));
-  qs.push(make('Em notação científica, 4.500 é:', '4,5 × 10³','4.500 = 4,5 × 1.000 = 4,5 × 10³.',['45 × 10²','4,5 × 10²','45 × 10³']));
-  qs.push(make('Resolva: 2x + 3 = 17.','7','Subtraia 3: 2x = 14; divida por 2: x = 7.',['6','8','10']));
-  qs.push(pct());qs.push(make('Qual é a raiz quadrada de 144?',12,'12 × 12 = 144.',['10','11','14']));
-  qs.push(make('Qual é a razão entre 12 e 4, na forma simplificada?','3:1','Divida os dois termos por 4: 12:4 = 3:1.',['2:1','4:1','3:2']));
- }
- return qs.sort(()=>Math.random()-.5);
-}
-function openSubject(name,taskId=null){let qs,restored=false;const saved=state.activeAttempt;if(saved&&saved.subject===name&&(saved.taskId||null)===(taskId||null)&&Array.isArray(saved.questions)&&saved.questions.length){restored=confirm('Há uma atividade de '+name+' em andamento. Deseja continuar de onde parou?');if(restored)qs=saved.questions;}if(!qs){if(saved&&saved.subject===name)delete state.activeAttempt;qs=name==='Matemática'?makeMathActivity(state.year):[...((bankByYear[name]||[])[Math.max(0,Math.min(8,(Number.parseInt(String(state.year),10)||1)-1))]||bank[name]||bank['Leitura'])].sort(()=>Math.random()-.5).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));}const answers=restored&&Array.isArray(saved.answers)?saved.answers:[];quiz={name,taskId,questions:qs,index:restored?Math.min(Number(saved.index)||0,qs.length-1):0,correct:answers.filter(a=>a&&a.correct).length,answers,locked:false};state.activeAttempt={subject:name,taskId:taskId||null,questions:qs,index:quiz.index,answers,updatedAt:new Date().toISOString()};save();$('#activityTitle').textContent=name;$('#activitySubtitle').textContent=`Atividade de ${state.year} • questões variadas`;showView('activity');showActivityQuestion()}
-function foguinhoTalk(message,kind='help'){
- const mascot=$('#teacher'),bubble=$('#teacherSpeech');
- if(!mascot||!bubble||!document.body.classList.contains('authenticated'))return;
- bubble.textContent=message;
- mascot.classList.toggle('helping',kind==='success'||kind==='help');
- mascot.classList.remove('hidden');
- clearTimeout(window.foguinhoSpeechTimer);
- window.foguinhoSpeechTimer=setTimeout(()=>mascot.classList.remove('helping'),2400);
-}
-function showActivityQuestion(){const q=quiz.questions[quiz.index],prior=quiz.answers&&quiz.answers[quiz.index];quiz.locked=!!prior;$('#activityCounter').textContent=`Questão ${quiz.index+1} de ${quiz.questions.length}`;$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('#activityQuestion').textContent=q.q;$('#activityAnswers').innerHTML=q.o.map((o,i)=>`<button class="answer" data-choice="${i}" ${prior?'disabled':''}>${o}</button>`).join('');$('#activityFeedback').innerHTML=prior?`<div class="feedback">${prior.correct?'Resposta registrada.':'Resposta registrada. A resposta correta é <b>'+escapeHTML(q.a)+'</b>.'} ${escapeHTML(q.e)}</div>`:'';if(prior){$$('#activityAnswers [data-choice]').forEach(b=>{if(b.textContent===prior.selected)b.classList.add(prior.correct?'selected':'wrong');if(b.textContent===q.a&&!prior.correct)b.classList.add('correct')})}$('#nextActivity').classList.add('hidden');$('#finishActivity').classList.add('hidden');$$('#activityAnswers [data-choice]').forEach((b,i)=>b.onclick=()=>{if(quiz.locked)return;quiz.locked=true;const correct=q.o[i]===q.a;quiz.answers=quiz.answers||[];quiz.answers[quiz.index]={question:q.q,selected:q.o[i],correct,correctAnswer:q.a,explanation:q.e};state.activeAttempt={subject:quiz.name,taskId:quiz.taskId||null,questions:quiz.questions,index:quiz.index,question:quiz.index+1,total:quiz.questions.length,answers:quiz.answers,updatedAt:new Date().toISOString()};save();if(correct){quiz.correct++;b.classList.add('selected');$('#activityFeedback').innerHTML=`<div class="feedback">Muito bem! ${q.e}</div>`;foguinhoTalk('Isso mesmo! '+q.e,'success')}else{b.classList.add('wrong');const correctButton=$$('#activityAnswers [data-choice]').find(x=>x.textContent===q.a);if(correctButton)correctButton.classList.add('correct');$('#activityFeedback').innerHTML=`<div class="feedback"><b>Vamos entender juntos:</b> ${q.e} A resposta correta é <b>${q.a}</b>.</div>`;foguinhoTalk('Não tem problema errar. '+q.e+' A resposta correta é '+q.a+'. Leia a explicação e tente aplicar essa ideia na próxima questão.')}$('#activityScore').textContent=quiz.correct+' acertos';$('#activityProgress').style.width=((quiz.index+1)/quiz.questions.length*100)+'%';if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')});if(prior){if(quiz.index===quiz.questions.length-1)$('#finishActivity').classList.remove('hidden');else $('#nextActivity').classList.remove('hidden')}}
-$('#nextActivity').onclick=()=>{if(!quiz||!quiz.locked)return;quiz.index++;if(state.activeAttempt){state.activeAttempt.index=quiz.index;state.activeAttempt.updatedAt=new Date().toISOString();save()}showActivityQuestion()};$('#finishActivity').onclick=()=>{if(!quiz||!quiz.locked)return;const {name,taskId,correct,questions}=quiz;const resultTitle=`${name}: ${correct}/${questions.length} acertos`;completeTask(taskId,resultTitle);quiz=null;renderHome();renderProfile();renderHistory();showView('home');window.scrollTo({top:0,behavior:'smooth'});const pct=Math.round(correct/questions.length*100);const message=pct===100?'Desempenho excelente: você acertou todas as questões!':pct>=70?'Bom trabalho! Você demonstrou boa compreensão do conteúdo.':pct>=40?'Você avançou, mas vale revisar as explicações e praticar mais um pouco.':'Use as explicações para revisar o conteúdo e tente uma nova atividade depois.';foguinhoTalk(message,'success');};
-function showView(v){if(quiz&&v!=='activity'){if(!confirm('Você tem uma atividade em andamento. Deseja sair sem concluí-la?'))return;}$$('.view').forEach(x=>x.classList.remove('active'));const target=$('#view-'+v);if(target)target.classList.add('active');$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=({home:'Início',subjects:'Matérias',activity:'Atividade',tabuada:'Treino de tabuada',profile:'Meu perfil',history:'Meu histórico',help:'Ajuda',guardian:'Área do responsável',admin:'Administração',teacher:'Minhas turmas e alunos','teacher-subjects':'Matérias'})[v]||'EstudaPro';$('#sidebar').classList.remove('open')}
-function renderProfile(){$('#profileName').textContent=state.name;$('#profileYear').textContent=state.year;$('#profilePic').textContent=state.avatar;$('#topAvatar').textContent=state.avatar;$('#profileStreak').textContent=state.streak;$('#profileRecord').textContent=state.record;$('#profileDone').textContent=state.history.length;$('#firstAccess').textContent=state.firstAccess||'—';$('#avatarChoice').value=state.avatar}
-function renderHistory(){$('#historyList').innerHTML=state.history.length?state.history.map(h=>`<div class="task"><div><strong>${escapeHTML(h.title)}</strong><div class="small">${escapeHTML(h.date)}</div></div><span class="pill done">Registrado</span></div>`).join(''):'<div class="empty">Você ainda não concluiu atividades.</div>'}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderNotices(){const list=state.notifications||[];$('#notices').innerHTML='<h3>Notificações</h3>'+(list.length?list.map((n,i)=>`<div class="notice" data-notice="${i}"><b>${escapeHTML(n.title)}</b>${escapeHTML(n.body)}<div class="small">${escapeHTML(n.at)}</div></div>`).join(''):'<div class="empty">Nenhuma notificação.</div>');$$('[data-notice]').forEach(b=>b.onclick=()=>{const n=state.notifications[+b.dataset.notice];if(n)n.read=true;save();renderNotices();if(!state.notifications.some(x=>!x.read))$('#bell').classList.remove('new')});if(list.some(n=>!n.read))$('#bell').classList.add('new');else $('#bell').classList.remove('new')}
-// Login antigo por localStorage removido: o formulário usa exclusivamente Supabase Auth.
-function enterApp(){document.body.classList.add('authenticated');$('#login').classList.add('hidden');$('#app').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});
- const welcomeHour=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}).format(new Date()));
- foguinhoTalk((welcomeHour<12?'Bom dia':welcomeHour<18?'Boa tarde':'Boa noite')+', '+(state.name||'estudante')+'! Eu sou o Foguinho. Bem-vindo ao EstudaPro!','success');
- if(currentAccountType==='admin'){
-  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='admin');
-  document.querySelectorAll('.nav-group-label').forEach(b=>b.hidden=true);
-  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='⚙';
-  $('#welcomeName').textContent=state.name;showView('admin');loadAdminDashboard();return;
- }
- if(currentAccountType==='teacher'){
-  document.querySelectorAll('.nav button').forEach(b=>b.hidden=!['teacher','teacher-subjects'].includes(b.dataset.view));
-  document.querySelectorAll('.nav-group-label').forEach(b=>b.hidden=true);
-  $('#teacher').classList.add('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='🎓';
-  $('.eyebrow').textContent='ÁREA DO PROFESSOR';
-  $('#welcomeName').textContent=state.name;showView('teacher');loadTeacherDashboard();return;
- }
- if(currentAccountType==='guardian'){
-  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view!=='guardian');
-  $('#teacher').classList.remove('hidden');$('.streak').hidden=true;$('#bell').hidden=true;$('#topAvatar').textContent='👨‍👩‍👧';
-  $('#welcomeName').textContent=state.name;showView('guardian');loadGuardianDashboard();return;
- }
- document.querySelectorAll('.nav button[data-view]').forEach(b=>b.hidden=b.dataset.view==='guardian'||b.dataset.view==='admin');
- $('.streak').hidden=false;$('#bell').hidden=false;$('#teacher').classList.remove('hidden');
- $('#welcomeName').textContent=state.name;renderSubjects('#homeSubjects');renderSubjects('#allSubjects');renderHome();renderProfile();renderHistory();renderNotices();renderFlameStatus();
-}
-async function invokeAdmin(action,payload={}){
- const {data,error}=await supabase.functions.invoke('admin-manage',{body:{action,...payload}});
- if(error){let detail='';if(error.context&&typeof error.context.json==='function'){try{const x=await error.context.json();detail=x?.error||'';}catch(_){}}throw new Error(detail||error.message||'Falha administrativa.');}
- if(data?.error)throw new Error(data.error);return data;
-}
-async function loadAdminDashboard(){
- const list=$('#adminStudents'),audit=$('#adminAudit');list.textContent='Carregando alunos…';audit.textContent='Carregando auditoria…';
- try{
-  const data=await invokeAdmin('list_students'),students=data.students||[];
-  $('#adminStudentCount').textContent=students.length;
-  $('#adminBlockedCount').textContent=students.filter(x=>x.is_blocked).length;
-  list.replaceChildren();
-  if(!students.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhuma conta de aluno cadastrada.';list.appendChild(empty);}
-  students.forEach(student=>{
-   const card=document.createElement('div');card.className='task';
-   const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('div');
-   name.textContent=student.display_name||'Aluno';meta.className='small';meta.textContent='@'+(student.username||'sem usuário')+' · '+(student.school_year||'—')+'º ano · '+(student.is_blocked?'Bloqueado':'Ativo');info.append(name,meta);
-   const toggle=document.createElement('button');toggle.type='button';toggle.className='email-toggle';toggle.textContent=student.is_blocked?'Desbloquear':'Bloquear';
-   toggle.addEventListener('click',async()=>{try{await invokeAdmin(student.is_blocked?'unblock_student':'block_student',{student_id:student.id});await loadAdminDashboard();}catch(err){alert(err.message);}});
-   const remove=document.createElement('button');remove.type='button';remove.className='email-toggle';remove.textContent='Excluir conta';
-   remove.addEventListener('click',async()=>{if(!confirm('Excluir permanentemente a conta de '+(student.display_name||'este aluno')+' e seus dados? Esta ação não pode ser desfeita.'))return;try{await invokeAdmin('delete_student',{student_id:student.id});await loadAdminDashboard();}catch(err){alert(err.message);}});
-   card.append(info,toggle,remove);list.appendChild(card);
-  });
-  const auditData=await invokeAdmin('list_audit'),items=auditData.audit||[];audit.replaceChildren();
-  if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhuma ação administrativa registrada.';audit.appendChild(empty);}
-  items.forEach(item=>{const row=document.createElement('div');row.className='task';const info=document.createElement('div'),title=document.createElement('strong'),date=document.createElement('div');title.textContent=({block_student:'Aluno bloqueado',unblock_student:'Aluno desbloqueado',delete_student:'Conta de aluno excluída'})[item.action]||item.action;date.className='small';date.textContent=new Date(item.created_at).toLocaleString('pt-BR');info.append(title,date);row.appendChild(info);audit.appendChild(row);});
- }catch(err){list.textContent=err.message;audit.textContent='Auditoria indisponível.';}
-}
-async function loadTeacherDashboard(){
- const root=$('#teacherClasses');if(!root)return;root.textContent='Carregando turmas…';
- try{
-  const {data,error}=await supabase.rpc('teacher_dashboard');if(error)throw error;
-  const classes=Array.isArray(data)?data:[];
-  root.replaceChildren();
-  if(!classes.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Você ainda não criou turmas. Use o formulário acima para começar.';root.appendChild(empty);return;}
-  classes.forEach(cls=>{
-   const card=document.createElement('div');card.className='panel';card.style.marginBottom='12px';
-   const title=document.createElement('h3');title.textContent=cls.name+' · '+cls.school_year+'º ano';
-   const code=document.createElement('p');code.className='small';code.textContent='Código de entrada: '+cls.join_code+' · '+cls.student_count+' aluno(s)';
-   const status=document.createElement('span');status.className='pill '+(cls.is_active?'done':'');status.textContent=cls.is_active?'Ativa':'Pausada';
-   const students=document.createElement('div');students.className='task-list';
-   (cls.students||[]).forEach(st=>{const row=document.createElement('div');row.className='task';const info=document.createElement('div');const nm=document.createElement('strong');nm.textContent=st.name||'Aluno';const meta=document.createElement('div');meta.className='small';meta.textContent=st.year+'º ano · '+st.completed+' atividades registradas';info.append(nm,meta);row.append(info);students.append(row)});
-   if(!(cls.students||[]).length){const empty=document.createElement('p');empty.className='small';empty.textContent='Nenhum aluno entrou nesta turma ainda.';students.append(empty)}
-   const toggle=document.createElement('button');toggle.type='button';toggle.className='email-toggle';toggle.textContent=cls.is_active?'Pausar turma':'Reativar turma';
-   toggle.addEventListener('click',async()=>{const {error}=await supabase.from('teacher_classes').update({is_active:!cls.is_active}).eq('id',cls.id);if(error)alert(error.message);else loadTeacherDashboard()});
-   card.append(title,status,code,students,toggle);root.append(card);
-  });
- }catch(err){root.textContent='Não foi possível carregar as turmas: '+(err.message||err)}
-}
-async function createTeacherClass(){
- const name=$('#teacherClassName').value.trim(),year=Number($('#teacherClassYear').value),notice=$('#teacherClassNotice');
- if(name.length<2){notice.textContent='Informe um nome de turma com pelo menos 2 caracteres.';return}
- notice.textContent='Criando turma…';
- const {error}=await supabase.from('teacher_classes').insert({teacher_id:authUser.id,name,school_year:year});
- if(error){notice.textContent='Erro: '+error.message;return}
- $('#teacherClassName').value='';notice.textContent='Turma criada. Compartilhe o código exibido com seus alunos.';loadTeacherDashboard();
-}
-async function joinTeacherClass(){
- const code=$('#studentClassCode')?.value.trim()||'',notice=$('#studentClassNotice');if(!code){notice.textContent='Digite o código da turma.';return}
- const {data,error}=await supabase.rpc('join_teacher_class',{p_code:code});notice.textContent=error?error.message:'Você entrou na turma '+data.class_name+'!';
-}
-async function invokeGuardianLink(action,payload={}){
- const {data,error}=await supabase.functions.invoke('guardian-link',{body:{action,...payload}});
- if(error){let detail='';if(error.context&&typeof error.context.json==='function'){try{const x=await error.context.json();detail=x?.error||'';}catch(_){}}throw new Error(detail||error.message||'Falha na área do responsável.');}
- if(data?.error)throw new Error(data.error);return data;
-}
-async function createGuardianInvite(){
- const output=$('#guardianInviteResult');output.textContent='Gerando código…';
- try{const data=await invokeGuardianLink('create_invite');output.textContent='Código: '+data.code+' · válido por 30 minutos. Copie e envie somente ao aluno correto.';}
- catch(err){output.textContent=err.message;}
-}
-async function acceptGuardianInvite(){
- const code=$('#guardianInviteCode').value.trim(),output=$('#guardianLinkNotice');
- if(!code){output.textContent='Cole o código enviado pelo responsável.';return;}
- output.textContent='Validando convite…';
- try{await invokeGuardianLink('accept_invite',{code});output.textContent='Responsável vinculado com sucesso.';$('#guardianInviteCode').value='';}
- catch(err){output.textContent=err.message;}
-}
-function downloadGuardianReport(student){
- const data=student.student_data||{},today=dateKey(),from=shiftKey(today,-6),rows=[['Data','Atividades concluídas','IDs das tarefas','Sequência']];
- Object.keys(data.doneByDate||{}).sort().filter(day=>day>=from&&day<=today).forEach(day=>{
-  const ids=data.doneByDate[day]||[];rows.push([day,ids.length,ids.join(' | '),data.streak||0]);
- });
- const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
- const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='relatorio-semanal-'+String(student.display_name||'aluno').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-}
-async function loadGuardianDashboard(){
- const list=$('#guardianChildren');list.textContent='Carregando alunos vinculados…';
- try{
-  const data=await invokeGuardianLink('list_children'),children=data.children||[];
-  list.replaceChildren();
-  if(!children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nenhum aluno vinculado ainda. Gere um código e peça ao aluno para aceitá-lo no próprio perfil.';list.appendChild(empty);return;}
-  children.forEach(row=>{
-   const child=Array.isArray(row.profiles)?row.profiles[0]:row.profiles;if(!child)return;
-   const state=child.student_data||{},card=document.createElement('div');card.className='task';
-   const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('div');
-   name.textContent=child.display_name||'Aluno';meta.className='small';meta.textContent=(child.school_year||'—')+'º ano · '+((state.history||[]).length)+' atividades registradas';
-   info.append(name,meta);
-   const report=document.createElement('button');report.type='button';report.className='email-toggle';report.textContent='Baixar relatório semanal';report.addEventListener('click',()=>downloadGuardianReport(child));
-   const reset=document.createElement('button');reset.type='button';reset.className='email-toggle';reset.textContent='Redefinir senha do aluno';reset.addEventListener('click',async()=>{const password=prompt('Defina uma nova senha para este aluno (mínimo de 8 caracteres):');if(!password||password.length<8||password.length>72){alert('A senha deve ter entre 8 e 72 caracteres.');return;}try{await invokeGuardianLink('reset_student_password',{student_id:child.id,password});alert('Senha do aluno atualizada. Informe a nova senha ao aluno em particular.');}catch(err){alert(err.message);}});
-   const remove=document.createElement('button');remove.type='button';remove.className='email-toggle';remove.textContent='Desvincular';remove.addEventListener('click',async()=>{if(!confirm('Desvincular este aluno da sua conta?'))return;try{await invokeGuardianLink('revoke_link',{student_id:child.id});loadGuardianDashboard();}catch(err){alert(err.message);}});
-   card.append(info,report,reset,remove);list.appendChild(card);
-  });
- }catch(err){list.textContent=err.message;}
-}
-function showLoginNotice(message){const box=$('#loginNotice');if(!box)return;box.textContent=message;box.hidden=false;}
-$('#createAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register'?'login':'register');if(usernameAuthMode==='register')$('#studentName').focus();else $('#studentUsername').focus();});
-$('#guardianAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register_guardian'?'login':'register_guardian');if(usernameAuthMode==='register_guardian')$('#guardianEmail').focus();else $('#studentUsername').focus();});
-$('#teacherAccountBtn').addEventListener('click',()=>{setUsernameAuthMode(usernameAuthMode==='register_teacher'?'login':'register_teacher');if(usernameAuthMode==='register_teacher')$('#studentName').focus();else $('#studentUsername').focus();});
-$('#acceptGuardianInviteBtn').addEventListener('click',acceptGuardianInvite);
-$('#joinTeacherClassBtn').addEventListener('click',joinTeacherClass);
-$('#createTeacherClassBtn').addEventListener('click',createTeacherClass);$('#refreshTeacherClassesBtn').addEventListener('click',loadTeacherDashboard);
-$('#forgotPasswordBtn').addEventListener('click',async()=>{
- const username=$('#studentUsername').value.trim().toLowerCase();
- if(!/^[a-z0-9._-]{3,24}$/.test(username)){showLoginNotice('Informe o nome de usuário da conta de responsável para solicitar a recuperação.');return;}
- const button=$('#forgotPasswordBtn');button.disabled=true;button.textContent='Solicitando…';
- try{
-  await requireSupabase();
-  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:'request_guardian_reset',username}});
-  if(error)throw new Error(error.message||'Não foi possível solicitar a recuperação.');
-  showLoginNotice(data?.message||'Se existir uma conta de responsável com esse usuário e e-mail confirmado, enviaremos um link de recuperação.');
- }catch(err){showLoginNotice(err.message||'Não foi possível solicitar a recuperação.');}
- finally{button.disabled=false;button.textContent='Esqueci a senha do responsável';}
-});
-$('#createGuardianInviteBtn').addEventListener('click',createGuardianInvite);
-$('#logoutBtn').onclick=()=>{if(confirm('Deseja sair da sua conta?'))signOut().catch(err=>alert(err.message))};
-document.addEventListener('click',e=>{const subjectNav=e.target.closest('.nav button[data-subject]');if(subjectNav){e.preventDefault();const sidebar=$('#sidebar');const currentView=$$('.view').find(v=>v.classList.contains('active'));if(sidebar.classList.contains('open')&&currentView?.id==='view-activity'&&quiz?.name===subjectNav.dataset.subject){sidebar.classList.remove('open');return;}openSubject(subjectNav.dataset.subject);return;}const nav=e.target.closest('.nav button[data-view]');if(nav){e.preventDefault();showView(nav.dataset.view);return;}const subject=e.target.closest('[data-subject]');if(subject){e.preventDefault();openSubject(subject.dataset.subject);return;}const task=e.target.closest('[data-task]');if(task&&!task.disabled){e.preventDefault();const tasks=tasksForYear()||[];const item=tasks.find(x=>x.id===task.dataset.task);if(item)openSubject(item.subject,item.id);return;}});$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#bell').onclick=()=>{$('#notices').classList.toggle('open');state.notifications.forEach(n=>n.read=true);save();renderNotices()};$('#avatarChoice').onchange=e=>{state.avatar=e.target.value;save();renderProfile()};
-function makeQuestions(){const nums=Array.from({length:10},(_,i)=>i+1).sort(()=>Math.random()-.5);math.questions=nums.map(b=>({a:math.table,b,answer:math.table*b}))}
-function showMathQuestion(){const q=math.questions[math.index];math.answered=false;$('#mathCounter').textContent=`Questão ${math.index+1} de 10` ;$('#mathScore').textContent=math.correct+' acertos';$('#mathProgress').style.width=(math.index*10)+'%';$('#mathQuestion').textContent=`Quanto é ${q.a} × ${q.b}?`;let vals=new Set([q.answer]);while(vals.size<4){const delta=(Math.floor(Math.random()*7)+1)*(Math.random()<.5?-1:1);const v=q.answer+delta;if(v>=0)vals.add(v)}const opts=[...vals].sort(()=>Math.random()-.5);$('#mathAnswers').innerHTML=opts.map(x=>`<button class="answer" data-answer="${x}">${x}</button>`).join('');$('#mathFeedback').innerHTML='';$('#nextMath').classList.add('hidden');$$('[data-answer]').forEach(b=>b.onclick=()=>{if(math.answered)return;math.answered=true;if(+b.dataset.answer===q.answer){math.correct++;b.classList.add('selected');$('#mathFeedback').innerHTML='<div class="feedback">Correto! Você encontrou o resultado da multiplicação.</div>';foguinhoTalk('Muito bem! Você encontrou o resultado. Continue assim.','success')}else{const groups=Array.from({length:q.a},()=>`<span class="count-group">${Array.from({length:q.b},()=>'<i></i>').join('')}</span>`).join('');$('#mathFeedback').innerHTML=`<div class="feedback"><b>Vamos contar juntos:</b> ${q.a} grupos com ${q.b} elementos em cada grupo. Some os grupos: ${q.b} + ${q.b} + ${q.b}${q.a>3?' + …':''} = ${q.answer}. A resposta correta é <b>${q.answer}</b>.<div class="count-groups" aria-label="${q.a} grupos com ${q.b} elementos cada">${groups}</div></div>`;foguinhoTalk(`Vamos aprender: são ${q.a} grupos com ${q.b} em cada um. Conte de ${q.b} em ${q.b} até chegar a ${q.answer}.`)}$('#mathScore').textContent=math.correct+' acertos';$('#nextMath').textContent=math.index===9?'Ver resultado':'Próxima questão';$('#nextMath').classList.remove('hidden')})}
-$('#startMath').onclick=()=>{math.table=+$('#tableChoice').value;math.index=0;math.correct=0;makeQuestions();$('#mathSetup').classList.add('hidden');$('#mathResult').classList.add('hidden');$('#mathRun').classList.remove('hidden');showMathQuestion()};$('#nextMath').onclick=()=>{if(!math.answered)return;if(math.index<9){math.index++;showMathQuestion()}else{const stamp=brDateTime();state.history.unshift({title:`Tabuada do ${math.table}: ${math.correct}/10 acertos`,date:stamp,type:'Tabuada'});if(!state.mathDaily)state.mathDaily={};const today=dateKey();state.mathDaily[today]=(state.mathDaily[today]||0)+math.correct;save();renderHistory();$('#mathRun').classList.add('hidden');$('#mathResult').classList.remove('hidden');$('#mathResult').innerHTML=`<h2>Treino concluído</h2><p>Você acertou <b>${math.correct} de 10</b> questões.</p><p class="small">Meta diária: ${Math.min(10,state.mathDaily[today])} de 10 acertos registrados hoje. Conclusão: ${stamp}.</p><button class="primary" id="again">Novo treino</button>`;$('#again').onclick=()=>{$('#mathResult').classList.add('hidden');$('#mathSetup').classList.remove('hidden')}}};
-// Atualiza a contagem regressiva do próximo foguinho usando o horário do dispositivo, exibido no fuso de Brasília.
-setInterval(renderFlameStatus,1000);
-$('#teacherMascotButton')?.addEventListener('click',()=>{const tips=['Leia o enunciado com calma e identifique o que a questão está pedindo.','Se aparecer uma conta, resolva uma etapa de cada vez.','Errar faz parte do aprendizado: observe a explicação e tente novamente.','Faça uma pausa curta se estiver cansado e depois retome a atividade.'];foguinhoTalk(tips[Math.floor(Math.random()*tips.length)],'help')});
-// Arraste livre do Foguinho 3D com mouse ou toque, em qualquer direção.
-(()=>{
- const mascot=document.getElementById('teacher');
- const handle=mascot?.querySelector('.foguinho-helper');
- if(!mascot||!handle)return;
- let active=false,startX=0,startY=0,originX=0,originY=0,pointerId=null;
- handle.addEventListener('pointerdown',e=>{
-  if(e.button!==undefined&&e.button!==0)return;
-  const rect=mascot.getBoundingClientRect();
-  active=true;pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
-  mascot.style.left=rect.left+'px';mascot.style.top=rect.top+'px';mascot.style.right='auto';mascot.style.bottom='auto';
-  handle.style.cursor='grabbing';handle.setPointerCapture?.(e.pointerId);e.preventDefault();
- });
- handle.addEventListener('pointermove',e=>{
-  if(!active||e.pointerId!==pointerId)return;
-  const rect=mascot.getBoundingClientRect();
-  const x=Math.max(0,Math.min(window.innerWidth-rect.width,originX+e.clientX-startX));
-  const y=Math.max(0,Math.min(window.innerHeight-rect.height,originY+e.clientY-startY));
-  mascot.style.left=x+'px';mascot.style.top=y+'px';e.preventDefault();
- });
- const stop=e=>{if(!active)return;active=false;pointerId=null;handle.style.cursor='grab';};
- handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);handle.addEventListener('lostpointercapture',stop);
- window.addEventListener('resize',()=>{if(!mascot.style.left)return;const r=mascot.getBoundingClientRect();mascot.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';mascot.style.top=Math.max(0,Math.min(innerHeight-r.height,r.top))+'px';});
-})();
-</script></body></html>
-<!-- republicacao da versao restaurada do EstudaPro -->
+$("rep").onclick=roteiro;
+$("nome").onclick=()=>{const n=$("campo").value;if(n.trim()){nome=n.trim();roteiro()}};
+document.querySelectorAll(".menu button").forEach(b=>b.onclick=()=>{rodando++;calar();send({foguinho:"idle",point:0,yaw:0});$("alvo").classList.remove("pisca")});
+setTimeout(roteiro,500);
+addEventListener("resize",()=>{if(!rodando)return});
+</script>
+</body>
+</html>
