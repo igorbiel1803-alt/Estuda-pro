@@ -1,0 +1,44 @@
+name: Publicar HTML enviado no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publicar-upload.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Baixar o HTML enviado
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3MdcvwuzMuSWSxQqmme4itYkICh/fe9c4dff-86e0-4acd-a39e-be944d608467.html" \
+            --output index.html
+          test "$(wc -c < index.html)" -eq 63366
+          grep -qi '<!doctype html' index.html
+          mkdir -p _site
+          cp index.html _site/index.html
+      - name: Enviar artefato do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
